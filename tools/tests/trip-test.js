@@ -480,6 +480,38 @@ function check(label, cond, detail) {
   check('출석 인원 단추 → 반 줄이 출석 수(재적 − 체험, "·" 없음), 인쇄물도, 기억', sv2.mode === 'att' && !/·/.test(sv2.att[0].slice(4).join('')) && sv2.att[0].slice(4).every((x, i) => x === '휴' || x === '' || Number(x) === 5 - (sv.rows[0][i + 4] === '·' ? 0 : Number(sv.rows[0][i + 4]))) && /출석 인원/.test(sv2.pfoot), sv2.att[0].slice(0, 12));
   await H.click('#trip-ctrl .trip-seg button:nth-child(1)'); await wait(200);
   await H.locator('#absence-page').screenshot({ path: 'trip-stat.png' });
+  // 📋 출석부(11/30): 현황판 기록으로 그날 학교 나오는 학생 — 하루·학년 한 장 / 하루·한 반 / 주간·한 반
+  const attInfo = () => H.evaluate(() => {
+    const papers = [...document.querySelectorAll('#ab-paper-box .ab-paper')].filter(p => p.style.display !== 'none');
+    return { n: papers.length, land: papers.map(p => p.classList.contains('ab-land')), w: papers.map(p => p.style.width), label: document.getElementById('ab-prev-label').textContent,
+      seg: [...document.querySelectorAll('#trip-att-seg button')].map(b => b.dataset.m + (b.classList.contains('on') ? '*' : '')), on: document.getElementById('trip-att-btn').classList.contains('theme-active'),
+      cols: [...document.querySelectorAll('#ab-paper .att-seven > div')].map(d => ({ rows: d.querySelectorAll('tbody tr').length, trip: [...d.querySelectorAll('tbody tr.tr td.n')].map(x => x.textContent), box: d.querySelectorAll('.bx').length, foot: d.querySelector('.att-foot b').textContent })),
+      meta: (document.querySelector('#ab-paper .p-meta') || {}).textContent, title: (document.querySelector('#ab-paper .p-title') || {}).textContent };
+  });
+  await H.click('#trip-att-btn'); await wait(300);
+  await H.selectOption('#trip-att-day', '2026-12-21'); await wait(300);
+  let av = await attInfo();
+  const tripN = av.cols.reduce((a, c) => a + c.trip.length, 0);
+  check('📋 출석부(통계 보기) → 하루·학년 한 장: 가로 1장, 반 3칸(5·3·2명), 모양 3가지', av.on && av.n === 1 && av.land[0] && av.seg.join(',') === 'day1,all*,week' && av.cols.map(c => c.rows).join(',') === '5,3,2' && /출석부/.test(av.label) && /학년 출석부/.test(av.title), [av.seg, av.cols.map(c => c.rows), av.label]);
+  check('12/21 체험학습 학생은 회색 "체험"(담임이 넣은 4번 포함), 나머지는 네모, 대상 = 재적 − 체험', tripN > 0 && av.cols.some(c => c.trip.includes('4')) && av.cols.every(c => c.box === c.rows - c.trip.length && Number(c.foot) === c.rows - c.trip.length) && new RegExp('재적 10 · 체험학습 ' + tripN + ' · 출석 대상 ' + (10 - tripN) + '명').test(av.meta), [av.cols.map(c => c.trip.join('/') + '|' + c.foot), av.meta]);
+  await H.locator('#absence-page').screenshot({ path: 'trip-att-all.png' });
+  await H.click('#trip-att-seg button[data-m="day1"]'); await wait(300);
+  av = await attInfo();
+  check('하루·한 반(통계 보기) → 반마다 세로 한 장(3장, 210mm), 기억', av.n === 3 && av.land.every(x => !x) && av.w[0] === '210mm' && /3장/.test(av.label) && await H.evaluate(() => localStorage.getItem('trip-att-mode') === 'day1' && document.querySelectorAll('#ab-paper .att-two table').length === 2 && /12월 21일\(월\)/.test(document.querySelector('#ab-paper .p-meta').textContent)), [av.n, av.land, av.w, av.label]);
+  await H.click('#trip-att-seg button[data-m="week"]'); await wait(300);
+  const wk = await H.evaluate(() => ({ v: document.getElementById('trip-att-week').value, opts: [...document.querySelectorAll('#trip-att-week option')].map(o => o.textContent), heads: [...document.querySelectorAll('#ab-paper thead tr:first-child th')].map(t => t.textContent), land: document.getElementById('ab-paper').classList.contains('ab-land'), che: document.querySelectorAll('#ab-paper td.d.t').length, sum: [...document.querySelectorAll('#ab-paper tr.asum td')].map(t => t.textContent) }));
+  check('주간·한 반 → 고른 날이 든 주(12/21~), 세로, 체험 칸 "체", 출석 대상 줄', wk.v === '2026-12-21' && !wk.land && wk.heads[2] === '12/21' && wk.opts[wk.opts.length - 1] === '기간 전체' && wk.sum[0] === '출석 대상' && wk.sum.length >= 5, wk);
+  await H.selectOption('#trip-att-week', 'all'); await wait(300);
+  av = await attInfo();
+  check('기간 전체 → 가로, 반마다 한 장', av.n === 3 && av.land.every(x => x) && /기간 출석부/.test(av.title) && await H.evaluate(() => document.querySelectorAll('#ab-paper thead th.gap').length > 0), [av.n, av.land, av.title]);
+  await H.locator('#absence-page').screenshot({ path: 'trip-att-week.png' });
+  await H.click('#trip-att-btn'); await wait(300);
+  check('📋 다시 누르면 통계 인쇄물로', /일자별 인원 통계/.test(await H.innerText('#ab-prev-label')) && await H.evaluate(() => !document.getElementById('trip-att-seg') && document.getElementById('ab-paper').classList.contains('ab-land')));
+  await P.keyboard.press('Escape'); await wait(150);
+  await P.click('#trip-att-btn'); await wait(400);
+  const pv = await P.evaluate(() => ({ seg: [...document.querySelectorAll('#trip-att-seg button')].map(b => b.dataset.m), n: [...document.querySelectorAll('#ab-paper-box .ab-paper')].filter(p => p.style.display !== 'none').length, two: document.querySelectorAll('#ab-paper .att-two tbody tr').length, land: document.getElementById('ab-paper').classList.contains('ab-land'), grid: document.querySelectorAll('#trip-grid tr[data-n]').length }));
+  check('담임: 📋 출석부 = 자기 반 세로 한 장(학년 한 장 모양 없음), 왼쪽 현황판은 그대로', pv.seg.join(',') === 'day1,week' && pv.n === 1 && !pv.land && pv.two === pv.grid && pv.grid > 0, pv);
+  await P.click('#trip-att-btn'); await wait(300);
   await H.click('#trip-cls-tabs button[data-cls="1"]'); await wait(300);
   check('1반 단추 → 다시 학생 표(5줄)', await H.evaluate(() => document.querySelectorAll('#trip-grid tr[data-n]').length === 5 && !document.querySelector('#trip-grid table.trip-stat')));
   // 부장이 반 하나를 고르면 그 반만(보기만)
