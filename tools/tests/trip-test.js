@@ -41,7 +41,7 @@ function can(uid, g, c, write) {
   const t = teachers[uid]; if (!t) return false;
   if (t.is_admin) return true;
   if (t.role === '담임' && t.homeroom_grade === Number(g) && t.homeroom_class === Number(c)) return true;
-  if (!write && t.trip_viewer && TRIP_BOARD.grades.includes(Number(g))) return true;
+  if (!write && (t.trip_viewer || (t.role === '담임' && Number(t.homeroom_grade) === Number(g))) && TRIP_BOARD.grades.includes(Number(g))) return true; // 그 학년 담임도 보기(11/30)
   return false;
 }
 function applyFilters(list, filters) {
@@ -217,7 +217,7 @@ function check(label, cond, detail) {
   console.log('[1] 담임: 탭·가로축');
   await P.click('#rail-absence-btn'); await wait(900);
   check('3학년 1반 담임 → 🗓 탭 보임 + 머리에 "함께 봐요" 안내', await P.evaluate(() => document.querySelector('#ab-tabs [data-tab="trip"]').style.display !== 'none' && document.getElementById('ab-share-note').style.display !== 'none' && /3학년 담임·관리자·학년 전체 보기/.test(document.getElementById('ab-share-note').textContent)));
-  check('담임은 반 목록에 "전체" 없음', await P.evaluate(() => ![...document.querySelectorAll('#ab-class option')].some(o => o.value === 'all')));
+  check('그 학년 담임도 반 목록에 "전체"(학년 통계·출석부 보기, 11/30)', await P.evaluate(() => [...document.querySelectorAll('#ab-class option')].some(o => o.value === 'all')));
   await P.click('#ab-tabs [data-tab="trip"]'); await wait(400);
   const head = await P.evaluate(() => {
     const rows = [...document.querySelectorAll('#trip-grid thead tr')];

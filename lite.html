@@ -5818,7 +5818,7 @@
   // 잠시 캐시에 쥐고 있을 수 있어서, 화면에 박아 둔 BUILD_ID와 저장소의 version.txt를
   // 주기적으로 견줘서 다르면 맨 위에 새로고침 띠를 띄운다.
   // 새 판을 올릴 때는 이 값과 version.txt를 함께 tools/판올리기.py로 맞춘다.
-  var BUILD_ID = '2026-11-30.1';
+  var BUILD_ID = '2026-11-30.2';
   var UPDATE_SHOWN = false;
   var SERVER_VERSION = null;
 
@@ -15158,7 +15158,7 @@
   function tripOn(g) { return !LITE && !!window.tripBoard && window.tripBoard.grades.indexOf(Number(g)) >= 0; }
   function tripCanEdit(g, c) { const t = window.currentTeacher || {}; return !!(t.is_admin || (t.role === '담임' && Number(t.homeroom_grade) === Number(g) && Number(t.homeroom_class) === Number(c))); }
   function tripCanEditGrade(g) { const t = window.currentTeacher || {}; return !!(t.is_admin || (t.role === '담임' && Number(t.homeroom_grade) === Number(g))); }
-  function tripAllAllowed(g) { const t = window.currentTeacher || {}; return !!g && tripOn(g) && !!(t.is_admin || t.trip_viewer); }
+  function tripAllAllowed(g) { const t = window.currentTeacher || {}; return !!g && tripOn(g) && !!(t.is_admin || t.trip_viewer || tripCanEditGrade(g)); } // 그 학년 담임도 학년 전체 보기(11/30 사용자: 3학년 담임은 다 통계·출석부를 봐야)
   // 쓰는 기간(시작일 순). 관리자가 아직 안 넣었으면 이번 주 월요일부터 4주.
   function tripPeriods(g) {
     const tb = window.tripBoard || {};
