@@ -495,6 +495,15 @@ function check(label, cond, detail) {
   check('📋 출석부(통계 보기) → 하루·학년 한 장: 가로 1장, 반 3칸(5·3·2명), 모양 3가지', av.on && av.n === 1 && av.land[0] && av.seg.join(',') === 'day1,all*,week' && av.cols.map(c => c.rows).join(',') === '5,3,2' && /출석부/.test(av.label) && /학년 출석부/.test(av.title), [av.seg, av.cols.map(c => c.rows), av.label]);
   check('12/21 체험학습 학생은 회색 "체험"(담임이 넣은 4번 포함), 나머지는 네모, 대상 = 재적 − 체험', tripN > 0 && av.cols.some(c => c.trip.includes('4')) && av.cols.every(c => c.box === c.rows - c.trip.length && Number(c.foot) === c.rows - c.trip.length) && new RegExp('재적 10 · 체험학습 ' + tripN + ' · 출석 대상 ' + (10 - tripN) + '명').test(av.meta), [av.cols.map(c => c.trip.join('/') + '|' + c.foot), av.meta]);
   await H.locator('#absence-page').screenshot({ path: 'trip-att-all.png' });
+  await H.selectOption('#trip-att-to', '2026-12-23'); await wait(300);
+  av = await attInfo();
+  const dayMetas = await H.evaluate(() => [...document.querySelectorAll('#ab-paper-box .ab-paper .p-meta b:first-child')].map(b => b.textContent.replace(/.*· /, '')));
+  check('~ 12/23까지 → 날마다 한 장(3장: 21·22·23일), 모두 가로', av.n === 3 && av.land.every(x => x) && dayMetas.join(',') === '12월 21일(월),12월 22일(화),12월 23일(수)' && /3장\(12\/21~23 날마다 한 장\)/.test(av.label), [av.n, dayMetas, av.label]);
+  await H.click('#trip-att-thisweek'); await wait(300);
+  av = await attInfo();
+  check('"이 주 전체" → 12/21~24(25일 성탄절 빠짐) 4장', av.n === 4 && await H.evaluate(() => document.getElementById('trip-att-day').value === '2026-12-21' && document.getElementById('trip-att-to').value === '2026-12-24'), [av.n, av.label]);
+  await H.selectOption('#trip-att-to', ''); await wait(300);
+  check('"하루만" → 다시 1장', (await attInfo()).n === 1);
   await H.click('#trip-att-seg button[data-m="day1"]'); await wait(300);
   av = await attInfo();
   check('하루·한 반(통계 보기) → 반마다 세로 한 장(3장, 210mm), 기억', av.n === 3 && av.land.every(x => !x) && av.w[0] === '210mm' && /3장/.test(av.label) && await H.evaluate(() => localStorage.getItem('trip-att-mode') === 'day1' && document.querySelectorAll('#ab-paper .att-two table').length === 2 && /12월 21일\(월\)/.test(document.querySelector('#ab-paper .p-meta').textContent)), [av.n, av.land, av.w, av.label]);

@@ -5817,7 +5817,7 @@
   // 잠시 캐시에 쥐고 있을 수 있어서, 화면에 박아 둔 BUILD_ID와 저장소의 version.txt를
   // 주기적으로 견줘서 다르면 맨 위에 새로고침 띠를 띄운다.
   // 새 판을 올릴 때는 이 값과 version.txt를 함께 tools/판올리기.py로 맞춘다.
-  var BUILD_ID = '2026-11-30.2';
+  var BUILD_ID = '2026-11-30.3';
   var UPDATE_SHOWN = false;
   var SERVER_VERSION = null;
 
@@ -14356,7 +14356,7 @@
   let tripPick = null, tripTimer = null, tripWatching = false;
   let tripPrintSet = null, tripPrintPanel = null; // 🖨️ 신청서 모아 출력: 기록 id 목록 · 고르기 칸 { sel: {번호: true}, rounds: {회차: true} }
   let tripStatView = false; // 전체 보기의 📊 통계(반마다 일자별 인원)
-  let tripAttView = false, tripAttDay = null, tripAttWeek = null, tripSheetPort = false; // 📋 출석부: 켬 · 고른 날 · 고른 주('all' = 기간 전체) · 지금 미리보기가 세로인지
+  let tripAttView = false, tripAttDay = null, tripAttTo = null, tripAttWeek = null, tripSheetPort = false; // 📋 출석부: 켬 · 고른 날 · 고른 주('all' = 기간 전체) · 지금 미리보기가 세로인지
   let tripAllCls = null, tripPrintAll = false; // 전체 보기(부장): 지금 보는 반 · 인쇄를 모든 반으로
   let tripUndo = null; // 마지막으로 지운 기록(↩ 되돌리기)
 
@@ -15947,8 +15947,12 @@
     const today = abIso(new Date());
     return list.find(function(d) { return d >= today; }) || list[list.length - 1] || null;
   }
-  function tripSetAttDay(d) { tripAttDay = d; tripAttWeek = null; tripRender(); abRenderPreview(); }
-  function tripAttStep(n) { const g = Number(abCfg().g) || 0, list = tripAttDayOpts(g), i = list.indexOf(tripAttCurDay(g)) + n; if (i >= 0 && i < list.length) tripSetAttDay(list[i]); }
+  function tripSetAttDay(d) { tripAttDay = d; tripAttWeek = null; if (tripAttTo && tripAttTo < d) tripAttTo = null; tripRender(); abRenderPreview(); }
+  // 여러 날 한 번에(11/30 사용자: 날마다 출력 누르기 불편) — 시작 날 ~ 끝 날을 날마다 한 장씩. 끝 날을 안 고르면 하루.
+  function tripSetAttTo(d) { tripAttTo = d || null; tripRender(); abRenderPreview(); }
+  function tripAttRange(g) { const a = tripAttCurDay(g); if (!a) return []; const b = tripAttTo && tripAttTo > a ? tripAttTo : a; return tripAttDayOpts(g).filter(function(d) { return d >= a && d <= b; }); }
+  function tripAttThisWeek() { const g = Number(abCfg().g) || 0, cur = tripAttCurDay(g); if (!cur) return; const k = tripAttMon(cur), w = tripAttDayOpts(g).filter(function(d) { return tripAttMon(d) === k; }); tripAttDay = w[0]; tripAttTo = w.length > 1 ? w[w.length - 1] : null; tripAttWeek = null; tripRender(); abRenderPreview(); }
+  function tripAttStep(n) { const g = Number(abCfg().g) || 0, list = tripAttDayOpts(g), i = list.indexOf(tripAttCurDay(g)) + n; if (i >= 0 && i < list.length) { tripAttTo = null; tripSetAttDay(list[i]); } }
   function tripAttMon(d) { const t = new Date(d + 'T00:00:00'); t.setDate(t.getDate() - ((t.getDay() + 6) % 7)); return abIso(t); }
   function tripAttWeeks(g) {
     const ws = [];
@@ -15977,7 +15981,10 @@
       const cur = tripAttCurDay(g), today = abIso(new Date());
       h += '<button class="top-btn" style="font-size:11.5px; padding:3px 7px;" onclick="tripAttStep(-1)" title="앞 날">◀</button><select class="mini-select" id="trip-att-day" style="font-size:11.5px;" onchange="tripSetAttDay(this.value)">' +
         tripAttDayOpts(g).map(function(d) { return '<option value="' + d + '"' + (d === cur ? ' selected' : '') + '>' + tripShort(d) + '(' + TRIP_WD[new Date(d + 'T00:00:00').getDay()] + ')' + (d === today ? ' 오늘' : '') + '</option>'; }).join('') +
-        '</select><button class="top-btn" style="font-size:11.5px; padding:3px 7px;" onclick="tripAttStep(1)" title="다음 날">▶</button>';
+        '</select><button class="top-btn" style="font-size:11.5px; padding:3px 7px;" onclick="tripAttStep(1)" title="다음 날">▶</button>' +
+        '<span>~</span><select class="mini-select" id="trip-att-to" style="font-size:11.5px;" onchange="tripSetAttTo(this.value)" title="여기까지 날마다 한 장씩 한 번에 출력"><option value="">하루만</option>' +
+        tripAttDayOpts(g).filter(function(d) { return d > cur; }).map(function(d) { return '<option value="' + d + '"' + (d === tripAttTo ? ' selected' : '') + '>' + tripShort(d) + '(' + TRIP_WD[new Date(d + 'T00:00:00').getDay()] + ')까지</option>'; }).join('') +
+        '</select><button class="top-btn" id="trip-att-thisweek" style="font-size:11.5px; padding:3px 8px;" onclick="tripAttThisWeek()" title="고른 날이 든 주의 월~금을 한 번에(날마다 한 장)">이 주 전체</button>';
     }
     return h + '<span class="ab-muted">체험학습 학생은 미리 표시 · 오른쪽 미리보기를 🖨️ 출력' + (c.all && md !== 'all' ? (tripStatView ? ' · 모든 반(반마다 한 장)' : '') : '') + '</span>';
   }
@@ -16034,11 +16041,12 @@
     let groups = tripGroups();
     const every = c.all && (tripStatView || tripPrintAll); // 📊 통계 보기에서는 반을 안 골랐으니 모든 반
     if (d && groups.length) {
-      if (md === 'all') pages.push({ land: true, html: tripAttAllHtml(g, groups, d) });
+      if (md === 'all') tripAttRange(g).forEach(function(x) { pages.push({ land: true, html: tripAttAllHtml(g, groups, x) }); });
       else {
         if (c.all && !every) groups = groups.filter(function(x) { return x.cno === tripAllCls; });
         const wk = tripAttCurWeek(g), days = md === 'week' ? (wk === 'all' ? tripDayList(g) : ((tripAttWeeks(g).find(function(w) { return w.k === wk; }) || {}).days || [])) : null;
-        groups.forEach(function(grp) { pages.push(md === 'week' ? { land: days.length > 6, html: tripAttWeekHtml(g, grp, days, days.length <= 6) } : { land: false, html: tripAttDay1Html(g, grp, d) }); });
+        if (md === 'week') groups.forEach(function(grp) { pages.push({ land: days.length > 6, html: tripAttWeekHtml(g, grp, days, days.length <= 6) }); });
+        else tripAttRange(g).forEach(function(x) { groups.forEach(function(grp) { pages.push({ land: false, html: tripAttDay1Html(g, grp, x) }); }); });
       }
     }
     tripSheetPort = !!pages.length && !pages[0].land;
@@ -16050,7 +16058,7 @@
     });
     const dir = tripSheetPort ? '세로' : '가로';
     label.innerHTML = '출석부 <select class="mini-select" style="font-size:11px; padding:1px 4px;" onchange="tripSetPaper(this.value)" title="인쇄 용지. 큰 용지는 글씨가 같이 커져요. 수동 용지함 같은 프린터 설정은 인쇄 창에서 고르세요">' +
-      Object.keys(TRIP_PAPERS).map(function(k) { return '<option value="' + k + '"' + (k === tripPaper() ? ' selected' : '') + '>' + k + ' ' + dir + '</option>'; }).join('') + '</select> ' + pages.length + '장' + (pages.length > 1 ? '(반마다 한 장)' : '') +
+      Object.keys(TRIP_PAPERS).map(function(k) { return '<option value="' + k + '"' + (k === tripPaper() ? ' selected' : '') + '>' + k + ' ' + dir + '</option>'; }).join('') + '</select> ' + pages.length + '장' + (pages.length > 1 ? (md === 'week' ? '(반마다 한 장)' : tripAttRange(g).length > 1 ? '(' + tripRangeLabel(tripAttRange(g)[0], tripAttRange(g).slice(-1)[0]) + ' 날마다' + (md === 'all' ? ' 한 장)' : ' · 반마다 한 장)') : '(반마다 한 장)') : '') +
       (c.all && md !== 'all' && !tripStatView ? ' <label style="display:inline-flex; align-items:center; gap:3px; cursor:pointer;"><input type="checkbox" onchange="tripSetPrintAll(this.checked)"' + (tripPrintAll ? ' checked' : '') + '>모든 반</label>' : '') +
       ' <button class="top-btn" style="font-size:11px; padding:2px 8px; margin-left:4px;" onclick="tripOpenBig()" title="출석부를 실제 크기로 크게 봐요">🔍 크게 보기</button>';
     abFitPaper();
