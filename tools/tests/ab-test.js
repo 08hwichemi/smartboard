@@ -349,15 +349,49 @@ function check(label, cond, detail) {
   await P.click('#ab-tabs [data-tab="stat"]'); await wait(200);
   const stat = await P.evaluate(() => [...document.querySelectorAll('#ab-stat tbody tr')].map(tr => [...tr.children].map(td => td.textContent).join('|')));
   check('현황: 명렬표 5명 모두', stat.length === 5, stat);
-  check('1번: 인정 0 + 기타 3 = 3, 결석 일자는 버튼(2건)', stat[0] === '1번|가나다|0|0|3|0|3|📅 결석 일자 확인 (2건)', stat[0]);
-  check('4번: 교외체험 5', stat[3] === '4번|차카타|0|0|0|5|5|📅 결석 일자 확인 (2건)', stat[3]);
-  check('결석 없는 학생은 버튼 없이 "-"', stat[2] === '3번|사아자|0|0|0|0|0|-', stat[2]);
-  check('합계 줄', await P.evaluate(() => [...document.querySelectorAll('#ab-stat tfoot td')].map(t => t.textContent).join('|')) === '합계|2|0|3|5|10|', await P.evaluate(() => [...document.querySelectorAll('#ab-stat tfoot td')].map(t => t.textContent).join('|')));
+  check('1번: 인정 0 + 기타 3 = 3, 결석 일자는 버튼(2건)', stat[0] === '1번|가나다|0|0|3|0|3|0|0|0|0|📅 일자 확인 (2건)', stat[0]);
+  check('4번: 교외체험 5', stat[3] === '4번|차카타|0|0|0|5|5|0|0|0|0|📅 일자 확인 (2건)', stat[3]);
+  check('결석 없는 학생은 버튼 없이 "-"', stat[2] === '3번|사아자|0|0|0|0|0|0|0|0|0|-', stat[2]);
+  check('합계 줄', await P.evaluate(() => [...document.querySelectorAll('#ab-stat tfoot td')].map(t => t.textContent).join('|')) === '합계|2|0|3|5|10|0|0|0|0|', await P.evaluate(() => [...document.querySelectorAll('#ab-stat tfoot td')].map(t => t.textContent).join('|')));
   await P.locator('#absence-page').screenshot({ path: 'ab-stat.png' });
   await P.click('#ab-stat tbody tr:nth-child(4) .ab-see'); await wait(200);
   check('결석 일자 확인 → 결석 현황 입력 탭에 그 학생 기록만(새 줄 번호도 그 학생)', await P.evaluate(() => document.getElementById('ab-pane-input').style.display === '' && document.querySelectorAll('#ab-list tbody tr[data-id]').length === 2 && document.getElementById('ab-n-num').value === '4') && /4번 차카타 기록만/.test(await P.innerText('#ab-filter')));
   await P.click('#ab-filter button'); await wait(100);
   check('전체 보기', await P.evaluate(() => document.querySelectorAll('#ab-list tbody tr[data-id]').length) === 5);
+
+  // 조퇴(12/1): 같은 표에 적되 서류·증빙·연번 없이 📊 현황에서 횟수만
+  const seqOf = () => P.evaluate(() => [...document.querySelectorAll('#ab-list tbody tr[data-id]')].map(tr => tr.children[0].textContent + ':' + tr.querySelector('.ab-reason').textContent));
+  const seq0 = (await seqOf()).filter(x => !/조퇴/.test(x));
+  check('사유 목록 = 결석 4 + 조퇴 3(묶음 둘)', await P.evaluate(() => [...document.querySelectorAll('#ab-n-reason optgroup')].map(g => g.label.slice(0, 2) + g.children.length).join(',')) === '결석4,조퇴3');
+  await P.selectOption('#ab-n-num', '3');
+  await P.selectOption('#ab-n-reason', '질병조퇴'); await P.dispatchEvent('#ab-n-reason', 'change');
+  check('질병조퇴를 고르면 증빙 칸이 비고 잠김', await P.evaluate(() => { const e = document.getElementById('ab-n-proof'); return e.disabled && e.value === '' && /없음/.test(e.placeholder); }));
+  await P.fill('#ab-n-from', '2026-04-01'); await P.dispatchEvent('#ab-n-from', 'change');
+  await P.fill('#ab-n-detail', '복통'); await P.press('#ab-n-detail', 'Enter'); await wait(250);
+  const lv = (await recs()).find(r => r.reason === '질병조퇴');
+  check('조퇴 저장: 증빙 없음, 안내 글', lv && lv.num === 3 && !lv.proof && /횟수만/.test(await P.innerText('#ab-f-msg')), lv);
+  const seq1 = await seqOf();
+  check('조퇴 줄은 연번 "-", 결석 연번은 그대로', seq1.some(x => x === '-:질병조퇴') && seq1.filter(x => !/조퇴/.test(x)).join(',') === seq0.join(','), seq1);
+  check('질병조퇴 미리보기: 서류 없음(양식 안 그림)', /출력할 서류가 없어요/.test(await P.innerText('#ab-paper')) && /서류 없음/.test(await P.innerText('#ab-prev-label')) && await P.evaluate(() => !document.querySelector('#ab-paper .xf')));
+  await P.click('#ab-tabs [data-tab="stat"]'); await wait(200);
+  const stat2 = await P.evaluate(() => ({ r3: [...document.querySelectorAll('#ab-stat tbody tr')][2].textContent.replace(/\s+/g, ''), rows: [...document.querySelectorAll('#ab-stat tbody tr:nth-child(3) td')].map(td => td.textContent).join('|'), foot: [...document.querySelectorAll('#ab-stat tfoot td')].map(t => t.textContent).join('|'), head: [...document.querySelectorAll('#ab-stat thead tr:first-child th')].map(t => t.textContent).join('|') }));
+  check('현황: 3번 결석 합계 0 · 질병조퇴 1 · 조퇴 합계 1, 합계 줄 결석 10 그대로 + 조퇴 1, 머리 = 결석(일)|조퇴(회)', stat2.rows === '3번|사아자|0|0|0|0|0|1|0|0|1|📅 일자 확인 (1건)' && stat2.foot === '합계|2|0|3|5|10|1|0|0|1|' && stat2.head === '번호|이름|결석(일)|조퇴(회)|일자', stat2);
+  await P.locator('#absence-page').screenshot({ path: 'ab-stat-leave.png' });
+  await P.click('#ab-tabs [data-tab="input"]'); await wait(200);
+  // 인정조퇴·기타조퇴는 표지(확인서)를 출력 — 연번·증빙도 결석처럼
+  await P.dblclick('#ab-list tr[data-id="' + lv.id + '"]'); await wait(200);
+  await P.selectOption('#ab-e-reason', '인정조퇴'); await P.dispatchEvent('#ab-e-reason', 'change');
+  check('인정조퇴로 바꾸면 증빙 칸이 다시 열리고 목록(인정결석과 같은 것)', await P.evaluate(() => { const e = document.getElementById('ab-e-proof'); return !e.disabled && document.querySelectorAll('#ab-e-proofs option').length === 5; }));
+  await P.fill('#ab-e-proof', '의사소견서 또는 진단서'); await P.press('#ab-e-proof', 'Enter'); await wait(300);
+  const seq2 = await seqOf();
+  const pv2 = await P.evaluate(() => ({ title: (document.querySelector('#ab-paper .xf') || { textContent: '' }).textContent, label: document.getElementById('ab-prev-label').textContent }));
+  check('인정조퇴: 연번이 붙고(결석과 한 줄로), 확인서 "인정조퇴 확인서"·[인정조퇴]하였기에·증빙', seq2.some(x => /^\d+:인정조퇴$/.test(x)) && !seq2.some(x => x.startsWith('-:')) && /인정조퇴 확인서/.test(pv2.title) && /\[인정조퇴\]하였기에/.test(pv2.title) && /의사소견서 또는 진단서/.test(pv2.title) && /연번 \d+ · 3번/.test(pv2.label), [seq2, pv2.label]);
+  await P.click('#ab-tabs [data-tab="stat"]'); await wait(200);
+  check('현황: 3번 인정조퇴 1(조퇴 묶음), 결석 합계 0 그대로', await P.evaluate(() => [...document.querySelectorAll('#ab-stat tbody tr:nth-child(3) td')].map(td => td.textContent).join('|')) === '3번|사아자|0|0|0|0|0|0|1|0|1|📅 일자 확인 (1건)');
+  await P.click('#ab-tabs [data-tab="input"]'); await wait(200);
+  await P.click('#ab-list tr[data-id="' + lv.id + '"] button[title="지우기"]'); await wait(150);
+  await P.click('#custom-confirm-ok-btn'); await wait(300);
+  check('조퇴 기록을 지우면 다시 5건', await P.evaluate(() => document.querySelectorAll('#ab-list tbody tr[data-id]').length) === 5);
 
   // 휴일 더하기 → 일수 바뀜
   await P.click('#ab-tabs [data-tab="hol"]'); await wait(150);
@@ -395,7 +429,7 @@ function check(label, cond, detail) {
 
   // 저장: 한 건 = 키 하나, 서버엔 내 것으로만
   await wait(1500);
-  const keys = [...items.values()].filter(r => r.key.startsWith('ab-r-'));
+  const keys = [...items.values()].filter(r => r.key.startsWith('ab-r-') && r.value); // 지운 기록(조퇴 검사에서 넣었다 지운 것)은 빈 값으로 남음
   check('서버에 한 건씩 따로 저장(내 계정)', keys.length === 5 && keys.every(r => r.teacher_id === T1), keys.map(r => r.teacher_id + ':' + r.key));
 
   // 지우기
