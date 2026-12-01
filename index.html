@@ -5847,7 +5847,7 @@
   // 잠시 캐시에 쥐고 있을 수 있어서, 화면에 박아 둔 BUILD_ID와 저장소의 version.txt를
   // 주기적으로 견줘서 다르면 맨 위에 새로고침 띠를 띄운다.
   // 새 판을 올릴 때는 이 값과 version.txt를 함께 tools/판올리기.py로 맞춘다.
-  var BUILD_ID = '2026-12-01.3';
+  var BUILD_ID = '2026-12-01.4';
   var UPDATE_SHOWN = false;
   var SERVER_VERSION = null;
 
@@ -15188,7 +15188,8 @@
       // 엑셀: 이 학생의 교외체험학습 중 연번이 앞선 것들의 일수 합(이전 누적) / 이번 것까지 합(담임확인칸)
       const recs = abClassRecordsOf(r.g, r.c), me = recs.findIndex(function(x) { return x.id === r.id; });
       const before = recs.slice(0, me).filter(function(x) { return x.num === r.num && x.reason === '교외체험학습'; })
-        .reduce(function(a, x) { return a + abDays(x); }, 0);
+        .reduce(function(a, x) { return a + abDays(x); }, 0)
+        + (tripOn(r.g) ? Number(tripPriorOf(r.g, r.c, r.num).days) || 0 : 0); // 현황판 "기존" 칸에 직접 적은 일수도 이전 사용에(12/1 사용자: 기존 4일 학생의 신청서에 이전 사용이 0으로 나옴)
       // 둘째 장 = 결과보고서(한글 양식): 성명·학년 반 번·기간·총 사용일수(이번 것까지)·학생 이름만 채우고, 장소·학습 형태·제목·날짜·보호자는 학생이 손으로 씀.
       const fp = r.from ? r.from.split('-').map(Number) : null, tp = r.to ? r.to.split('-').map(Number) : null;
       const period = fp && tp ? fp[0] + '년 ' + fp[1] + '월 ' + fp[2] + '일  ~  ' + (tp[0] !== fp[0] ? tp[0] + '년 ' : '') + tp[1] + '월 ' + tp[2] + '일  ( ' + days + ' ) 일간' : '';

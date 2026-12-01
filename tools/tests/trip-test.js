@@ -268,6 +268,8 @@ function check(label, cond, detail) {
   check('기존 상자: 자동 0일 + 직접 적는 칸', /올해 기록에서 자동\s*0일/.test(await P.innerText('#trip-grid .trip-pop')) && await P.evaluate(() => document.activeElement.id === 'trip-pre-in'));
   await P.fill('#trip-pre-in', '7'); await P.fill('#trip-pre-memo', '1학기'); await P.press('#trip-pre-in', 'Enter'); await wait(400);
   check('서버 trip_prior 1건(7, 메모), 칸에 7✎, 총일수 7', tripPrior.size === 1 && [...tripPrior.values()][0].days === 7 && [...tripPrior.values()][0].memo === '1학기' && await P.evaluate(() => document.querySelector('#trip-grid tr[data-n="1"] td.c-pre').textContent) === '7✎' && (await tot(P, 1))[0] === '7', [...tripPrior.values()]);
+  const fvp = await P.evaluate(() => { const f = abFormValues({ id: 'x-test', reason: '교외체험학습', srv: true, g: 3, c: 1, num: 1, name: '가나다', from: '2026-12-01', to: '2026-12-02' }), f2 = abFormValues({ id: 'x-test2', reason: '교외체험학습', srv: true, g: 3, c: 1, num: 2, name: '라마바', from: '2026-12-21', to: '2026-12-21' }); return { L8: f.v.L8, I4: f.v.I4, total: f.v2.total, other: f2.v.L8 }; });
+  check('직접 적은 기존 7일이 신청서 "이전 사용"에 들어감(이전 7, 누적 9일, 결과보고서 총 9), 안 적은 학생은 그대로', fvp.L8 === 7 && fvp.I4 === '9일' && fvp.total === 9 && fvp.other === 3, fvp);
 
   console.log('[5] 📌 쓰는 기간 전부 넣기');
   check('담임 줄마다 📌 단추(추천 기간 넣기), 머리에도, 👥 단추는 없음', await P.evaluate(() => document.querySelectorAll('#trip-grid td.c-all .trip-all-btn').length === 5 && /📌/.test(document.querySelector('#trip-grid th.c-all').textContent) && /12\/1~11 · 12\/18~30 · 2\/1~2/.test(document.querySelector('#trip-grid th.c-all').title) && ![...document.querySelectorAll('#trip-ctrl button')].some(b => /여러 명/.test(b.textContent))));
