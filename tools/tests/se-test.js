@@ -393,7 +393,7 @@ handleDb = async function(pageInfo, req) {
   await P.click('#se-draft');
   await P.keyboard.press('End');
   await P.keyboard.type(' 토익 시험을 봄.'); await wait(2000);
-  const live = await P.evaluate(() => ({ res: document.getElementById('se-result').textContent, drf: localStorage.getItem('se-drf-3-1-1-a'), put: document.getElementById('se-put-state').textContent }));
+  const live = await P.evaluate(() => ({ res: [...document.querySelectorAll('#se-result .sgb-chip[data-check]')].map(b => b.title).join(' | '), drf: localStorage.getItem('se-drf-3-1-1-a'), put: document.getElementById('se-put-state').textContent }));
   check('편집 칸 치는 동안: 기재 불가(공인어학시험) 바로 표시, "최종과 달라요", 아직 저장·업로드 안 됨', /기재 불가 · 공인어학시험/.test(live.res) && /최종과 달라요/.test(live.put) && live.drf === null && upserts.length === 0, { live, upserts });
   await P.click('#se-memo'); await wait(2500);
   const after = await P.evaluate(() => ({ drf: localStorage.getItem('se-drf-3-1-1-a'), fin: localStorage.getItem('se-fin-3-1-1-a') }));
@@ -419,6 +419,18 @@ handleDb = async function(pageInfo, req) {
   await P.fill('#se-memo', '진로독서 줄이고, 큐리어톤'); await P.keyboard.press('Tab'); await wait(200);
   check('메모 저장', (await P.evaluate(() => JSON.parse(localStorage.getItem('se-st-3-1-1')).memo)) === '진로독서 줄이고, 큐리어톤');
 
+  // ---- 받은 내용 접기(12/1): 편집 칸에 넣으면 한 줄로 접힘 → ▸ 펼치기 ----
+  const fold = await P.evaluate(() => ({ fold: seFold, cards: document.querySelectorAll('#se-box-src .se-card').length, btn: document.getElementById('se-src-fold').textContent, sum: !!document.getElementById('se-sum'), comb: !!document.getElementById('se-combine-btn'), back: !!document.querySelector('#se-box-draft .sgb-ed .sgb-back'), prev: !!document.getElementById('sgb-preview') }));
+  check('편집 칸에 넣은 뒤 받은 내용은 한 줄로 접힘(카드·합치기 단추 없음, 합친 바이트는 보임), 점검 표시는 편집 칸 안에', fold.fold && fold.cards === 0 && /펼치기/.test(fold.btn) && fold.sum && !fold.comb && fold.back && !fold.prev, fold);
+  for (const z of [100, 125, 150]) {
+    await P.evaluate((z) => { document.getElementById('se-main').style.zoom = z / 100; }, z); await wait(150);
+    const al = await P.evaluate(() => { const ta = document.getElementById('se-draft'), b = ta.parentNode.querySelector('.sgb-back'), r1 = ta.getBoundingClientRect(), r2 = b.getBoundingClientRect(), m = b.querySelector('mark');
+      const rg = document.createRange(), cs = getComputedStyle(ta); return { dx: Math.abs(r1.left - r2.left), dy: Math.abs(r1.top - r2.top), dw: Math.abs(r1.width - r2.width), dh: Math.abs(r1.height - r2.height), same: b.textContent.replace(/\n\u200b$/, '') === ta.value, fz: getComputedStyle(b).fontSize === cs.fontSize, mark: !!m }; });
+    check('화면 배율 ' + z + '%: 뒤에 깐 글이 편집 칸과 같은 자리·크기·글', al.dx < 1 && al.dy < 1 && al.dw < 2 && al.dh < 2 && al.same && al.fz, al);
+  }
+  await P.evaluate(() => { document.getElementById('se-main').style.zoom = ''; }); await wait(100);
+  await P.click('#se-src-fold'); await wait(200);
+  check('▸ 펼치기 → 카드와 합치기 단추 다시', await P.evaluate(() => !seFold && document.querySelectorAll('#se-box-src .se-card').length > 0 && !!document.getElementById('se-combine-btn') && /접기/.test(document.getElementById('se-src-fold').textContent)));
   // ---- 받은 내용을 체크해도 스크롤 그대로(예전엔 체크할 때마다 맨 위로 올라감) ----
   await P.setViewportSize({ width: 1600, height: 560 }); await wait(200);
   const scr = await P.evaluate(async () => {

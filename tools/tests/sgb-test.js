@@ -20,6 +20,7 @@ let lastTs = Date.now();
 function nowIso() { lastTs = Math.max(Date.now(), lastTs + 1); return new Date(lastTs).toISOString(); }
 const pages = []; // {page, name, offline, realtimeDown}
 const guideFetches = [];
+const spellFetches = [];
 
 function seed(teacherId, obj) {
   for (const [k, v] of Object.entries(obj)) items.set(teacherId + '|' + k, { teacher_id: teacherId, key: k, value: v, updated_at: nowIso() });
@@ -147,6 +148,10 @@ async function openDevice(browser, name, uid, opts = {}) {
     if (url.startsWith('http://app.test/')) {
       if (url.includes('version.txt')) return route.fulfill({ body: 'x', contentType: 'text/plain' });
       const pathOnly = url.split('?')[0].split('#')[0].replace('http://app.test/', '');
+      if (pathOnly.startsWith('spell/')) { // ✏️ 오타 사전(일꾼·사전·용어 목록)
+        const f = path.join(ROOT, pathOnly); spellFetches.push(pathOnly);
+        if (fs.existsSync(f)) return route.fulfill({ body: fs.readFileSync(f), contentType: pathOnly.endsWith('.js') ? 'application/javascript' : pathOnly.endsWith('.txt') ? 'text/plain; charset=utf-8' : 'application/gzip' });
+      }
       if (pathOnly.startsWith('sgb/')) {
         const f = path.join(ROOT, pathOnly);
         if (fs.existsSync(f)) { if (pathOnly.endsWith('.json')) guideFetches.push(pathOnly); return route.fulfill({ body: fs.readFileSync(f), contentType: pathOnly.endsWith('.json') ? 'application/json' : 'application/pdf' }); }
@@ -188,7 +193,7 @@ function check(label, cond, detail) {
   const open = () => P.evaluate(() => { const pg = document.getElementById('se-page'); return pg.style.display === 'flex' && pg.classList.contains('sgbp-check'); });
   const type = async (t) => { await P.fill('#sgb-text', t); await wait(120); };
   const count = () => P.evaluate(() => document.getElementById('sgb-count').innerText.replace(/\s+/g, ' '));
-  const finds = () => P.evaluate(() => [...document.querySelectorAll('#sgb-result .sgb-find[data-check]')].map(e => (e.classList.contains('no') ? 'no:' : 'chk:') + e.dataset.check));
+  const finds = () => P.evaluate(() => [...document.querySelectorAll('#sgb-result .sgb-chip[data-check]')].map(e => (e.classList.contains('no') ? 'no:' : 'chk:') + e.dataset.check));
 
   // 바이트 세는 법(사용자가 준 규칙) — 함수 직접
   const c = await P.evaluate(() => [sgbCount('가나 다'), sgbCount('AB 1!'), sgbCount('가\n나'), sgbCount('가\r\n나'), sgbCount('')]);
@@ -263,11 +268,19 @@ function check(label, cond, detail) {
   check('"~하였다." → 명사형 종결 확인', f1.includes('chk:명사형 종결'), f1);
   check('영문 TOEIC도 표시', f1.includes('chk:영문 사용'), f1);
   check('기재 불가가 위에', f1.findIndex(x => x.startsWith('chk:')) > f1.lastIndexOf(f1.filter(x => x.startsWith('no:')).pop()), f1);
-  const marks = await P.evaluate(() => [...document.querySelectorAll('#sgb-preview mark.no')].map(m => m.innerText));
+  const marks = await P.evaluate(() => [...document.querySelectorAll('#sgb-view .sgb-ed .sgb-back mark.no')].map(m => m.textContent));
   check('미리보기에 빨간 색칠(TOEIC, 부광)', marks.some(m => m.includes('TOEIC')) && marks.some(m => m.includes('부광')), marks);
   check('줄바꿈 = 엔터 2바이트로 셈', await P.evaluate(() => { const t = document.getElementById('sgb-text').value; return sgbCount(t).bytes === sgbCount(t.replace('\n', '')).bytes + 2; }));
-  const pages = await P.evaluate(() => [...document.querySelectorAll('.sgb-find-page')].map(e => e.innerText));
-  check('근거 쪽 표시', pages.every(p => /^p\.\d+/.test(p)), pages);
+  check('아래에 따로 생기던 미리보기·카드는 없음(칩 띠만)', await P.evaluate(() => !document.getElementById('sgb-preview') && !document.querySelector('#sgb-result > .sgb-find') && !!document.querySelector('#sgb-result .sgb-strip')));
+  const pages = [];
+  for (const k of await P.evaluate(() => [...document.querySelectorAll('#sgb-result .sgb-chip[data-check]')].map(b => b.dataset.check))) {
+    await P.evaluate((k) => [...document.querySelectorAll('#sgb-result .sgb-chip[data-check]')].find(b => b.dataset.check === k).click(), k); await wait(40);
+    pages.push(await P.evaluate(() => { const p = document.querySelector('#sgb-result .sgb-pop .sgb-find-page'); return p ? p.textContent : ''; }));
+  }
+  check('칩을 누르면 설명 상자에 근거 쪽', pages.length > 0 && pages.every(p => /^p\.\d+/.test(p)), pages);
+  const h0 = await P.evaluate(() => document.getElementById('sgb-view').scrollHeight);
+  await P.click('#sgb-count'); await wait(60);
+  check('바깥을 누르면 설명 상자 닫힘', await P.evaluate(() => !document.querySelector('#sgb-result .sgb-pop')));
   await P.locator('#sgb-view').screenshot({ path: 'sgb.png' });
 
   await type('AI와 SNS, TV를 활용한 탐구 보고서를 작성함. 모둠 활동에서 역할을 성실히 수행함.');
@@ -278,7 +291,35 @@ function check(label, cond, detail) {
   await type('<b>굵게</b> 모의고사 2등급');
   const f3 = await finds();
   check('모의고사·등급 = 기재 불가', f3.includes('no:모의고사·학력평가 성적'), f3);
-  check('입력한 태그가 그대로 글자로 보임(HTML로 안 바뀜)', await P.evaluate(() => !document.querySelector('#sgb-preview b') && document.getElementById('sgb-preview').innerText.includes('<b>')));
+  check('입력한 태그가 그대로 글자로 보임(HTML로 안 바뀜)', await P.evaluate(() => !document.querySelector('#sgb-view .sgb-back b') && document.querySelector('#sgb-view .sgb-back').textContent.includes('<b>')));
+
+  // ✏️ 오타 의심: 자주 틀리는 표현(바로) + 브라우저 안 사전(spell/, 처음 한 번 받음) + 과목 용어 + 맞는 말
+  await type('아레니우스 식을 탐구햐였으며 리더쉽을 발휘함. 미세플라스틱 문제를 조사하고 결과를 표현할수있음. 쿼카쿼카 모둠 활동을 이끌었음.');
+  await P.waitForFunction(() => sgbSpell.state === 'ready' || sgbSpell.state === 'fail', null, { timeout: 20000 });
+  await wait(600);
+  const typo = () => P.evaluate(() => [...document.querySelectorAll('#sgb-result .sgb-chip.typo')].map(b => b.dataset.typo));
+  let tw = await typo();
+  check('사전 준비됨(일꾼·사전 2개·용어 목록을 한 번씩 받음)', await P.evaluate(() => sgbSpell.state) === 'ready' && ['spell/spell-worker.js', 'spell/ko.aff.gz', 'spell/ko.dic.gz', 'spell/terms-ko.txt'].every(f => spellFetches.filter(x => x === f).length === 1), [await P.evaluate(() => sgbSpell.state + ' ' + sgbSpell.err), spellFetches]);
+  check('오타 칩: 탐구햐였으며 · 리더쉽을 · 표현할수있음 · 쿼카쿼카 (과목 용어 아레니우스·미세플라스틱과 바른 낱말은 안 걸림)', tw.join(',') === '탐구햐였으며,리더쉽을,표현할수있음,쿼카쿼카', tw);
+  check('적는 칸 안에 파란 물결 밑줄 4곳', await P.evaluate(() => [...document.querySelectorAll('#sgb-view .sgb-back mark.typo')].map(m => m.textContent).join(',')) === '탐구햐였으며,리더쉽을,표현할수있음,쿼카쿼카');
+  check('뒤에 깐 글이 적는 칸과 같은 크기·같은 글', await P.evaluate(() => { const ta = document.getElementById('sgb-text'), b = ta.parentNode.querySelector('.sgb-back'); return Math.abs(b.offsetHeight - ta.offsetHeight) <= 1 && Math.abs(b.clientWidth - ta.clientWidth) <= 2 && b.textContent.replace(/\n​$/, '') === ta.value && getComputedStyle(b).fontSize === getComputedStyle(ta).fontSize && getComputedStyle(b).lineHeight === getComputedStyle(ta).lineHeight; }));
+  const chipClick = (w) => P.evaluate((w) => [...document.querySelectorAll('#sgb-result .sgb-chip.typo')].find(b => b.dataset.typo === w).click(), w);
+  await chipClick('리더쉽을'); await wait(80);
+  check('자주 틀리는 표현 → 고칠 말 바로(리더십을)', await P.evaluate(() => [...document.querySelectorAll('#sgb-result .sgb-pop [data-fix]')].map(b => b.dataset.fix).join(',')) === '리더십을');
+  await P.click('#sgb-result .sgb-pop [data-fix]'); await wait(200);
+  check('고칠 말을 누르면 문장이 바뀌고 칩이 사라짐', /리더십을 발휘함/.test(await P.inputValue('#sgb-text')) && !(await typo()).includes('리더쉽을'), await typo());
+  await chipClick('표현할수있음'); await wait(80);
+  check('띄어쓰기: 표현할수있음 → 표현할 수 있음', await P.evaluate(() => (document.querySelector('#sgb-result .sgb-pop [data-fix]') || { dataset: {} }).dataset.fix) === '표현할 수 있음');
+  await chipClick('탐구햐였으며'); await wait(900);
+  check('사전 낱말 → 고칠 말을 사전에서 찾음(탐구하였으며)', await P.evaluate(() => [...document.querySelectorAll('#sgb-result .sgb-pop [data-fix]')].map(b => b.dataset.fix)).then(l => l.includes('탐구하였으며')));
+  await chipClick('쿼카쿼카'); await wait(300);
+  await P.click('#sgb-result .sgb-pop [data-ok]'); await wait(200);
+  check('맞는 말 → 칩 사라지고 내 낱말(sgb-mywords)에 기억, 서버에도 올라감', !(await typo()).includes('쿼카쿼카') && await P.evaluate(() => localStorage.getItem('sgb-mywords')) === '["쿼카쿼카"]', await typo());
+  await type('쿼카쿼카 설게하고 됬다');
+  await wait(500);
+  tw = await typo();
+  check('다시 적어도 맞는 말은 안 걸림, 설게하고·됬다는 걸림', tw.join(',') === '설게하고,됬다', tw);
+  await P.locator('#sgb-view').screenshot({ path: 'sgb-typo.png' });
 
   // 학생 문장은 어디에도 저장되지 않음
   await type('홍길동 학생은 비밀 문장 확인용');
