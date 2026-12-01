@@ -5840,7 +5840,7 @@
   // 잠시 캐시에 쥐고 있을 수 있어서, 화면에 박아 둔 BUILD_ID와 저장소의 version.txt를
   // 주기적으로 견줘서 다르면 맨 위에 새로고침 띠를 띄운다.
   // 새 판을 올릴 때는 이 값과 version.txt를 함께 tools/판올리기.py로 맞춘다.
-  var BUILD_ID = '2026-12-01.1';
+  var BUILD_ID = '2026-12-01.2';
   var UPDATE_SHOWN = false;
   var SERVER_VERSION = null;
 
@@ -20201,7 +20201,13 @@
     const chosen = areas.filter(function(a) { return st.sel.indexOf(a.id) !== -1 && paGet(paNtKey(sub.id, cls.id, a.id, k)).trim(); });
     const joined = chosen.map(function(a) { return paGet(paNtKey(sub.id, cls.id, a.id, k)).trim(); }).join(' ');
     const jb = seBytes(joined);
-    h += '<div class="se-box se-sbox"><div class="se-sec"><span class="se-sec-title">📋 영역별 평가내용 — 넣을 것을 체크<span class="se-sum ' + (!chosen.length ? 'empty' : jb > lim ? 'over' : 'ok') + '">체크한 ' + chosen.length + '개 합치면 <b>' + paFmt(jb) + '</b> / ' + paFmt(lim) + '바이트</span></span></div>';
+    // 영역별 평가내용 접기(12/1, 편집기의 받은 내용과 같게): 편집 칸에 넣으면 한 줄로, 글이 있는 학생을 열면 접힌 채로, 편집 칸이 비면 늘 펼침, 설명서 예시는 펼친 채
+    const draft0 = paDraft(sub.id, cls.id, k), foldKey = sub.id + '|' + cls.id + '|' + k;
+    if (paFoldKey !== foldKey) { paFoldKey = foldKey; paFold = !!draft0.trim(); }
+    if (!draft0.trim() || paDemo) paFold = false;
+    h += '<div class="se-box se-sbox" id="pa-box-src"><div class="se-sec"><span class="se-sec-title">📋 영역별 평가내용' + (paFold ? '' : ' — 넣을 것을 체크') + '<span class="se-sum ' + (!chosen.length ? 'empty' : jb > lim ? 'over' : 'ok') + '">체크한 ' + chosen.length + '개 합치면 <b>' + paFmt(jb) + '</b> / ' + paFmt(lim) + '바이트</span></span>' +
+      (draft0.trim() ? '<button class="top-btn" id="pa-src-fold" style="font-size:11px; padding:2px 9px; margin-left:auto;" onclick="paToggleFold()" title="' + (paFold ? '영역별 평가내용을 다시 펼쳐 체크를 바꿔요' : '영역별 평가내용을 한 줄로 접어요') + '">' + (paFold ? '▸ 펼치기' : '▾ 접기') + '</button>' : '') + '</div>';
+    if (paFold) h += '</div>'; else {
     if (!areas.length) h += '<div class="se-muted">평가내용 칸을 쓰는 영역이 없어요(② 영역·배점에서 "평가내용 칸" 체크).</div>';
     areas.forEach(function(a) {
       const v = paGet(paNtKey(sub.id, cls.id, a.id, k)), on = st.sel.indexOf(a.id) !== -1, none = !v.trim();
@@ -20210,6 +20216,7 @@
         (none ? '' : '<div class="se-card-text">' + paEsc(v) + '</div>') + '</label>';
     });
     h += '<button class="top-btn" style="width:100%; padding:7px; font-weight:800; margin-top:4px;" onclick="paSkCombine()"' + (chosen.length ? '' : ' disabled') + '>체크한 내용을 합쳐서 편집 칸에 넣기</button></div>';
+    }
     h += '<div class="se-box se-sbox"><div class="se-sec"><span>✍️ 세특 편집 칸 — 다듬은 뒤 완성본에 넣기</span></div>' +
       '<textarea id="pa-draft" data-k="' + k + '" spellcheck="false" placeholder="합친 문장을 여기서 다듬어요. 바이트와 기재 불가 표현을 바로 점검해요." oninput="paSkDraftInput(this)" onchange="paSkDraftChange(this)" onblur="paSkDraftChange(this)">' + paEsc(paDraft(sub.id, cls.id, k)) + '</textarea>' +
       '<div class="pa-row" style="margin-top:6px;"><button class="top-btn" style="flex:1;" onclick="paSkClear()">지우기</button><button class="top-btn" id="pa-copy-btn" style="flex:1; font-weight:800;" onclick="paSkCopy()">📋 복사</button>' +
@@ -20236,9 +20243,11 @@
     if (ta.value.trim() && ta.value.trim() !== joined && !(await customConfirm('편집 칸에 이미 적힌 내용을 지우고 체크한 내용으로 바꿀까요?'))) return;
     ta.value = joined;
     paSkDraftChange(ta);
-    paSkCount();
-    ta.focus();
+    paFold = true; paRenderAll(); // 넣었으면 영역별 평가내용은 한 줄로 접어 편집 칸이 위로 올라오게
+    const ta2 = document.getElementById('pa-draft'); if (ta2) ta2.focus();
   }
+  let paFoldKey = '', paFold = false;
+  function paToggleFold() { paFold = !paFold; paRenderAll(); }
   function paSkDraftInput() { paSaveState('typing'); paSkCount(); }
   function paSkDraftChange(ta) {
     const x = paSkCtx();
@@ -20297,7 +20306,14 @@
     btn.textContent = '복사됨';
     btn._paT = setTimeout(function() { btn.textContent = btn._paOld; btn._paOld = null; }, 1200);
   }
-  function paSkClear() { const ta = document.getElementById('pa-draft'); if (!ta) return; ta.value = ''; paSkDraftChange(ta); paSkCount(); ta.focus(); }
+  function paSkClear() {
+    const ta = document.getElementById('pa-draft'); if (!ta) return;
+    ta.value = ''; paSkDraftChange(ta);
+    if (paFold) { paFold = false; paRenderAll(); } // 비웠으면 영역별 평가내용을 다시 펼쳐 고를 수 있게
+    const ta2 = document.getElementById('pa-draft');
+    if (ta2) { ta2.value = ''; ta2.focus(); } // 다시 그리면 편집 칸이 완성본 글로 채워질 수 있으니 비운 채로 둔다
+    paSkCount();
+  }
   function paSkFinHtml(sub, cls, ro) {
     const done = ro.filter(function(s) { return paGet(paFinKey(sub.id, cls.id, paSk(s))).trim(); }).length;
     let h = '<div class="se-muted" style="margin-bottom:6px;">완성 ' + done + ' / ' + ro.length + '명 — 복사를 누르면 나이스에 붙여 넣을 수 있게 복사돼요.</div>' +

@@ -439,6 +439,14 @@ async function setVal(P, sel, v) { await P.fill(sel, String(v)); await P.press(s
   check('체크하면 "체크한 1개 합치면 N바이트"', /체크한 1개 합치면/.test(await P.innerText('#pa-sk-editor')));
   await P.click('#pa-sk-editor button:has-text("합쳐서 편집 칸에")'); await P.waitForTimeout(150);
   check('합치기 → 편집 칸 + 바이트·점검', (await P.inputValue('#pa-draft')) === '반응 속도에 영향을 주는 요인을 실험으로 탐구함.' && /바이트/.test(await P.innerText('#pa-count')));
+  // 영역별 평가내용 접기(12/1): 편집 칸에 넣으면 한 줄로 접힘 → ▸ 펼치기 → 지우기 하면 다시 펼침
+  const pf = await P.evaluate(() => ({ cards: document.querySelectorAll('#pa-box-src .se-card').length, btn: (document.getElementById('pa-src-fold') || {}).textContent, sum: !!document.querySelector('#pa-box-src .se-sum'), back: !!document.querySelector('#pa-sk-editor .sgb-ed .sgb-back'), focus: document.activeElement && document.activeElement.id }));
+  check('편집 칸에 넣은 뒤 영역별 평가내용은 한 줄로 접힘(카드 없음, 합친 바이트는 보임), 커서는 편집 칸', pf.cards === 0 && /펼치기/.test(pf.btn || '') && pf.sum && pf.back && pf.focus === 'pa-draft', pf);
+  await P.click('#pa-src-fold'); await P.waitForTimeout(150);
+  check('▸ 펼치기 → 카드와 합치기 단추 다시', await P.evaluate(() => document.querySelectorAll('#pa-box-src .se-card').length > 0 && /접기/.test(document.getElementById('pa-src-fold').textContent)) && await P.isVisible('#pa-sk-editor button:has-text("합쳐서 편집 칸에")'));
+  await P.click('#pa-src-fold'); await P.waitForTimeout(150);
+  await P.click('#pa-sk-editor button:has-text("지우기")'); await P.waitForTimeout(200);
+  check('지우기 → 편집 칸 비고 영역별 평가내용 다시 펼침(접기 단추 없음)', (await P.inputValue('#pa-draft')) === '' && await P.evaluate(() => document.querySelectorAll('#pa-box-src .se-card').length > 0 && !document.getElementById('pa-src-fold')));
   await P.fill('#pa-draft', '반응 속도에 영향을 주는 요인을 실험으로 탐구하고 결과를 정리함.'); await P.press('#pa-draft', 'Tab');
   await P.click('#pa-put-btn'); await P.waitForTimeout(200);
   const fin = await lsKeys(P, '^pa-(fin|drf)-');
