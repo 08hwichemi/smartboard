@@ -29,6 +29,8 @@ async function openPage(browser) {
       if (url.includes('version.txt')) return route.fulfill({ body: BUILD_ID, contentType: 'text/plain' });
       if (url.includes('absence/forms.json')) return route.fulfill({ body: fs.readFileSync(path.join(ROOT, 'absence/forms.json')), contentType: 'application/json' });
       if (url.includes('lite.html')) return route.fulfill({ body: html, contentType: 'text/html; charset=utf-8' });
+      const sp = url.split('?')[0].replace('http://app.test/', '');
+      if (sp.startsWith('spell/') && fs.existsSync(path.join(ROOT, sp))) return route.fulfill({ body: fs.readFileSync(path.join(ROOT, sp)), contentType: sp.endsWith('.js') ? 'application/javascript' : sp.endsWith('.txt') ? 'text/plain; charset=utf-8' : 'application/gzip' }); // ✏️ 오타 사전
       return route.fulfill({ status: 404, body: '' });
     }
     if (url.includes('open.neis.go.kr/hub/schoolInfo')) {
@@ -360,6 +362,48 @@ async function openPage(browser) {
   const mixed = await page.evaluate(() => { window.__realLs.setItem('my-tt-1-1-s', '공용판값'); return localStorage.getItem('my-tt-1-1-s'); });
   check('공용판 키를 써도 개인판은 제 값', mixed === '화학');
   check('Object.keys(localStorage) 동작', await page.evaluate(() => Object.keys(localStorage).includes('lite-settings') && !Object.keys(localStorage).some(k => k.startsWith('lite:'))));
+
+  console.log('== 9. 최근에 넣은 것도 개인판에서: 결석계 조퇴 · 오타 의심 · 수행평가');
+  await page.click('#rail-absence-btn'); await wait(900);
+  await page.evaluate(() => abSetTab('input')); await wait(200);
+  const addAb = async (num, reason, from, proof) => {
+    await page.selectOption('#ab-n-num', String(num));
+    await page.selectOption('#ab-n-reason', reason); await page.dispatchEvent('#ab-n-reason', 'change');
+    await page.fill('#ab-n-from', from); await page.dispatchEvent('#ab-n-from', 'change');
+    if (proof) await page.fill('#ab-n-proof', proof);
+    await page.fill('#ab-n-detail', '테스트'); await page.press('#ab-n-detail', 'Enter'); await wait(300);
+  };
+  await addAb(1, '질병결석', '2026-04-01', '병원처방전');
+  await addAb(1, '질병조퇴', '2026-04-02');
+  await addAb(2, '인정조퇴', '2026-04-03', '의사소견서 또는 진단서');
+  const abl = await page.evaluate(() => [...document.querySelectorAll('#ab-list tbody tr[data-id]')].map(tr => tr.children[0].textContent + ':' + tr.querySelector('.ab-reason').textContent));
+  check('결석계: 결석·질병조퇴·인정조퇴 저장(연번 1 · - · 2), 내 자료로', abl.join(',') === '1:질병결석,-:질병조퇴,2:인정조퇴' && await page.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('ab-r-')).length === 3), abl);
+  check('인정조퇴 → 확인서 미리보기("인정조퇴 확인서")', /인정조퇴 확인서/.test(await page.evaluate(() => (document.querySelector('#ab-paper .xf') || { textContent: '' }).textContent)));
+  await page.click('#ab-list tbody tr[data-id]:nth-child(2)'); await wait(200);
+  check('질병조퇴 → 서류 없음 안내', /출력할 서류가 없어요/.test(await page.innerText('#ab-paper')));
+  await page.evaluate(() => abSetTab('stat')); await wait(300);
+  check('학생별 현황: 1번 결석 1 · 조퇴 1, 2번 인정조퇴 1', await page.evaluate(() => [...document.querySelectorAll('#ab-stat tbody tr')].slice(0, 2).map(tr => [...tr.children].slice(2, 11).map(td => td.textContent).join('')).join(',')) === '100011001,000000101');
+  check('🗓 현황판 탭은 개인판에 없음(서버가 없어서)', await page.evaluate(() => { const b = document.querySelector('#ab-tabs [data-tab="trip"]'); return !b || b.style.display === 'none'; }));
+  await page.evaluate(() => { Object.keys(localStorage).filter(k => k.startsWith('ab-r-')).forEach(k => localStorage.removeItem(k)); });
+  await page.click('#rail-sgb-btn'); await wait(500);
+  await page.evaluate(() => setSgbTab('check')); await wait(300);
+  await page.fill('#sgb-text', '탐구햐였으며 리더쉽을 발휘함. 토익 점수를 올림.'); await wait(200);
+  await page.waitForFunction(() => sgbSpell.state === 'ready' || sgbSpell.state === 'fail', null, { timeout: 20000 }); await wait(600);
+  const lt = await page.evaluate(() => ({ st: sgbSpell.state + ' ' + sgbSpell.err, typo: [...document.querySelectorAll('#sgb-result .sgb-chip.typo')].map(b => b.dataset.typo).join(','), no: document.querySelectorAll('#sgb-result .sgb-chip.no').length, marks: document.querySelectorAll('#sgb-pane-check .sgb-back mark').length }));
+  check('문장 점검: 오타 사전 준비 · 오타 칩(탐구햐였으며, 리더쉽을) · 기재 불가 칩 · 칸 안 표시', /^ready/.test(lt.st) && lt.typo === '탐구햐였으며,리더쉽을' && lt.no >= 1 && lt.marks >= 3, lt);
+  await page.evaluate(() => [...document.querySelectorAll('#sgb-result .sgb-chip.typo')].find(b => b.dataset.typo === '리더쉽을').click()); await wait(100);
+  await page.click('#sgb-result .sgb-pop [data-fix]'); await wait(200);
+  check('고칠 말 누르면 문장이 바뀜', /리더십을 발휘함/.test(await page.inputValue('#sgb-text')));
+  await page.evaluate(() => [...document.querySelectorAll('#sgb-result .sgb-chip.typo')].find(b => b.dataset.typo === '탐구햐였으며').click()); await wait(100);
+  await page.click('#sgb-result .sgb-pop [data-ok]'); await wait(200);
+  check('맞는 말 → 개인판 자료에 기억(lite: 접두어)', await page.evaluate(() => localStorage.getItem('sgb-mywords') === '["탐구햐였으며"]' && window.__realLs.getItem('lite:sgb-mywords') === '["탐구햐였으며"]'));
+  await page.evaluate(() => localStorage.removeItem('sgb-mywords'));
+  await page.fill('#sgb-text', '');
+  await page.evaluate(() => setSgbTab('edit')); await wait(700);
+  check('자율·진로·행발 편집기 열림(오류 없이)', await page.evaluate(() => !!document.getElementById('se-editor')) && errors.length === 0, errors);
+  await page.click('#rail-pa-btn'); await wait(800);
+  check('수행평가 열림(오류 없이)', await page.evaluate(() => document.getElementById('pa-page') ? document.getElementById('pa-page').style.display !== 'none' : true) && errors.length === 0, errors);
+  await page.click('#rail-home-btn'); await wait(400);
 
   check('페이지 JS 오류 없음', errors.length === 0, errors);
   await page.screenshot({ path: 'lite-home.png' });
