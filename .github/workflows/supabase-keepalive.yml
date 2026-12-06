@@ -8,14 +8,20 @@
 #  - 하나라도 실패하면 작업이 실패로 끝나고 GitHub가 저장소 주인에게 메일을 보낸다(→ Supabase 관리 화면 확인).
 #  - Actions 탭 → 이 작업 → Run workflow로 바로 돌려 볼 수 있다.
 #
-# 참고: GitHub는 저장소에 60일 동안 커밋이 없으면 이런 예약 작업을 자동으로 끈다.
-# 그럴 땐 저장소 Actions 탭에서 이 작업을 다시 켜면 된다.
+# GitHub는 저장소에 60일 동안 커밋이 없으면 이런 예약 작업을 자동으로 끈다(방학에 꺼지면 7일 뒤 서버가 멈춤).
+# 그래서 돌 때마다 맨 끝에서 이 작업을 스스로 "켜기"로 다시 눌러 둔다(12/6) — 커밋이 없어도 꺼지지 않게.
+# 그래도 꺼졌다면 저장소 Actions 탭에서 이 작업을 다시 켜면 된다.
+# 계정의 다른 저장소(면접ON·lab-manager·수시·이동수업·exam-proctor)가 쓰는 서버도 모두 아래 네 곳이라 이 작업 하나로 다 막는다(12/6 확인).
 name: Supabase 일시정지 방지
 
 on:
   schedule:
     - cron: '17 21 * * *' # 매일 한국 시각 06:17
   workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write # 맨 끝 "이 예약 작업 계속 켜 두기"에 필요
 
 jobs:
   ping:
@@ -38,3 +44,9 @@ jobs:
           ping '수시지원계획서' https://hkezugxscczasrfstord.supabase.co application_deletions sb_publishable_lDvMs3sU0X2dO670UNsngA__uGZ8hTV
           ping '부광고ON' https://sskfshlefbhniiqmdydd.supabase.co settings sb_publishable_QU_SvXD4sDJTvZbk3MsScw_dJMK-w4V
           exit $fail
+      - name: 이 예약 작업 계속 켜 두기(60일 커밋 없음 대비)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X PUT "repos/${{ github.repository }}/actions/workflows/supabase-keepalive.yml/enable" && echo '예약 작업 켜 둠'
