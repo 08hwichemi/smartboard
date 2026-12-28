@@ -35,18 +35,10 @@
       --accent-secondary: #E8B34C; --accent-secondary-soft: #3A2F1A; --accent-secondary-text: #F0C468; --on-accent-secondary: #2B2107; }
     [data-theme="wine"] { --bg-color: #FAF3F4; --card-bg: #FFFFFF; --text-main: #3A2226; --text-sub: #8C6870; --border-color: #ECD9DC; --accent-color: #7A2E3A; --tt-bg: #F5E9EA; --accent-soft: #F3E1E4; --alert: #A23B2E; --alert-bg: #FBEAE6; --alert-border: #E9BEB3;
       --accent-secondary: #D4A24C; --accent-secondary-soft: #FBF0DC; --accent-secondary-text: #96731F; --on-accent-secondary: #4A3510; }
-    [data-theme="lavender"] { --bg-color: #F6F4FA; --card-bg: #FFFFFF; --text-main: #2E2A3D; --text-sub: #837C99; --border-color: #E4DEF0; --accent-color: #5B4B8A; --tt-bg: #EFEBF7; --accent-soft: #EAE5F5; --alert: #9E4534; --alert-bg: #FAEAE7; --alert-border: #E5BBAF;
-      --accent-secondary: #E0A458; --accent-secondary-soft: #FBEEDC; --accent-secondary-text: #A97A2E; --on-accent-secondary: #4A3410; }
-    [data-theme="slate"] { --bg-color: #F2F4F7; --card-bg: #FFFFFF; --text-main: #232A36; --text-sub: #767F8F; --border-color: #DEE3EA; --accent-color: #445068; --tt-bg: #E9ECF1; --accent-soft: #E4E8EE; --alert: #A03D2A; --alert-bg: #F9E9E4; --alert-border: #E6BBAC;
-      --accent-secondary: #E8735C; --accent-secondary-soft: #FBE4DF; --accent-secondary-text: #C14E37; --on-accent-secondary: #FFFFFF; }
-    [data-theme="forest"] { --bg-color: #F4F6F1; --card-bg: #FFFDF9; --text-main: #2B3324; --text-sub: #7C8A6E; --border-color: #E1E6D8; --accent-color: #3F5B3A; --tt-bg: #EBEFE6; --accent-soft: #E4EBDF; --alert: #9C4A22; --alert-bg: #F8EAE0; --alert-border: #E3BC9E;
-      --accent-secondary: #D9822B; --accent-secondary-soft: #FBEBD7; --accent-secondary-text: #A85F1B; --on-accent-secondary: #FFFFFF; }
     [data-theme="amber"] { --bg-color: #FFFBEA; --card-bg: #FFFFFF; --text-main: #3A3006; --text-sub: #8C7F45; --border-color: #F0E4B8; --accent-color: #7A6E00; --tt-bg: #FFF7DC; --accent-soft: #F5EFCA; --alert: #A04A1C; --alert-bg: #FBEBDD; --alert-border: #E9BC96;
       --accent-secondary: #2F6F8F; --accent-secondary-soft: #E1EEF3; --accent-secondary-text: #1F5069; --on-accent-secondary: #FFFFFF; }
     [data-theme="coral"] { --bg-color: #FDF4F1; --card-bg: #FFFFFF; --text-main: #3A2118; --text-sub: #96725F; --border-color: #F0DCD3; --accent-color: #B8452B; --tt-bg: #FAEAE4; --accent-soft: #F7E2DA; --alert: #8B2F1C; --alert-bg: #F8E4DE; --alert-border: #E7BBAC;
       --accent-secondary: #3D6EA5; --accent-secondary-soft: #E2EBF5; --accent-secondary-text: #2A507A; --on-accent-secondary: #FFFFFF; }
-    [data-theme="sky"] { --bg-color: #F1F8FA; --card-bg: #FFFFFF; --text-main: #16323A; --text-sub: #6C8F98; --border-color: #DCEBEE; --accent-color: #1B7A96; --tt-bg: #E7F3F5; --accent-soft: #DFF0F3; --alert: #A23B2A; --alert-bg: #FBEAE4; --alert-border: #E8BBAC;
-      --accent-secondary: #E0954A; --accent-secondary-soft: #FBEEDE; --accent-secondary-text: #A8672B; --on-accent-secondary: #FFFFFF; }
 
     body { margin: 0; padding: 0; background-color: var(--bg-color); font-family: "IBM Plex Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: -0.01em; color: var(--text-main); height: 100vh; box-sizing: border-box; overflow: hidden; transition: background-color 0.3s, color 0.3s; }
     /* 입력칸 예시 글씨(placeholder)는 연하게 — 진하면 진짜 적힌 내용처럼 보여서(10/1 사용자 요청). 테마마다 글자색(--text-sub)을 반쯤 비치게 */
@@ -144,7 +136,8 @@
     /* Tab 키로 옮길 때만 지금 자리를 남색 테두리로(마우스로 누를 땐 안 보임) */
     button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visible, input[type="checkbox"]:focus-visible, input[type="radio"]:focus-visible, input[type="range"]:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
     input[type="range"] { accent-color: var(--accent-color); }
-    .top-btn.theme-active { background: var(--card-bg); color: var(--accent-color); font-weight: 800; box-shadow: 0 2px 5px rgba(0,0,0,0.08); }
+    /* 선택 표시(12/28 사용자: "무엇이 선택되어 있는지 티가 잘 안 나"): 고른 것은 강조색으로 채운다 — 뉴스 탭·휴대폰 탭과 같은 규칙. 흰 알약 + 옅은 그림자는 베이지·다크에서 거의 안 보였음 */
+    .top-btn.theme-active { background: var(--accent-color); border-color: var(--accent-color); color: var(--on-accent); font-weight: 800; box-shadow: 0 1px 3px rgba(0,0,0,0.16); }
     .top-btn:hover { filter: brightness(0.95); transform: translateY(-1px); }
     
     .dashboard { display: grid; grid-template-columns: 1.15fr 1.15fr 0.85fr 0.85fr; gap: 12px; height: 100%; min-height: 0; padding: 12px; box-sizing: border-box; transition: 0.4s; }
@@ -303,7 +296,7 @@
 
     .tab-switch { display: flex; flex-shrink: 0; background: var(--tt-bg); border-radius: 8px; padding: 2px; border: 1px solid var(--border-color); overflow: hidden; }
     .tab-btn { padding: 4px 12px; font-size: 12px; font-weight: 700; color: var(--text-sub); background: transparent; border: none; border-radius: 6px; cursor: pointer; transition: 0.2s; white-space: nowrap; }
-    .tab-btn.active { background: var(--card-bg); color: var(--accent-color); box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+    .tab-btn.active { background: var(--accent-color); color: var(--on-accent); box-shadow: 0 1px 3px rgba(0,0,0,0.16); }
 
     .admin-tab-btn { display:flex; align-items:center; gap:7px; text-align:left; padding:9px 10px; border-radius:8px; border:none; background:transparent; color:var(--text-sub); font-size:12.5px; font-weight:700; cursor:pointer; white-space:nowrap; }
     .admin-tab-btn:hover { background: var(--bg-color); color: var(--text-main); }
@@ -838,7 +831,7 @@
        어려웠다 — 동그라미 옆에 테마 이름을 같이 보여주는 "칩" 형태로 바꿨다. */
     .theme-chip { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 8px; border: 1.5px solid var(--border-color); background: var(--card-bg); cursor: pointer; font-size: 11.5px; font-weight: 700; color: var(--text-main); white-space: nowrap; }
     .theme-chip:hover { background: var(--bg-color); }
-    .theme-chip.theme-active { border-color: var(--accent-color); background: var(--accent-soft); }
+    .theme-chip.theme-active { border-color: var(--accent-color); background: var(--accent-soft); color: var(--accent-color); box-shadow: 0 0 0 1.5px var(--accent-color); }
     .theme-chip-dot { width: 17px; height: 17px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(0,0,0,0.15); box-sizing: border-box; }
     .theme-chip-random .theme-chip-dot { background: conic-gradient(from 0deg, #E5484D, #F5A623, #F7D336, #4CAF6D, #3D8BFF, #9B6BD6, #E5484D); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 10px; font-weight: 900; text-shadow: 0 0 2px rgba(0,0,0,0.5); }
 
@@ -2350,7 +2343,7 @@
       --accent-secondary: #E596A8; --accent-secondary-soft: #FBE4EA; --accent-secondary-text: #AD4D66; --on-accent-secondary: #3D1620;
       --d-band-a: #D3C9EF; --d-band-b: #F6C9D4; --d-on-band: #2C2640; --d-frame: #4B3F78; }
     /* 진한 테마들은 머리 색을 테마 색에서 그대로 만든다(위 :root의 파스텔 값을 되돌림) */
-    [data-theme="navy"], [data-theme="milky"], [data-theme="mint"], [data-theme="wine"], [data-theme="lavender"], [data-theme="slate"], [data-theme="forest"], [data-theme="amber"], [data-theme="coral"], [data-theme="sky"], [data-theme="random"], [data-theme="dark"] {
+    [data-theme="navy"], [data-theme="milky"], [data-theme="mint"], [data-theme="wine"], [data-theme="amber"], [data-theme="coral"], [data-theme="random"], [data-theme="dark"] {
       --d-band-a: var(--accent-color); --d-band-b: color-mix(in srgb, var(--accent-secondary-text) 86%, #000); --d-on-band: #FFFFFF; --d-frame: color-mix(in srgb, var(--accent-color) 58%, #000); }
     [data-theme="dark"] { --d-band-a: #2F6695; --d-band-b: #8A6414; --d-frame: #06080B; --d-deep: #0B0D11; --d-page: var(--bg-color); }
 
@@ -2376,7 +2369,7 @@
     html[data-design="tab"] :is(#main-dashboard, #m-content) #my-tt-name, html[data-design="band"] :is(#main-dashboard, #m-content) #my-tt-name { color: inherit !important; }
     html[data-design="tab"] :is(#main-dashboard, #m-content) #active-semester-label, html[data-design="band"] :is(#main-dashboard, #m-content) #active-semester-label { background: color-mix(in srgb, var(--d-on-band) 16%, transparent) !important; color: inherit !important; }
     html[data-design="tab"] :is(#main-dashboard, #m-content) .tab-switch { align-self: stretch; gap: 3px; padding: 0; background: none; border: 0; border-radius: 0; overflow: visible; }
-    html[data-design="tab"] :is(#main-dashboard, #m-content) .tab-btn { padding: 0 12px !important; border-radius: 10px 10px 0 0; background: color-mix(in srgb, var(--k) 32%, var(--card-bg)); color: var(--text-main); box-shadow: none; }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) .tab-btn { padding: 0 12px !important; border-radius: 10px 10px 0 0; margin-top: 5px; background: color-mix(in srgb, var(--k) 20%, var(--card-bg)); color: var(--text-sub); box-shadow: none; }
     html[data-design="tab"] :is(#main-dashboard, #m-content) :is(#search-tt-widget, #left-bottom-cal) .tab-btn { padding: 0 9px !important; }
     @media (max-width: 1700px) { /* 노트북: 탭 세 개와 선생님 고르기(또는 글자 크기·달 이동)가 한 줄에 들어가도록 더 좁힘 */
       html[data-design] :is(#main-dashboard, #m-content) :is(#search-tt-widget, #left-bottom-cal) .tab-btn { padding-left: 5px !important; padding-right: 5px !important; font-size: 11.5px; letter-spacing: -0.3px; }
@@ -2393,7 +2386,7 @@
       html[data-design] :is(#half-cal-month-label, #big-cal-month-label) { min-width: 52px !important; font-size: 13px !important; }
       html[data-design] :is(#half-cal-nav, #left-bottom-cal .widget-title > div) { gap: 2px !important; }
     }
-    html[data-design="tab"] :is(#main-dashboard, #m-content) .tab-btn.active { background: var(--k); color: var(--d-on-band); }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) .tab-btn.active { margin-top: 0; background: var(--k); color: var(--d-on-band); }
     /* 할 일: 첫 줄(업무·상담 탭)이 색인 줄, 둘째 줄(도구)은 카드 안 */
     /* 색인 탭·걸친 제목은 카드 바탕이 내용 뒤에 깔리는 구조라, 낮은 화면에서 시간표가 카드 아래로 넘치면 아래 카드 위에 겹쳐 보임 → 카드에서 잘라 냄 */
     html[data-design="tab"] :is(#main-dashboard, #m-content) .timetable-widget, html[data-design="legend"] :is(#main-dashboard, #m-content) .timetable-widget, html[data-design="tab"] #staff-grid .widget, html[data-design="legend"] #staff-grid .widget { overflow: hidden; overflow: clip; }
@@ -2548,6 +2541,7 @@
     .todo-prog { flex: none; display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 12px; font-weight: 600; color: var(--text-sub); white-space: nowrap; }
     .todo-prog i { flex: 1; height: 6px; border-radius: 3px; background: var(--tt-bg); overflow: hidden; }
     .todo-prog i::before { content: ""; display: block; height: 100%; background: var(--accent-color); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform .3s ease-out; }
+    html:is([data-design="tint"], [data-design="frame"], [data-design="float"]) .tab-btn.active .todo-bdg { background: var(--on-accent); color: var(--accent-color); }
     .todo-bdg { display: inline-block; min-width: 16px; height: 16px; margin-left: 5px; padding: 0 4px; box-sizing: border-box; border-radius: 8px; background: var(--accent-color); color: var(--on-accent); font-size: 11px; font-weight: 700; font-style: normal; line-height: 16px; text-align: center; vertical-align: 1px; }
     #dz-snack { position: fixed; left: 50%; bottom: 24px; z-index: 100001; max-width: calc(100vw - 24px); box-sizing: border-box; transform: translate(-50%, 12px); display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 10px; background: var(--text-main); color: var(--card-bg); font-size: 14px; font-weight: 600; white-space: nowrap; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; }
     #dz-snack.show { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
@@ -2577,7 +2571,7 @@
     .tp-designs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
     .tp-design { display: grid; justify-items: center; gap: 6px; padding: 9px 4px 7px; border: 1.5px solid var(--border-color); border-radius: 8px; background: var(--card-bg); color: var(--text-main); font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
     .tp-design:hover { background: var(--bg-color); }
-    .tp-design.theme-active { border-color: var(--accent-color); background: var(--accent-soft); }
+    .tp-design.theme-active { border-color: var(--accent-color); background: var(--accent-soft); color: var(--accent-color); box-shadow: 0 0 0 1.5px var(--accent-color); }
     .tp-pv { position: relative; width: 46px; height: 32px; overflow: hidden; border-radius: 4px; background: var(--bg-color); box-shadow: inset 0 0 0 1px var(--border-color); }
     .tp-pv::before, .tp-pv::after { content: ""; position: absolute; }
     .tp-pv::before { inset: 6px 7px; border-radius: 3px; background: var(--card-bg); }
@@ -2591,6 +2585,8 @@
     .tp-pv-legend::before { inset: 9px 7px 5px; border: 1.5px solid var(--accent-color); background: none; }
     .tp-pv-legend::after { left: 12px; top: 7px; width: 14px; height: 4px; background: var(--accent-color); box-shadow: 0 0 0 2px var(--card-bg); }
     .tp-pv-float::before { border-radius: 8px; box-shadow: 0 4px 7px rgba(0, 0, 0, .28); }
+    .tp-design-random { grid-column: span 3; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 6px 10px; }
+    .tp-rand-dot { width: 17px; height: 17px; border-radius: 5px; box-sizing: border-box; border: 1.5px dashed var(--accent-color); color: var(--accent-color); font-size: 10px; font-weight: 800; line-height: 14px; text-align: center; flex-shrink: 0; }
     #theme-menu-dropdown { width: 392px; box-sizing: border-box; }
     #m-theme-sheet { display: none; position: fixed; inset: 0; z-index: 9000; align-items: flex-end; justify-content: center; background: rgba(20, 24, 32, .45); }
     #m-theme-sheet.open { display: flex; }
@@ -2734,12 +2730,8 @@
               <button class="theme-select-btn theme-chip" id="theme-btn-mint" data-tp-theme="mint" onclick="changeTheme('mint')" title="민트"><span class="theme-chip-dot" style="background:#1F6E5C;"></span>민트</button>
               <button class="theme-select-btn theme-chip" id="theme-btn-dark" data-tp-theme="dark" onclick="changeTheme('dark')" title="다크"><span class="theme-chip-dot" style="background:#14161B;"></span>다크</button>
               <button class="theme-select-btn theme-chip" id="theme-btn-wine" data-tp-theme="wine" onclick="changeTheme('wine')" title="버건디"><span class="theme-chip-dot" style="background:#7A2E3A;"></span>버건디</button>
-              <button class="theme-select-btn theme-chip" id="theme-btn-lavender" data-tp-theme="lavender" onclick="changeTheme('lavender')" title="라벤더"><span class="theme-chip-dot" style="background:#5B4B8A;"></span>라벤더</button>
-              <button class="theme-select-btn theme-chip" id="theme-btn-slate" data-tp-theme="slate" onclick="changeTheme('slate')" title="슬레이트"><span class="theme-chip-dot" style="background:#445068;"></span>슬레이트</button>
-              <button class="theme-select-btn theme-chip" id="theme-btn-forest" data-tp-theme="forest" onclick="changeTheme('forest')" title="포레스트"><span class="theme-chip-dot" style="background:#3F5B3A;"></span>포레스트</button>
               <button class="theme-select-btn theme-chip" id="theme-btn-amber" data-tp-theme="amber" onclick="changeTheme('amber')" title="앰버(골드)"><span class="theme-chip-dot" style="background:#7A6E00;"></span>앰버</button>
               <button class="theme-select-btn theme-chip" id="theme-btn-coral" data-tp-theme="coral" onclick="changeTheme('coral')" title="코랄"><span class="theme-chip-dot" style="background:#B8452B;"></span>코랄</button>
-              <button class="theme-select-btn theme-chip" id="theme-btn-sky" data-tp-theme="sky" onclick="changeTheme('sky')" title="스카이"><span class="theme-chip-dot" style="background:#1B7A96;"></span>스카이</button>
               <button class="theme-select-btn theme-chip theme-chip-random" id="theme-btn-random" data-tp-theme="random" onclick="changeTheme('random')" title="오늘의 랜덤 색 (매일 바뀜)"><span class="theme-chip-dot">?</span>오늘의 랜덤</button>
             </div>
             <div class="tp-h">디자인</div>
@@ -2750,6 +2742,7 @@
               <button class="tp-design" id="design-btn-frame" data-tp-design="frame" onclick="changeDesign('frame')"><span class="tp-pv tp-pv-frame"></span>어두운 틀</button>
               <button class="tp-design" id="design-btn-legend" data-tp-design="legend" onclick="changeDesign('legend')"><span class="tp-pv tp-pv-legend"></span>걸친 제목</button>
               <button class="tp-design" id="design-btn-float" data-tp-design="float" onclick="changeDesign('float')"><span class="tp-pv tp-pv-float"></span>뜬 카드</button>
+              <button class="tp-design tp-design-random" id="design-btn-random" data-tp-design="random" onclick="changeDesign('random')" title="오늘의 랜덤 디자인 (매일 바뀜)"><span class="tp-rand-dot" aria-hidden="true">?</span>오늘의 랜덤</button>
             </div>
           </div>
         </div>
@@ -6149,7 +6142,7 @@
     { selector: '#app-rail', title: '📌 왼쪽 메뉴', desc: '"공통" 아래는 명렬표·단축키·생기부·수행평가·양식·좌석배치표·월간일정표, "학급" 아래는 담임 선생님이 주로 쓰는 결석계·조퇴증이에요. 같은 버튼을 한 번 더 누르면 홈으로 돌아와요.\n\n각 화면 위쪽의 "📖 설명서"를 누르면 그 화면 사용법을 볼 수 있어요.' },
     { selector: '.top-center-bar', title: '⏰ 지금 이 시간', desc: '⚙️ 설정의 일과 시간(교시·조회·점심·청소·종례)으로 지금이 몇 교시인지, 쉬는 시간인지를 계산해 보여 줘요. 아래 얇은 바는 그 시간이 얼마나 지났는지예요.' },
     { selector: '#btn-backup', title: '💾 백업', desc: '서버가 없어서 모든 자료가 이 컴퓨터의 브라우저에만 있어요. 백업 폴더를 정해 두면 자료가 바뀔 때마다 몇 분 안에 그 폴더의 파일 하나에 저절로 저장돼요(지난주 파일도 하나 남아요).\n\n다른 컴퓨터로 옮길 때도 이 파일로 복원해요. 학생 이름·전화·결석 기록이 들어 있으니 공용 PC·메신저에 두지 마세요.' },
-    { selector: '#theme-btn-group', title: '🎨 테마', desc: '"테마" 버튼을 누르면 색(15가지와 "오늘의 랜덤")과 카드 디자인(6가지)을 따로 고를 수 있어요. 누르면 바로 바뀌어요.', modal: function() { document.getElementById('theme-menu-dropdown').style.display = 'block'; } },
+    { selector: '#theme-btn-group', title: '🎨 테마', desc: '"테마" 버튼을 누르면 색(11가지와 "오늘의 랜덤")과 카드 디자인(6가지와 "오늘의 랜덤")을 따로 고를 수 있어요. 누르면 바로 바뀌어요.', modal: function() { document.getElementById('theme-menu-dropdown').style.display = 'block'; } },
     { selector: '#upcoming-schedule-pill', title: '📅 다가오는 학사일정', desc: '⚙️ 설정에서 고른 학교의 나이스 학사일정이 앞으로 90일치 옆으로 흘러가요.' },
     { selector: '#favorites-panel', title: '🔗 즐겨찾기', desc: '자주 가는 사이트 8개를 등록해 두는 칸이에요. 빈 칸(+)이나 오른쪽 위 ⚙ 버튼을 눌러 이름과 주소를 적어요.' },
     { selector: '#dday-panel', title: '⏳ D-DAY', desc: '칸을 눌러 날짜와 설명(예: 2차 지필평가)을 적으면 D-day가 저절로 계산돼요. 두 개까지 따로 정할 수 있어요.' },
@@ -6171,7 +6164,7 @@
   // 잠시 캐시에 쥐고 있을 수 있어서, 화면에 박아 둔 BUILD_ID와 저장소의 version.txt를
   // 주기적으로 견줘서 다르면 맨 위에 새로고침 띠를 띄운다.
   // 새 판을 올릴 때는 이 값과 version.txt를 함께 tools/판올리기.py로 맞춘다.
-  var BUILD_ID = '2026-12-28.5';
+  var BUILD_ID = '2026-12-28.6';
   var UPDATE_SHOWN = false;
   var SERVER_VERSION = null;
 
@@ -7977,7 +7970,7 @@
     { selector: '.top-center-bar', title: '지금 이 시간', desc: '지금이 몇 교시인지, 쉬는 시간인지를 설정된 일과 시간표를 기준으로 자동 계산해서 보여줘요. 아래 얇은 바는 그 시간이 얼마나 지났는지 나타내는 진행률이에요.' },
     { selector: '#btn-notice', title: '📢 공지 보내기', desc: '전체 선생님 화면에 팝업으로 뜨는 공지를 보낼 수 있어요. 보낸 공지는 오른쪽 "공지 & 소담소담" 목록에도 계속 남아요.' },
     { selector: '#btn-backup', title: '💾 백업', desc: '화면에 입력한 캘린더·할 일·즐겨찾기 등을 파일로 저장하고, 필요할 때 그 파일로 다시 복원할 수 있어요. 15일마다 다운로드 폴더에 자동으로도 백업 파일이 생겨요.' },
-    { selector: '#theme-btn-group', title: '🎨 테마', desc: '"테마" 버튼을 누르면 색(15가지와 "오늘의 랜덤")과 카드 디자인(6가지)을 따로 고를 수 있어요. 누르면 바로 바뀌고, 지금 고른 것은 테두리로 표시돼요.', modal: function() { document.getElementById('theme-menu-dropdown').style.display = 'block'; } },
+    { selector: '#theme-btn-group', title: '🎨 테마', desc: '"테마" 버튼을 누르면 색(11가지와 "오늘의 랜덤")과 카드 디자인(6가지와 "오늘의 랜덤")을 따로 고를 수 있어요. 누르면 바로 바뀌고, 지금 고른 것은 테두리로 표시돼요.', modal: function() { document.getElementById('theme-menu-dropdown').style.display = 'block'; } },
     { selector: '#schedule-overlay .modal-box', title: '🗓️ 시간표 관리', desc: '이 버튼을 누르면 이렇게 모달이 열려요. 위에서 선생님을 고른 뒤 "✏️ 수정"을 누르면 그 선생님 시간표를 직접 고칠 수 있고, "+ 새 선생님 추가"로 새 시간표를 만들 수도 있어요.', modal: function() { openScheduleModal(); } },
     { selector: '#duty-overlay .modal-box', title: '🌙 야자 감독표', desc: '이렇게 감독표가 열려요. 기본은 보기 전용이고, "✏️ 수정 모드"를 눌러야 편집·추가·삭제 버튼이 나타나요(실수 방지를 위해서예요).', modal: function() { openDutyModal('야자감독', '🌙'); } },
     { selector: '#duty-overlay .modal-box', title: '🍱 급식 감독표', desc: '같은 방식으로 급식 감독 일정도 확인·수정할 수 있어요.', modal: function() { openDutyModal('급식감독', '🍱'); } },
@@ -12599,7 +12592,10 @@
     };
   }
 
+  // 2026-12 색 정리: 서로 비슷한 색 4가지를 뺌(12/28 사용자). 그 색을 쓰던 사람은 가장 비슷한 색으로 넘어간다.
+  const THEME_MOVED = { 'lavender': 'p-lav', 'slate': 'navy', 'sky': 'default', 'forest': 'p-sage' };
   function changeTheme(t) {
+    if (THEME_MOVED[t]) t = THEME_MOVED[t];
     THEME_COLOR_VARS.forEach(function(v) { document.documentElement.style.removeProperty(v); });
     if (t === 'random') {
       document.documentElement.setAttribute('data-theme', 'random');
@@ -12619,10 +12615,22 @@
   // 카드 디자인(모양): 색 테마와 따로 고른다. <html data-design="…">으로 걸고 CSS(html[data-design])가 모양을 바꾼다.
   // 고른 값은 'cardDesign'에 저장(다른 기기로도 따라감). 고른 적 없으면 색인 탭.
   const CARD_DESIGNS = ['tab', 'band', 'tint', 'frame', 'legend', 'float'];
+  const CARD_DESIGN_NAMES = { 'tab': '색인 탭', 'band': '머리띠', 'tint': '색면', 'frame': '어두운 틀', 'legend': '걸친 제목', 'float': '뜬 카드' };
+  // "오늘의 랜덤" 디자인: 색의 "오늘의 랜덤"과 같은 날짜 씨앗이라 어느 기기에서 봐도 같고, 날짜가 바뀌면 다른 모양이 된다(12/28 사용자).
+  function randomDesignForToday() {
+    const rand = seededRandom01('smartboard-design-' + new Date().toISOString().slice(0, 10));
+    return CARD_DESIGNS[Math.floor(rand() * CARD_DESIGNS.length)];
+  }
+  // d = 고른 값('random' 포함). 화면(<html data-design>)에는 실제 모양을 걸고, 단추 표시는 고른 값에 한다.
   function applyDesign(d) {
-    if (CARD_DESIGNS.indexOf(d) < 0) d = 'tab';
-    document.documentElement.setAttribute('data-design', d);
-    document.querySelectorAll('[data-tp-design]').forEach(function(btn) { btn.classList.toggle('theme-active', btn.getAttribute('data-tp-design') === d); });
+    if (d !== 'random' && CARD_DESIGNS.indexOf(d) < 0) d = 'tab';
+    const shown = d === 'random' ? randomDesignForToday() : d;
+    document.documentElement.setAttribute('data-design', shown);
+    document.querySelectorAll('[data-tp-design]').forEach(function(btn) {
+      const k = btn.getAttribute('data-tp-design');
+      btn.classList.toggle('theme-active', k === d);
+      if (k === 'random') btn.title = '오늘의 랜덤 디자인 (매일 바뀜)' + (d === 'random' ? ' — 오늘은 ' + CARD_DESIGN_NAMES[shown] : '');
+    });
     return d;
   }
   function changeDesign(d) {
@@ -12640,7 +12648,7 @@
   function changeThemeMark() {
     const t = localStorage.getItem('theme') || 'default';
     document.querySelectorAll('[data-tp-theme]').forEach(function(btn) { btn.classList.toggle('theme-active', btn.getAttribute('data-tp-theme') === t); });
-    applyDesign(document.documentElement.getAttribute('data-design'));
+    applyDesign(localStorage.getItem('cardDesign') || 'tab');
   }
 
   // ----- 좌석배치표 -----

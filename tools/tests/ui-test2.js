@@ -205,7 +205,9 @@ function check(label, cond, detail) {
   const calPos = await calBtns('#left-bottom-cal');
   await pc.page.evaluate(() => switchMainTab('halfcal')); await wait(300);
   const halfPos = await calBtns('#search-tt-widget');
-  check('캘린더/1/2 캘린더 버튼 위치·크기 같음', calPos.length >= 8 && JSON.stringify(calPos) === JSON.stringify(halfPos), { calPos, halfPos });
+  // 색인 탭 디자인은 고른 탭만 5px 높게 보이므로(선택 표시), 탭 3개는 가로 위치·너비만 비교하고 나머지 단추는 위치·크기 전부 비교
+  const samePos = (a, b) => a.length === b.length && a.every((v, i) => { const x = v.split(','), y = b[i].split(','); return i < 3 ? (x[0] === y[0] && x[1] === y[1] && x[3] === y[3]) : v === b[i]; });
+  check('캘린더/1/2 캘린더 버튼 위치·크기 같음', calPos.length >= 8 && samePos(calPos, halfPos), { calPos, halfPos });
   // 글씨 크기 A-/A+: 캘린더와 1/2 캘린더가 같은 값을 써서 어느 쪽에서 눌러도 둘 다 바뀜
   const fz = () => pc.page.evaluate(() => {
     const px = (sel) => { const e = document.createElement('div'); e.className = sel; document.body.appendChild(e); const v = parseFloat(getComputedStyle(e).fontSize); e.remove(); return v; };
