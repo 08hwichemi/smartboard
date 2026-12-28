@@ -97,7 +97,7 @@ async function openPage(browser) {
   await page.evaluate(() => { document.getElementById('backup-overlay').style.display = 'none'; });
   await page.fill('#lite-name', '김하늘');
   await page.fill('#lite-school-q', '부광');
-  await page.click('text=🔍 찾기');
+  await page.click('#lite-setup-overlay button:has-text("찾기")');
   await page.waitForSelector('.lite-school-item');
   check('나이스 학교 검색 결과 2개', (await page.$$('.lite-school-item')).length === 2);
   await page.click('.lite-school-item >> nth=0');
