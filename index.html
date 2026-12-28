@@ -20,7 +20,7 @@
     :root {
       /* 처음 색 = 파스텔 하늘(2026-12 디자인 개편). 예전 기본색(남색)은 아래 [data-theme="navy"] */
       --bg-color: #EEF4FB; --card-bg: #FFFFFF; --text-main: #1F2D40; --text-sub: #6B7C93; --border-color: #D9E5F2; --accent-color: #3F6FA8; --tt-bg: #E6EFF9;
-      --accent-soft: #DDEAF8; --on-accent: #FFFFFF; --alert: #A8442B; --alert-bg: #FBEAE5; --alert-border: #E9BCAE;
+      --accent-soft: #DDEAF8; --on-accent: #FFFFFF; --accent-fill: var(--accent-color); /* 버튼·막대를 채우는 색. 보통은 강조색과 같고, 노랑·살구만 밝은 색을 따로 준다 */ --alert: #A8442B; --alert-bg: #FBEAE5; --alert-border: #E9BCAE;
       --accent-secondary: #E89A7B; --accent-secondary-soft: #FCE9E0; --accent-secondary-text: #B25A38; --on-accent-secondary: #3A1D10;
       --fz-tt: 13px; --fz-noti: 16px; --fz-todo: 13px; --fz-cal: 11px; --fz-halfcal: 9px; --fz-roster: 11px; --fz-hwp: 12px; --fz-sgb: 13px;
       --fz-tt-mobile: 14px; --fz-cal-mobile: 14px; --fz-staff-tt: 12px;
@@ -35,8 +35,6 @@
       --accent-secondary: #E8B34C; --accent-secondary-soft: #3A2F1A; --accent-secondary-text: #F0C468; --on-accent-secondary: #2B2107; }
     [data-theme="wine"] { --bg-color: #FAF3F4; --card-bg: #FFFFFF; --text-main: #3A2226; --text-sub: #8C6870; --border-color: #ECD9DC; --accent-color: #7A2E3A; --tt-bg: #F5E9EA; --accent-soft: #F3E1E4; --alert: #A23B2E; --alert-bg: #FBEAE6; --alert-border: #E9BEB3;
       --accent-secondary: #D4A24C; --accent-secondary-soft: #FBF0DC; --accent-secondary-text: #96731F; --on-accent-secondary: #4A3510; }
-    [data-theme="amber"] { --bg-color: #FFFBEA; --card-bg: #FFFFFF; --text-main: #3A3006; --text-sub: #8C7F45; --border-color: #F0E4B8; --accent-color: #7A6E00; --tt-bg: #FFF7DC; --accent-soft: #F5EFCA; --alert: #A04A1C; --alert-bg: #FBEBDD; --alert-border: #E9BC96;
-      --accent-secondary: #2F6F8F; --accent-secondary-soft: #E1EEF3; --accent-secondary-text: #1F5069; --on-accent-secondary: #FFFFFF; }
     [data-theme="coral"] { --bg-color: #FDF4F1; --card-bg: #FFFFFF; --text-main: #3A2118; --text-sub: #96725F; --border-color: #F0DCD3; --accent-color: #B8452B; --tt-bg: #FAEAE4; --accent-soft: #F7E2DA; --alert: #8B2F1C; --alert-bg: #F8E4DE; --alert-border: #E7BBAC;
       --accent-secondary: #3D6EA5; --accent-secondary-soft: #E2EBF5; --accent-secondary-text: #2A507A; --on-accent-secondary: #FFFFFF; }
 
@@ -90,8 +88,8 @@
     .top-center-progress-track::before, .top-center-progress-track::after { content: ''; position: absolute; top: 50%; width: 2px; height: 7px; background: var(--text-sub); opacity: .5; transform: translateY(-50%); border-radius: 1px; z-index: 1; }
     .top-center-progress-track::before { left: 3px; }
     .top-center-progress-track::after { right: 3px; }
-    .top-center-progress { position: absolute; left: 0; top: 0; height: 100%; background: linear-gradient(90deg, var(--accent-soft), var(--accent-color)); border-radius: 999px; transition: width 1s ease-in-out; width: 0%; }
-    .top-center-progress-dot { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 17px; height: 17px; border-radius: 50%; background: var(--accent-color); border: 3px solid var(--card-bg); box-shadow: 0 2px 5px rgba(0,0,0,.28); transition: left 1s ease-in-out; left: 0%; z-index: 2; }
+    .top-center-progress { position: absolute; left: 0; top: 0; height: 100%; background: linear-gradient(90deg, var(--accent-soft), var(--accent-fill)); border-radius: 999px; transition: width 1s ease-in-out; width: 0%; }
+    .top-center-progress-dot { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 17px; height: 17px; border-radius: 50%; background: var(--accent-fill); border: 3px solid var(--card-bg); box-shadow: 0 2px 5px rgba(0,0,0,.28); transition: left 1s ease-in-out; left: 0%; z-index: 2; }
     .tc-label, .tc-main, .tc-time { white-space: nowrap; }
     .tc-label { font-size: 16px; font-weight: 700; color: var(--text-sub); }
     .tc-main { font-size: 28px; font-weight: 800; color: var(--accent-color); letter-spacing: -0.5px; }
@@ -130,14 +128,14 @@
     .top-btn { padding: 5px 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-main); font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s; white-space: nowrap; text-decoration: none;}
     .top-btn-cluster { display: flex; gap: 4px; padding: 3px; background: var(--tt-bg); border: 1px solid var(--border-color); border-radius: 10px; }
     .top-btn-cluster .top-btn { border: none; background: transparent; }
-    .top-btn.accent { background: var(--accent-color); color: white; border-color: var(--accent-color); } /* 테두리를 남겨 옆 흰 버튼과 높이가 같게 */
+    .top-btn.accent { background: var(--accent-fill); color: var(--on-accent); border-color: var(--accent-color); } /* 테두리를 남겨 옆 흰 버튼과 높이가 같게 */
     /* 누르는 순간 살짝 들어감(scale은 transform과 따로라 자리 잡는 데 쓴 transform을 건드리지 않음) */
     button:active:not(:disabled), .fav-cell:active { scale: 0.97; }
     /* Tab 키로 옮길 때만 지금 자리를 남색 테두리로(마우스로 누를 땐 안 보임) */
     button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visible, input[type="checkbox"]:focus-visible, input[type="radio"]:focus-visible, input[type="range"]:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
-    input[type="range"] { accent-color: var(--accent-color); }
+    input[type="range"] { accent-color: var(--accent-fill); }
     /* 선택 표시(12/28 사용자: "무엇이 선택되어 있는지 티가 잘 안 나"): 고른 것은 강조색으로 채운다 — 뉴스 탭·휴대폰 탭과 같은 규칙. 흰 알약 + 옅은 그림자는 베이지·다크에서 거의 안 보였음 */
-    .top-btn.theme-active { background: var(--accent-color); border-color: var(--accent-color); color: var(--on-accent); font-weight: 800; box-shadow: 0 1px 3px rgba(0,0,0,0.16); }
+    .top-btn.theme-active { background: var(--accent-fill); border-color: var(--accent-color); color: var(--on-accent); font-weight: 800; box-shadow: 0 1px 3px rgba(0,0,0,0.16); }
     .top-btn:hover { filter: brightness(0.95); transform: translateY(-1px); }
     
     .dashboard { display: grid; grid-template-columns: 1.15fr 1.15fr 0.85fr 0.85fr; gap: 12px; height: 100%; min-height: 0; padding: 12px; box-sizing: border-box; transition: 0.4s; }
@@ -173,7 +171,7 @@
     .staff-cal-grid .d { padding: 4px 0; border-radius: 7px; }
     .staff-cal-grid .d.sun { color: #F07178; } .staff-cal-grid .d.sat { color: #82AAFF; }
     .staff-cal-grid .d.has-event { text-decoration: underline; text-decoration-color: var(--accent-color); text-underline-offset: 3px; }
-    .staff-cal-grid .d.today { background: var(--accent-color); color: var(--on-accent); }
+    .staff-cal-grid .d.today { background: var(--accent-fill); color: var(--on-accent); }
     .staff-cal-events { list-style: none; margin: 0; padding: 0 0 0 10px; border-left: 1px dashed var(--border-color); overflow-y: auto; font-size: 12px; font-weight: 700; line-height: 1.5; min-height: 0; }
     .staff-cal-events li { color: var(--accent-color); }
 
@@ -239,14 +237,14 @@
     }
 
     .news-tab-btn { font-size: 10px; font-weight: 700; padding: 3px 6px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-sub); cursor: pointer; white-space: nowrap; }
-    .news-tab-btn.active { background: var(--accent-color); color: var(--on-accent); border-color: var(--accent-color); }
+    .news-tab-btn.active { background: var(--accent-fill); color: var(--on-accent); border-color: var(--accent-color); }
     .news-item-link { color: inherit; text-decoration: none; display: flex; flex-direction: column; gap: 5px; }
     .news-item-link:hover .msg { text-decoration: underline; }
     .news-source-chip { display: inline-block; background: var(--tt-bg); color: var(--accent-color); font-weight: 800; padding: 1px 7px; border-radius: 6px; margin-right: 5px; }
 
     .todo-widget { display: flex; flex-direction: column; }
     .todo-item { display: flex; align-items: flex-start; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--border-color); }
-    input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--accent-color); cursor: pointer; margin-top: 3px;}
+    input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--accent-fill); cursor: pointer; margin-top: 3px;}
     
     .todo-text { width: 100%; min-height: 20px; line-height: 1.4; padding: 2px 4px; display: block; word-break: break-all; transition: 0.3s; }
     input[type="checkbox"]:checked + .todo-text { text-decoration: line-through; text-decoration-color: #F07178; text-decoration-thickness: 2px; opacity: 0.4; }
@@ -291,12 +289,23 @@
     
     .time-select-group { display: flex; align-items: center; justify-content: center; gap: 4px; }
 
-    .notice-popup { position: fixed; top: -100px; left: 50%; transform: translateX(-50%); background: #F07178; color: white; padding: 15px 30px; border-radius: 10px; box-shadow: 0 10px 30px rgba(240,113,120,0.4); font-weight: 700; z-index: 1000; display: flex; gap: 15px; align-items: center; transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); opacity: 0; font-size: 15px;}
-    .notice-popup.show { top: 30px; opacity: 1; }
+    /* 새 공지 알림 = 위에서 내려오는 배너 카드(12/28 사용자: 빨간 알약 모양이 지금 디자인과 안 맞음). 고른 색을 따르고, 확인을 눌러야 닫힌다 */
+    .notice-popup { position: fixed; top: 16px; left: 50%; z-index: 1000; display: flex; align-items: flex-start; gap: 12px; width: min(540px, calc(100vw - 24px)); box-sizing: border-box; padding: 12px 14px 12px 19px; background: var(--card-bg); color: var(--text-main); border: 1px solid var(--border-color); border-radius: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.08), 0 16px 36px -12px rgba(0,0,0,0.35); overflow: hidden; transform: translate(-50%, -140%); opacity: 0; visibility: hidden; transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease, visibility 0s linear 0.32s; }
+    .notice-popup::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--accent-fill); }
+    .notice-popup.show { transform: translate(-50%, 0); opacity: 1; visibility: visible; transition-delay: 0s; }
+    .np-ic { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-color); flex-shrink: 0; }
+    .np-body { flex: 1; min-width: 0; }
+    .np-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; font-size: 12px; font-weight: 700; color: var(--text-sub); }
+    .np-head b { font-size: 13px; font-weight: 800; color: var(--accent-color); }
+    .np-msg { margin-top: 2px; font-size: 15px; font-weight: 700; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .notice-popup.np-open .np-msg { display: block; max-height: 40vh; overflow-y: auto; }
+    .np-more { border: 0; background: none; padding: 2px 0 0; color: var(--accent-color); font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .np-ok { align-self: center; flex-shrink: 0; padding: 6px 14px; }
+    @media (prefers-reduced-motion: reduce) { .notice-popup { transition: opacity 0.2s ease, visibility 0s linear 0.2s; transform: translate(-50%, 0); } }
 
     .tab-switch { display: flex; flex-shrink: 0; background: var(--tt-bg); border-radius: 8px; padding: 2px; border: 1px solid var(--border-color); overflow: hidden; }
     .tab-btn { padding: 4px 12px; font-size: 12px; font-weight: 700; color: var(--text-sub); background: transparent; border: none; border-radius: 6px; cursor: pointer; transition: 0.2s; white-space: nowrap; }
-    .tab-btn.active { background: var(--accent-color); color: var(--on-accent); box-shadow: 0 1px 3px rgba(0,0,0,0.16); }
+    .tab-btn.active { background: var(--accent-fill); color: var(--on-accent); box-shadow: 0 1px 3px rgba(0,0,0,0.16); }
 
     .admin-tab-btn { display:flex; align-items:center; gap:7px; text-align:left; padding:9px 10px; border-radius:8px; border:none; background:transparent; color:var(--text-sub); font-size:12.5px; font-weight:700; cursor:pointer; white-space:nowrap; }
     .admin-tab-btn:hover { background: var(--bg-color); color: var(--text-main); }
@@ -400,7 +409,7 @@
     .sgb-count .sgb-limit { color: var(--text-sub); font-weight: 600; }
     .sgb-count.over, .sgb-count.over .sgb-limit { color: var(--alert); }
     .sgb-bar { height: 6px; border-radius: 3px; background: var(--bg-color); overflow: hidden; margin-bottom: 10px; }
-    .sgb-bar > div { height: 100%; background: var(--accent-color); border-radius: 3px; }
+    .sgb-bar > div { height: 100%; background: var(--accent-fill); border-radius: 3px; }
     .sgb-bar.over > div { background: var(--alert); }
     .sgb-find { border: 1px solid var(--border-color); border-left-width: 4px; border-radius: 8px; padding: 7px 10px; margin-bottom: 6px; font-size: calc(var(--fz-sgb) - 1px); line-height: 1.5; }
     .sgb-find.no { border-left-color: var(--alert); }
@@ -507,7 +516,7 @@
     /* 탭 = 할 일 순서(수행평가와 같은 모양): 끝난 걸음 ✓, 다음 걸음 "다음" 딱지 */
     #se-tabs .pa-arrow { align-self: center; color: var(--text-sub); opacity: .55; font-weight: 800; padding: 0 1px; pointer-events: none; }
     #se-tabs .pa-st-ok { color: #1E7B3A; margin-left: 4px; }
-    #se-tabs .pa-st-next { font-size: 10px; font-weight: 800; color: #fff; background: var(--accent-color); border-radius: 7px; padding: 0 6px; margin-left: 5px; }
+    #se-tabs .pa-st-next { font-size: 10px; font-weight: 800; color: var(--on-accent); background: var(--accent-fill); border-radius: 7px; padding: 0 6px; margin-left: 5px; }
     #se-tabs .pa-step-next:not(.theme-active) { box-shadow: inset 0 0 0 1.5px var(--accent-color); }
     #se-next { flex: 0 0 auto; margin: 2px 0 8px; }
     #se-next:empty { display: none; }
@@ -575,7 +584,7 @@
     .se-obs-item.editing .se-obs-picks { flex-basis: 100%; padding-left: 40px; }
     .se-obs-picks .top-btn { font-size: 11px; padding: 2px 10px; }
     .se-vchip { border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-sub); border-radius: 10px; padding: 1px 8px; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
-    .se-vchip.on { border-color: var(--accent-color); background: var(--accent-color); color: #fff; }
+    .se-vchip.on { border-color: var(--accent-color); background: var(--accent-fill); color: var(--on-accent); }
     .se-vtag { display: inline-block; font-size: 10.5px; font-weight: 800; border-radius: 7px; padding: 0 6px; margin: 1px 2px 1px 0; white-space: nowrap; }
     .se-vtag.on { background: var(--accent-soft); color: var(--accent-color); }
     .se-vtag.miss { background: var(--tt-bg); color: var(--text-sub); opacity: .55; }
@@ -625,7 +634,7 @@
     #pa-tabs .top-btn { position: relative; }
     #pa-tabs .pa-st-ok { color: #1E7B3A; margin-left: 4px; }
     #pa-tabs .pa-st-opt { font-size: 10px; font-weight: 700; color: var(--text-sub); margin-left: 3px; }
-    #pa-tabs .pa-st-next { font-size: 10px; font-weight: 800; color: #fff; background: var(--accent-color); border-radius: 7px; padding: 0 6px; margin-left: 5px; }
+    #pa-tabs .pa-st-next { font-size: 10px; font-weight: 800; color: var(--on-accent); background: var(--accent-fill); border-radius: 7px; padding: 0 6px; margin-left: 5px; }
     #pa-tabs .pa-step-next:not(.theme-active) { box-shadow: inset 0 0 0 1.5px var(--accent-color); }
     #pa-next { flex: 0 0 auto; margin: 0 0 10px; }
     /* 단추가 있든 없든 상자 높이가 같게(탭을 옮길 때 아래 화면이 위아래로 움직이지 않게) — 단추는 줄지 않고, 글만 줄바꿈 */
@@ -638,7 +647,7 @@
     .pa-next .pa-next-lbl { font-weight: 800; color: var(--accent-color); white-space: nowrap; }
     .pa-next .pa-next-msg { flex: 1 1 320px; min-width: 0; }
     .pa-next .pa-next-msg .se-muted { font-size: 12.5px; }
-    .pa-next .top-btn { font-size: 13px !important; padding: 6px 14px !important; background: var(--accent-color) !important; color: #fff !important; border-color: var(--accent-color) !important; font-weight: 800; }
+    .pa-next .top-btn { font-size: 13px !important; padding: 6px 14px !important; background: var(--accent-fill) !important; color: var(--on-accent) !important; border-color: var(--accent-color) !important; font-weight: 800; }
     .pa-copy-row { margin: -2px 0 8px; }
     .pa-copy-ok { color: #1E7B3A; font-weight: 700; font-size: 12px; }
     .pa-next.done { border-color: #1E7B3A; background: rgba(30,123,58,.08); }
@@ -801,7 +810,7 @@
 
     /* ===== 사용자 메뉴 드롭다운 ===== */
     .user-chip { display: flex; align-items: center; gap: 7px; border: 1px solid var(--border-color); border-radius: 8px; padding: 4px 9px 4px 4px; cursor: pointer; background: var(--card-bg); position: relative; }
-    .user-avatar { width: 24px; height: 24px; border-radius: 50%; background: var(--accent-color); color: var(--on-accent); display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; }
+    .user-avatar { width: 24px; height: 24px; border-radius: 50%; background: var(--accent-fill); color: var(--on-accent); display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; }
     #user-menu-dropdown { display: none; position: absolute; top: 42px; right: 0; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); padding: 6px; width: 170px; z-index: 200; }
     /* 🎤 발표 모드(빔프로젝터 설명용, 11/28 사용자): 노란 동그라미 · 누르면 빨간 물결 · 마우스 아래 작은 것(단추·칸·제목)만 테두리+이름표 · 나머지 어둡게 */
     .pm-fx { position: fixed; pointer-events: none; z-index: 2147483000; }
@@ -841,7 +850,7 @@
     .neis-toast-btns .top-btn { font-size: 12px; padding: 4px 10px; }
     .neis-toast-warn { color: var(--alert); font-weight: 700; }
     /* ===== 새 버전 알림 띠 ===== */
-    .updatebar { position: fixed; top: 0; left: 0; right: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; padding: 8px 12px; background: var(--accent-color); color: var(--on-accent); font-size: 12.5px; font-weight: 700; text-align: center; }
+    .updatebar { position: fixed; top: 0; left: 0; right: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; padding: 8px 12px; background: var(--accent-fill); color: var(--on-accent); font-size: 12.5px; font-weight: 700; text-align: center; }
     .updatebar[hidden] { display: none; }
     .updatebar button { flex: 0 0 auto; border: 1px solid rgba(255,255,255,.4); background: transparent; color: var(--on-accent); font-family: inherit; font-weight: 700; border-radius: 6px; padding: 4px 12px; font-size: 12px; cursor: pointer; }
     .updatebar .updatebar-x { border: 0; padding: 2px 6px; font-size: 17px; line-height: 1; opacity: .75; }
@@ -897,12 +906,12 @@
     .sc-st:empty { display: none; }
     .sc-st { margin-left: auto; font-size: 10.5px; font-weight: 800; }
     .sc-st.ok { color: #1E7B3A; }
-    .sc-st.next { color: #fff; background: var(--accent-color); border-radius: 7px; padding: 0 7px; }
+    .sc-st.next { color: var(--on-accent); background: var(--accent-fill); border-radius: 7px; padding: 0 7px; }
     .sc-mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
     .sc-mode-btn { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 4px; border-radius: 9px; border: 1.5px solid var(--border-color); background: var(--card-bg); color: var(--text-main); cursor: pointer; font-family: inherit; font-size: 12.5px; font-weight: 800; box-sizing: border-box; }
     .sc-mode-btn small { font-size: 10.5px; font-weight: 600; color: var(--text-sub); }
     .sc-mode-btn:hover { border-color: var(--accent-color); }
-    .sc-mode-btn.sc-on { border-color: var(--accent-color); background: var(--accent-color); color: #fff; }
+    .sc-mode-btn.sc-on { border-color: var(--accent-color); background: var(--accent-fill); color: var(--on-accent); }
     .sc-mode-btn.sc-on small { color: rgba(255,255,255,.85); }
     .sc-theme-btn { padding: 5px 2px; border-radius: 8px; border: 1px solid var(--border-color); font-weight: 700; font-size: 11px; cursor: pointer; box-sizing: border-box; font-family: inherit; white-space: nowrap; overflow: hidden; }
     #sc-saved-row { padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px dashed var(--border-color); }
@@ -919,7 +928,7 @@
     .sc-theme-btn.sc-active { box-shadow: 0 0 0 2px var(--accent-color) inset; }
     .sc-font-nav { background: var(--tt-bg); border: 1px solid var(--border-color); border-radius: 6px; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-main); font-size: 11px; flex-shrink: 0; }
     .sc-font-nav:hover { filter: brightness(0.95); }
-    #seatchart-page input[type="range"] { width: 100%; accent-color: var(--accent-color); box-sizing: border-box; }
+    #seatchart-page input[type="range"] { width: 100%; accent-color: var(--accent-fill); box-sizing: border-box; }
 
     #sc-preview { flex: 1; min-width: 0; position: relative; overflow: hidden; background: var(--bg-color); display: flex; justify-content: center; align-items: center; }
     #sc-paper-wrapper { position: relative; transform-origin: center; }
@@ -1061,7 +1070,7 @@
     .ms-st:empty { display: none; }
     .ms-st { font-size: 10.5px; font-weight: 800; }
     .ms-st.ok { color: #1E7B3A; }
-    .ms-st.next { color: #fff; background: var(--accent-color); border-radius: 7px; padding: 0 7px; }
+    .ms-st.next { color: var(--on-accent); background: var(--accent-fill); border-radius: 7px; padding: 0 7px; }
     #ms-next { flex-shrink: 0; }
     #ms-next:empty { display: none; }
     #ms-next .pa-next { flex-wrap: wrap; font-size: 12.5px; min-height: 0; padding: 8px 11px; gap: 4px 8px; }
@@ -1070,7 +1079,7 @@
     #ms-next .ms-again { background: none !important; border: none !important; color: var(--text-sub) !important; text-decoration: underline; font-weight: 600; padding: 0 4px !important; }
     #ms-table-body .ms-cell-input.pa-glow { outline-offset: -3px; border-radius: 6px; }  /* 표 상자가 overflow:hidden이라 안쪽에 그림 */
     .ms-expand-all-label { display: flex; align-items: center; gap: 4px; margin-right: auto; font-size: 11px; font-weight: 700; color: var(--text-sub); cursor: pointer; }
-    .ms-expand-all-label input { width: 14px; height: 14px; margin: 0; cursor: pointer; accent-color: var(--accent-color); }
+    .ms-expand-all-label input { width: 14px; height: 14px; margin: 0; cursor: pointer; accent-color: var(--accent-fill); }
 
     #ms-preview { flex: 1; min-width: 0; position: relative; overflow: auto; background: var(--bg-color); display: flex; justify-content: center; align-items: center; }
     #ms-paper-wrapper { position: relative; transform-origin: center; }
@@ -1289,7 +1298,7 @@
     .trip-board.trip-stat td.hol { font-size: 10px; }
     .trip-seg { display: inline-flex; border: 1px solid var(--border-color); border-radius: 6px; overflow: hidden; }
     .trip-seg button { font: inherit; font-size: 11.5px; padding: 3px 9px; border: 0; background: var(--tt-bg); color: var(--text-main); cursor: pointer; }
-    .trip-seg button.on { background: var(--accent-color); color: #fff; font-weight: 700; }
+    .trip-seg button.on { background: var(--accent-fill); color: var(--on-accent); font-weight: 700; }
     .trip-board td.wk, .trip-board th.wk { border-left: 1px solid var(--text-sub); }
     .trip-board td.pst, .trip-board th.pst { border-left: 3px double var(--text-sub); }
     .trip-board td.bar { background: var(--bc); cursor: pointer; }
@@ -1462,7 +1471,7 @@
     .nt-st:empty { display: none; }
     .nt-st { margin-left: auto; font-size: 10.5px; font-weight: 800; }
     .nt-st.ok { color: #1E7B3A; }
-    .nt-st.next { color: #fff; background: var(--accent-color); border-radius: 7px; padding: 0 7px; }
+    .nt-st.next { color: var(--on-accent); background: var(--accent-fill); border-radius: 7px; padding: 0 7px; }
     #nt-next:empty { display: none; }
     #nt-next .pa-next { flex-wrap: wrap; font-size: 12.5px; min-height: 0; padding: 8px 11px; gap: 4px 8px; }
     #nt-next .pa-next-msg { flex: 1 1 210px; line-height: 1.6; }
@@ -1517,7 +1526,7 @@
     #fm-grid > * { flex-shrink: 0; min-width: 0; }
     /* 채우는 순서 번호: 1~3(꼭) 진한 동그라미, 4~8(필요할 때만) 테두리 동그라미 */
     .fm-tt { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; } /* 두 열일 때 "시정표"가 "시정/표"로 꺾이지 않게 */
-    .fm-step { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: var(--accent-color); color: #fff; font-size: 11px; font-weight: 800; flex: 0 0 auto; border: 1.5px solid var(--accent-color); box-sizing: border-box; }
+    .fm-step { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: var(--accent-fill); color: var(--on-accent); font-size: 11px; font-weight: 800; flex: 0 0 auto; border: 1.5px solid var(--accent-color); box-sizing: border-box; }
     .fm-step.opt { background: transparent; color: var(--accent-color); }
     .fm-guide { font-size: 12px; color: var(--text-sub); line-height: 1.6; margin: 0 2px 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .fm-guide .fm-step { width: 16px; height: 16px; font-size: 10px; margin-right: 2px; vertical-align: -3px; }
@@ -2001,7 +2010,7 @@
     .pt-st:empty { display: none; }
     .pt-st { margin-left: auto; font-size: 10.5px; font-weight: 800; }
     .pt-st.ok { color: #1E7B3A; }
-    .pt-st.next { color: #fff; background: var(--accent-color); border-radius: 7px; padding: 0 7px; }
+    .pt-st.next { color: var(--on-accent); background: var(--accent-fill); border-radius: 7px; padding: 0 7px; }
     #pt-next:empty { display: none; }
     #pt-next .pa-next { flex-wrap: wrap; font-size: 12.5px; min-height: 0; padding: 8px 11px; gap: 4px 8px; }
     #pt-next .pa-next-msg { flex: 1 1 210px; line-height: 1.6; }
@@ -2157,7 +2166,7 @@
        문제가 있었다. 화면과 같이 스크롤되는 평범한 줄로 두는 게 더 안전하다. */
     #m-tab-row { display: flex; gap: 6px; padding: 10px 12px; background: var(--card-bg); border-bottom: 1px solid var(--border-color); overflow-x: auto; box-sizing: border-box; }
     .m-tab-btn { flex: 1 0 auto; font-size: 12.5px; font-weight: 800; padding: 10px 8px; border-radius: 10px; border: 1.5px solid var(--border-color); background: var(--card-bg); color: var(--text-sub); white-space: nowrap; text-align: center; cursor: pointer; }
-    .m-tab-btn.active { background: var(--accent-color); color: var(--on-accent); border-color: var(--accent-color); }
+    .m-tab-btn.active { background: var(--accent-fill); color: var(--on-accent); border-color: var(--accent-color); }
 
     #m-content { flex: 1; padding: 12px; box-sizing: border-box; }
     .m-pane { display: none; }
@@ -2221,7 +2230,7 @@
        평소에는 달력 아래 "이번 달 일정" 목록에서 한 번에 쭉 확인한다. */
     .m-pane .big-cal-memo { display: none; }
     .big-cal-dot { display: none; }
-    .m-pane .big-cal-dot.has-memo { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-color); margin: 3px auto 0; }
+    .m-pane .big-cal-dot.has-memo { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-fill); margin: 3px auto 0; }
     .m-pane #left-bottom-cal .big-cal-wrapper { height: auto; min-height: 0; }
     .m-pane #left-bottom-cal .big-cal-grid { grid-auto-rows: minmax(46px, auto); flex: none; }
     .m-pane .big-cal-date { font-size: 14px; cursor: pointer; display: flex; flex-direction: column; align-items: center; }
@@ -2278,7 +2287,7 @@
     #sb-sleep .sb-sleep-text b { color: var(--text-main); }
     #sb-sleep .sb-sleep-btns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
     #sb-sleep button { font: inherit; font-size: 14px; font-weight: 700; padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-main); cursor: pointer; }
-    #sb-sleep button.sb-sleep-primary { background: var(--accent-color); border-color: var(--accent-color); color: #fff; }
+    #sb-sleep button.sb-sleep-primary { background: var(--accent-fill); border-color: var(--accent-color); color: var(--on-accent); }
     #sb-sleep .sb-sleep-hint { font-size: 12px; color: var(--alert, #c0392b); margin-top: 12px; min-height: 1em; }
     #m-debug-error { position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 99999; background: #c0392b; color: #fff; font-size: 12px; line-height: 1.4; padding: 10px 12px; border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,.35); white-space: pre-wrap; word-break: break-word; cursor: pointer; }
     /* ===== 🧳 개인판(lite.html)에서 숨기는 학교 공용 요소 — html.lite는 스크립트 맨 앞에서 붙임 ===== */
@@ -2315,7 +2324,7 @@
     #lite-times-table td { padding: 3px 4px; }
     #lite-times-table input { width: 64px; padding: 4px 6px; border: 1px solid var(--border-color); border-radius: 6px; background: var(--bg-color); color: var(--text-main); font: inherit; font-size: 12px; text-align: center; }
     #lite-times-table .bad { color: #E5484D; font-weight: 700; }
-    #lite-backup-banner { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 1090; background: var(--accent-color); color: var(--on-accent, #fff); padding: 10px 16px; border-radius: 12px; font-size: 12.5px; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,0.25); display: none; align-items: center; gap: 10px; max-width: calc(100vw - 32px); }
+    #lite-backup-banner { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 1090; background: var(--accent-fill); color: var(--on-accent, #fff); padding: 10px 16px; border-radius: 12px; font-size: 12.5px; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,0.25); display: none; align-items: center; gap: 10px; max-width: calc(100vw - 32px); }
     #lite-backup-banner button { font: inherit; font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 8px; border: 0; cursor: pointer; background: #fff; color: #222; }
     #lite-backup-banner button.ghost { background: transparent; color: inherit; border: 1px solid rgba(255,255,255,0.6); }
     #lite-roster-tools { display: none; flex-direction: column; gap: 6px; padding: 8px 0 10px; border-bottom: 1px dashed var(--border-color); margin-bottom: 6px; }
@@ -2342,8 +2351,17 @@
     [data-theme="p-lav"] { --bg-color: #F4F1FA; --card-bg: #FFFFFF; --text-main: #2C2640; --text-sub: #776F8F; --border-color: #E2DDF0; --accent-color: #6F5FA8; --tt-bg: #ECE8F6; --accent-soft: #E6E0F5; --alert: #A8442B; --alert-bg: #FBEAE5; --alert-border: #E9BCAE;
       --accent-secondary: #E596A8; --accent-secondary-soft: #FBE4EA; --accent-secondary-text: #AD4D66; --on-accent-secondary: #3D1620;
       --d-band-a: #D3C9EF; --d-band-b: #F6C9D4; --d-on-band: #2C2640; --d-frame: #4B3F78; }
+    /* 노랑·살구(12/28 사용자: 진한 황금색 버튼이 무겁고 이질적 → 채우는 색만 밝게, 그 위 글자는 짙게). 글자로 쓰는 강조색은 흰 바탕에서 읽히게 진한 쪽을 둔다 */
+    [data-theme="p-yellow"] { --bg-color: #FCF8E6; --card-bg: #FFFFFF; --text-main: #3A3113; --text-sub: #857A52; --border-color: #F0E6BA; --accent-color: #946A00; --tt-bg: #FAF2CF; --accent-soft: #FBEFC0; --alert: #A8442B; --alert-bg: #FBEAE5; --alert-border: #E9BCAE;
+      --accent-fill: #EDBE3A; --on-accent: #3A2C00;
+      --accent-secondary: #7B93C9; --accent-secondary-soft: #E4EAF7; --accent-secondary-text: #46609C; --on-accent-secondary: #14213A;
+      --d-band-a: #F6DC7A; --d-band-b: #C9D4F0; --d-on-band: #3A3113; --d-frame: #6B5200; }
+    [data-theme="p-peach"] { --bg-color: #FDF4EC; --card-bg: #FFFFFF; --text-main: #3A2A1C; --text-sub: #8A7460; --border-color: #F2DFCC; --accent-color: #B35C12; --tt-bg: #FAEBDC; --accent-soft: #FBE3CC; --alert: #A8442B; --alert-bg: #FBEAE5; --alert-border: #E9BCAE;
+      --accent-fill: #F0A35E; --on-accent: #3A2208;
+      --accent-secondary: #5FA3A8; --accent-secondary-soft: #DFF0F1; --accent-secondary-text: #2F7479; --on-accent-secondary: #0F2A2C;
+      --d-band-a: #F8CFA6; --d-band-b: #BFE0E2; --d-on-band: #3A2A1C; --d-frame: #7A3F0E; }
     /* 진한 테마들은 머리 색을 테마 색에서 그대로 만든다(위 :root의 파스텔 값을 되돌림) */
-    [data-theme="navy"], [data-theme="milky"], [data-theme="mint"], [data-theme="wine"], [data-theme="amber"], [data-theme="coral"], [data-theme="random"], [data-theme="dark"] {
+    [data-theme="navy"], [data-theme="milky"], [data-theme="mint"], [data-theme="wine"], [data-theme="coral"], [data-theme="random"], [data-theme="dark"] {
       --d-band-a: var(--accent-color); --d-band-b: color-mix(in srgb, var(--accent-secondary-text) 86%, #000); --d-on-band: #FFFFFF; --d-frame: color-mix(in srgb, var(--accent-color) 58%, #000); }
     [data-theme="dark"] { --d-band-a: #2F6695; --d-band-b: #8A6414; --d-frame: #06080B; --d-deep: #0B0D11; --d-page: var(--bg-color); }
 
@@ -2457,6 +2475,9 @@
     html[data-design="tint"] :is(#main-dashboard, #m-content) .top-btn, html[data-design="tint"] :is(#main-dashboard, #m-content) .mini-select, html[data-design="tint"] :is(#main-dashboard, #m-content) .tab-switch, html[data-design="tint"] :is(#main-dashboard, #m-content) .tab-btn, html[data-design="float"] :is(#main-dashboard, #m-content) .top-btn, html[data-design="float"] :is(#main-dashboard, #m-content) .mini-select, html[data-design="float"] :is(#main-dashboard, #m-content) .tab-switch, html[data-design="float"] :is(#main-dashboard, #m-content) .tab-btn { border-radius: 999px; }
     html[data-design="tint"] :is(#main-dashboard, #m-content) .tab-switch { background: color-mix(in srgb, var(--card-bg) 55%, transparent); border-color: transparent; }
     html[data-design="tint"] :is(#main-dashboard, #m-content) .fav-cell:not(.fav-fixed):not(.empty) { background: var(--card-bg); }
+    /* 색면: 카드 안의 칸(시간표 빈 칸·달력 칸)은 테마 바탕색 대신 그 카드 색에 흰색을 얹은 색으로 — 연두 카드 안에 노란 칸처럼 따로 놀지 않게(12/28 사용자). 과목 색·오늘 테두리는 칸에 직접 넣은 값이라 그대로 */
+    html[data-design="tint"] :is(#main-dashboard, #m-content) :is(.tt-cell, .big-cal-cell, .half-cal-cell) { background-color: color-mix(in srgb, var(--card-bg) 60%, transparent); border-color: color-mix(in srgb, var(--text-main) 9%, transparent); }
+    html[data-design="tint"] :is(#main-dashboard, #m-content) .cal-blank { background: none !important; }
 
     /* ---------- 어두운 틀: 메뉴와 위쪽 바만 진하게 ---------- */
     html[data-design="frame"] #main-dashboard, html[data-design="frame"] #m-content { background: var(--d-deep); }
@@ -2540,9 +2561,9 @@
     .dz-pop-wide:hover { filter: brightness(0.96); }
     .todo-prog { flex: none; display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 12px; font-weight: 600; color: var(--text-sub); white-space: nowrap; }
     .todo-prog i { flex: 1; height: 6px; border-radius: 3px; background: var(--tt-bg); overflow: hidden; }
-    .todo-prog i::before { content: ""; display: block; height: 100%; background: var(--accent-color); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform .3s ease-out; }
+    .todo-prog i::before { content: ""; display: block; height: 100%; background: var(--accent-fill); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform .3s ease-out; }
     html:is([data-design="tint"], [data-design="frame"], [data-design="float"]) .tab-btn.active .todo-bdg { background: var(--on-accent); color: var(--accent-color); }
-    .todo-bdg { display: inline-block; min-width: 16px; height: 16px; margin-left: 5px; padding: 0 4px; box-sizing: border-box; border-radius: 8px; background: var(--accent-color); color: var(--on-accent); font-size: 11px; font-weight: 700; font-style: normal; line-height: 16px; text-align: center; vertical-align: 1px; }
+    .todo-bdg { display: inline-block; min-width: 16px; height: 16px; margin-left: 5px; padding: 0 4px; box-sizing: border-box; border-radius: 8px; background: var(--accent-fill); color: var(--on-accent); font-size: 11px; font-weight: 700; font-style: normal; line-height: 16px; text-align: center; vertical-align: 1px; }
     #dz-snack { position: fixed; left: 50%; bottom: 24px; z-index: 100001; max-width: calc(100vw - 24px); box-sizing: border-box; transform: translate(-50%, 12px); display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 10px; background: var(--text-main); color: var(--card-bg); font-size: 14px; font-weight: 600; white-space: nowrap; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; }
     #dz-snack.show { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
     #dz-snack button { height: 32px; padding: 0 10px; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
@@ -2583,7 +2604,7 @@
     .tp-pv-frame::before { inset: 12px 5px 5px 13px; }
     .tp-pv-legend { background: var(--card-bg); }
     .tp-pv-legend::before { inset: 9px 7px 5px; border: 1.5px solid var(--accent-color); background: none; }
-    .tp-pv-legend::after { left: 12px; top: 7px; width: 14px; height: 4px; background: var(--accent-color); box-shadow: 0 0 0 2px var(--card-bg); }
+    .tp-pv-legend::after { left: 12px; top: 7px; width: 14px; height: 4px; background: var(--accent-fill); box-shadow: 0 0 0 2px var(--card-bg); }
     .tp-pv-float::before { border-radius: 8px; box-shadow: 0 4px 7px rgba(0, 0, 0, .28); }
     .tp-design-random { grid-column: span 3; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 6px 10px; }
     .tp-rand-dot { width: 17px; height: 17px; border-radius: 5px; box-sizing: border-box; border: 1.5px dashed var(--accent-color); color: var(--accent-color); font-size: 10px; font-weight: 800; line-height: 14px; text-align: center; flex-shrink: 0; }
@@ -2717,7 +2738,7 @@
         </div>
         <div style="width:1px; height:20px; background:var(--border-color); margin:0 2px;"></div>
         <div style="position:relative;" id="theme-picker">
-          <button class="top-btn" style="font-size:11px; padding:5px 10px; display:flex; align-items:center; gap:5px;" onclick="toggleThemeMenu()" title="색과 디자인 고르기"><span id="theme-picker-swatch" style="display:inline-block; width:12px; height:12px; border-radius:50%; background:var(--accent-color); flex-shrink:0;"></span>테마</button>
+          <button class="top-btn" style="font-size:11px; padding:5px 10px; display:flex; align-items:center; gap:5px;" onclick="toggleThemeMenu()" title="색과 디자인 고르기"><span id="theme-picker-swatch" style="display:inline-block; width:12px; height:12px; border-radius:50%; background:var(--accent-fill); flex-shrink:0;"></span>테마</button>
           <div id="theme-menu-dropdown" style="display:none; position:absolute; top:34px; right:0; background:var(--card-bg); border:1px solid var(--border-color); border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.15); padding:10px; z-index:200;">
             <div class="tp-h">색</div>
             <div class="tp-colors" id="theme-btn-group" title="색 고르기">
@@ -2725,12 +2746,13 @@
               <button class="theme-select-btn theme-chip" id="theme-btn-p-pink" data-tp-theme="p-pink" onclick="changeTheme('p-pink')" title="파스텔 분홍"><span class="theme-chip-dot" style="background:#F5C6D3;"></span>분홍</button>
               <button class="theme-select-btn theme-chip" id="theme-btn-p-sage" data-tp-theme="p-sage" onclick="changeTheme('p-sage')" title="파스텔 연두"><span class="theme-chip-dot" style="background:#C4E0C6;"></span>연두</button>
               <button class="theme-select-btn theme-chip" id="theme-btn-p-lav" data-tp-theme="p-lav" onclick="changeTheme('p-lav')" title="파스텔 연보라"><span class="theme-chip-dot" style="background:#D3C9EF;"></span>연보라</button>
+              <button class="theme-select-btn theme-chip" id="theme-btn-p-yellow" data-tp-theme="p-yellow" onclick="changeTheme('p-yellow')" title="파스텔 노랑"><span class="theme-chip-dot" style="background:#F6DC7A;"></span>노랑</button>
+              <button class="theme-select-btn theme-chip" id="theme-btn-p-peach" data-tp-theme="p-peach" onclick="changeTheme('p-peach')" title="파스텔 살구"><span class="theme-chip-dot" style="background:#F8CFA6;"></span>살구</button>
               <button class="theme-select-btn theme-chip" id="theme-btn-navy" data-tp-theme="navy" onclick="changeTheme('navy')" title="남색(예전 기본)"><span class="theme-chip-dot" style="background:#1F3A5F;"></span>남색</button>
               <button class="theme-select-btn theme-chip" id="theme-btn-milky" data-tp-theme="milky" onclick="changeTheme('milky')" title="베이지"><span class="theme-chip-dot" style="background:#9A5B2E;"></span>베이지</button>
               <button class="theme-select-btn theme-chip" id="theme-btn-mint" data-tp-theme="mint" onclick="changeTheme('mint')" title="민트"><span class="theme-chip-dot" style="background:#1F6E5C;"></span>민트</button>
               <button class="theme-select-btn theme-chip" id="theme-btn-dark" data-tp-theme="dark" onclick="changeTheme('dark')" title="다크"><span class="theme-chip-dot" style="background:#14161B;"></span>다크</button>
               <button class="theme-select-btn theme-chip" id="theme-btn-wine" data-tp-theme="wine" onclick="changeTheme('wine')" title="버건디"><span class="theme-chip-dot" style="background:#7A2E3A;"></span>버건디</button>
-              <button class="theme-select-btn theme-chip" id="theme-btn-amber" data-tp-theme="amber" onclick="changeTheme('amber')" title="앰버(골드)"><span class="theme-chip-dot" style="background:#7A6E00;"></span>앰버</button>
               <button class="theme-select-btn theme-chip" id="theme-btn-coral" data-tp-theme="coral" onclick="changeTheme('coral')" title="코랄"><span class="theme-chip-dot" style="background:#B8452B;"></span>코랄</button>
               <button class="theme-select-btn theme-chip theme-chip-random" id="theme-btn-random" data-tp-theme="random" onclick="changeTheme('random')" title="오늘의 랜덤 색 (매일 바뀜)"><span class="theme-chip-dot">?</span>오늘의 랜덤</button>
             </div>
@@ -3093,9 +3115,14 @@
   </div>
 </div>
 
-<div class="notice-popup" id="notice-popup">
-  <span>📢 <span id="notice-msg"></span></span>
-  <button class="top-btn" style="background: white; color: #F07178;" onclick="dismissNotice()">확인</button>
+<div class="notice-popup" id="notice-popup" role="status" aria-live="polite">
+  <span class="np-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5v3a1 1 0 0 0 1 1h2.5L12 19V5L6.5 9.5H4a1 1 0 0 0-1 1z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6"/><path d="M18.3 6.5a8.5 8.5 0 0 1 0 11"/></svg></span>
+  <div class="np-body">
+    <div class="np-head"><b>새 공지</b><span id="notice-from"></span><span id="notice-time"></span></div>
+    <div class="np-msg" id="notice-msg"></div>
+    <button type="button" class="np-more" id="notice-more" hidden onclick="toggleNoticeMore()">더 보기</button>
+  </div>
+  <button class="top-btn accent np-ok" onclick="dismissNotice()">확인</button>
 </div>
 
 <div class="overlay" id="custom-alert-overlay">
@@ -3791,7 +3818,7 @@
             <input type="text" id="ms-cfg-title" class="ms-input" value="월간 일정표" style="flex:0.9;" oninput="msRenderCalendar()">
           </div>
           <div class="ms-row">
-            <input type="checkbox" id="ms-cfg-show-neis" checked onchange="msRenderCalendar()" style="width:15px; height:15px; cursor:pointer; accent-color:var(--accent-color);">
+            <input type="checkbox" id="ms-cfg-show-neis" checked onchange="msRenderCalendar()" style="width:15px; height:15px; cursor:pointer; accent-color: var(--accent-fill);">
             <span style="font-size:11.5px; font-weight:700; color:var(--text-sub);">나이스 학사일정 달력에 표시하기</span>
           </div>
           <div class="ms-row" style="flex-direction:column; align-items:stretch; gap:4px;">
@@ -6142,7 +6169,7 @@
     { selector: '#app-rail', title: '📌 왼쪽 메뉴', desc: '"공통" 아래는 명렬표·단축키·생기부·수행평가·양식·좌석배치표·월간일정표, "학급" 아래는 담임 선생님이 주로 쓰는 결석계·조퇴증이에요. 같은 버튼을 한 번 더 누르면 홈으로 돌아와요.\n\n각 화면 위쪽의 "📖 설명서"를 누르면 그 화면 사용법을 볼 수 있어요.' },
     { selector: '.top-center-bar', title: '⏰ 지금 이 시간', desc: '⚙️ 설정의 일과 시간(교시·조회·점심·청소·종례)으로 지금이 몇 교시인지, 쉬는 시간인지를 계산해 보여 줘요. 아래 얇은 바는 그 시간이 얼마나 지났는지예요.' },
     { selector: '#btn-backup', title: '💾 백업', desc: '서버가 없어서 모든 자료가 이 컴퓨터의 브라우저에만 있어요. 백업 폴더를 정해 두면 자료가 바뀔 때마다 몇 분 안에 그 폴더의 파일 하나에 저절로 저장돼요(지난주 파일도 하나 남아요).\n\n다른 컴퓨터로 옮길 때도 이 파일로 복원해요. 학생 이름·전화·결석 기록이 들어 있으니 공용 PC·메신저에 두지 마세요.' },
-    { selector: '#theme-btn-group', title: '🎨 테마', desc: '"테마" 버튼을 누르면 색(11가지와 "오늘의 랜덤")과 카드 디자인(6가지와 "오늘의 랜덤")을 따로 고를 수 있어요. 누르면 바로 바뀌어요.', modal: function() { document.getElementById('theme-menu-dropdown').style.display = 'block'; } },
+    { selector: '#theme-btn-group', title: '🎨 테마', desc: '"테마" 버튼을 누르면 색(12가지와 "오늘의 랜덤")과 카드 디자인(6가지와 "오늘의 랜덤")을 따로 고를 수 있어요. 누르면 바로 바뀌어요.', modal: function() { document.getElementById('theme-menu-dropdown').style.display = 'block'; } },
     { selector: '#upcoming-schedule-pill', title: '📅 다가오는 학사일정', desc: '⚙️ 설정에서 고른 학교의 나이스 학사일정이 앞으로 90일치 옆으로 흘러가요.' },
     { selector: '#favorites-panel', title: '🔗 즐겨찾기', desc: '자주 가는 사이트 8개를 등록해 두는 칸이에요. 빈 칸(+)이나 오른쪽 위 ⚙ 버튼을 눌러 이름과 주소를 적어요.' },
     { selector: '#dday-panel', title: '⏳ D-DAY', desc: '칸을 눌러 날짜와 설명(예: 2차 지필평가)을 적으면 D-day가 저절로 계산돼요. 두 개까지 따로 정할 수 있어요.' },
@@ -6164,7 +6191,7 @@
   // 잠시 캐시에 쥐고 있을 수 있어서, 화면에 박아 둔 BUILD_ID와 저장소의 version.txt를
   // 주기적으로 견줘서 다르면 맨 위에 새로고침 띠를 띄운다.
   // 새 판을 올릴 때는 이 값과 version.txt를 함께 tools/판올리기.py로 맞춘다.
-  var BUILD_ID = '2026-12-28.6';
+  var BUILD_ID = '2026-12-28.7';
   var UPDATE_SHOWN = false;
   var SERVER_VERSION = null;
 
@@ -7970,7 +7997,7 @@
     { selector: '.top-center-bar', title: '지금 이 시간', desc: '지금이 몇 교시인지, 쉬는 시간인지를 설정된 일과 시간표를 기준으로 자동 계산해서 보여줘요. 아래 얇은 바는 그 시간이 얼마나 지났는지 나타내는 진행률이에요.' },
     { selector: '#btn-notice', title: '📢 공지 보내기', desc: '전체 선생님 화면에 팝업으로 뜨는 공지를 보낼 수 있어요. 보낸 공지는 오른쪽 "공지 & 소담소담" 목록에도 계속 남아요.' },
     { selector: '#btn-backup', title: '💾 백업', desc: '화면에 입력한 캘린더·할 일·즐겨찾기 등을 파일로 저장하고, 필요할 때 그 파일로 다시 복원할 수 있어요. 15일마다 다운로드 폴더에 자동으로도 백업 파일이 생겨요.' },
-    { selector: '#theme-btn-group', title: '🎨 테마', desc: '"테마" 버튼을 누르면 색(11가지와 "오늘의 랜덤")과 카드 디자인(6가지와 "오늘의 랜덤")을 따로 고를 수 있어요. 누르면 바로 바뀌고, 지금 고른 것은 테두리로 표시돼요.', modal: function() { document.getElementById('theme-menu-dropdown').style.display = 'block'; } },
+    { selector: '#theme-btn-group', title: '🎨 테마', desc: '"테마" 버튼을 누르면 색(12가지와 "오늘의 랜덤")과 카드 디자인(6가지와 "오늘의 랜덤")을 따로 고를 수 있어요. 누르면 바로 바뀌고, 지금 고른 것은 테두리로 표시돼요.', modal: function() { document.getElementById('theme-menu-dropdown').style.display = 'block'; } },
     { selector: '#schedule-overlay .modal-box', title: '🗓️ 시간표 관리', desc: '이 버튼을 누르면 이렇게 모달이 열려요. 위에서 선생님을 고른 뒤 "✏️ 수정"을 누르면 그 선생님 시간표를 직접 고칠 수 있고, "+ 새 선생님 추가"로 새 시간표를 만들 수도 있어요.', modal: function() { openScheduleModal(); } },
     { selector: '#duty-overlay .modal-box', title: '🌙 야자 감독표', desc: '이렇게 감독표가 열려요. 기본은 보기 전용이고, "✏️ 수정 모드"를 눌러야 편집·추가·삭제 버튼이 나타나요(실수 방지를 위해서예요).', modal: function() { openDutyModal('야자감독', '🌙'); } },
     { selector: '#duty-overlay .modal-box', title: '🍱 급식 감독표', desc: '같은 방식으로 급식 감독 일정도 확인·수정할 수 있어요.', modal: function() { openDutyModal('급식감독', '🍱'); } },
@@ -8363,7 +8390,7 @@
       if (dow === 0 || dow === 6) continue; // 주말 제외 (월~금만 표시)
 
       if (i < firstDay || i >= firstDay + daysInMonth) {
-        html += '<div class="half-cal-cell" style="background:var(--bg-color); border:none;"></div>';
+        html += '<div class="half-cal-cell cal-blank" style="background:var(--bg-color); border:none;"></div>';
       } else {
         const dateNum = i - firstDay + 1;
         const dStr = y + m + String(dateNum).padStart(2,'0');
@@ -8382,7 +8409,7 @@
           });
         }
 
-        const todayStyle = isToday ? 'background:var(--accent-color); color:white; padding:1px 4px; border-radius:6px; display:inline-block;' : 'color:' + dateColor + ';';
+        const todayStyle = isToday ? 'background:var(--accent-fill); color: var(--on-accent); padding:1px 4px; border-radius:6px; display:inline-block;' : 'color:' + dateColor + ';';
         const cellStyle = isToday ? 'border:1px solid var(--accent-color);' : '';
 
         html += '<div class="half-cal-cell" style="' + cellStyle + '"><div class="half-cal-date"><span style="' + todayStyle + '">' + dateNum + '</span></div>' + neisHtml + '<div class="half-cal-memo" contenteditable="true" spellcheck="false" onblur="saveHalfCalMemo(\'' + dStr + '\', this)">' + savedMemo + '</div></div>';
@@ -8421,7 +8448,7 @@
 
     for (let i = 0; i < totalCells; i++) {
       if (i < firstDay || i >= firstDay + daysInMonth) {
-        html += '<div class="big-cal-cell" style="background:var(--bg-color); border:none;"></div>';
+        html += '<div class="big-cal-cell cal-blank" style="background:var(--bg-color); border:none;"></div>';
       } else {
         const dateNum = i - firstDay + 1;
         const dStr = y + m + String(dateNum).padStart(2,'0'); 
@@ -8441,7 +8468,7 @@
            });
         }
 
-        const todayStyle = isToday ? 'background:var(--accent-color); color:white; padding: 2px 6px; border-radius:10px; display:inline-block; font-size:13px;' : 'color:' + dateColor + ';';
+        const todayStyle = isToday ? 'background:var(--accent-fill); color: var(--on-accent); padding: 2px 6px; border-radius:10px; display:inline-block; font-size:13px;' : 'color:' + dateColor + ';';
         const cellClass = isToday ? 'today-cell' : '';
         const cellStyle = isToday ? 'border:2px solid var(--accent-color);' : '';
 
@@ -10502,8 +10529,7 @@
         const savedId = localStorage.getItem('last-notice-id-v2');
 
         if (!savedId || parseInt(savedId) < latest.id) {
-          document.getElementById('notice-msg').innerText = '[' + latest.time + '] ' + latest.msg;
-          document.getElementById('notice-popup').classList.add('show');
+          showNoticeBanner(latest);
           currentNoticeId = latest.id;
         }
       }
@@ -10518,8 +10544,8 @@
           const hearts = parseInt(item.hearts) || 0;
           const isLiked = localStorage.getItem('reaction-' + item.id + '-like') === 'true';
           const isHearted = localStorage.getItem('reaction-' + item.id + '-heart') === 'true';
-          const likeStyle = isLiked ? 'background:var(--accent-color); color:white;' : 'background:var(--tt-bg); color:var(--text-main);';
-          const heartStyle = isHearted ? 'background:var(--accent-color); color:white;' : 'background:var(--tt-bg); color:var(--text-main);';
+          const likeStyle = isLiked ? 'background:var(--accent-fill); color: var(--on-accent);' : 'background:var(--tt-bg); color:var(--text-main);';
+          const heartStyle = isHearted ? 'background:var(--accent-fill); color: var(--on-accent);' : 'background:var(--tt-bg); color:var(--text-main);';
 
           const authorHtml = item.author ? '<span style="color:var(--accent-color); font-weight:800;">' + escapeHtmlAttr(item.author) + '</span> · ' : '';
           const canManage = window.currentTeacher && (window.currentTeacher.is_admin || item.author === window.currentTeacher.name);
@@ -10574,6 +10600,21 @@
     }
   }
 
+  // 새 공지 배너: 보낸 사람·시각은 윗줄에, 내용은 두 줄까지 보이고 넘치면 "더 보기"로 펼친다
+  function showNoticeBanner(n) {
+    const box = document.getElementById('notice-popup'), msg = document.getElementById('notice-msg'), more = document.getElementById('notice-more');
+    document.getElementById('notice-from').innerText = n.author || '';
+    document.getElementById('notice-time').innerText = n.time || '';
+    msg.innerText = n.msg || '';
+    box.classList.remove('np-open');
+    more.innerText = '더 보기';
+    box.classList.add('show');
+    more.hidden = !(msg.scrollHeight > msg.clientHeight + 2);
+  }
+  function toggleNoticeMore() {
+    const open = document.getElementById('notice-popup').classList.toggle('np-open');
+    document.getElementById('notice-more').innerText = open ? '접기' : '더 보기';
+  }
   function dismissNotice() { document.getElementById('notice-popup').classList.remove('show'); localStorage.setItem('last-notice-id-v2', currentNoticeId); }
 
   function weatherIconFor(code) {
@@ -12592,8 +12633,8 @@
     };
   }
 
-  // 2026-12 색 정리: 서로 비슷한 색 4가지를 뺌(12/28 사용자). 그 색을 쓰던 사람은 가장 비슷한 색으로 넘어간다.
-  const THEME_MOVED = { 'lavender': 'p-lav', 'slate': 'navy', 'sky': 'default', 'forest': 'p-sage' };
+  // 2026-12 색 정리: 서로 비슷한 색 4가지와 앰버를 빼고 노랑·살구를 넣어 12가지(파스텔 6 + 진한 색 6)로 맞춤(12/28 사용자). 그 색을 쓰던 사람은 가장 비슷한 색으로 넘어간다.
+  const THEME_MOVED = { 'lavender': 'p-lav', 'slate': 'navy', 'sky': 'default', 'forest': 'p-sage', 'amber': 'p-yellow' };
   function changeTheme(t) {
     if (THEME_MOVED[t]) t = THEME_MOVED[t];
     THEME_COLOR_VARS.forEach(function(v) { document.documentElement.style.removeProperty(v); });
@@ -13843,7 +13884,7 @@
     for (let i = 0; i < 4; i++) {
       examCont.innerHTML +=
         '<div class="ms-row" style="margin-bottom:6px;">' +
-          '<input type="checkbox" id="ms-dd-show-' + i + '" checked onchange="msRenderCalendar()" style="cursor:pointer; width:15px; height:15px; flex-shrink:0; accent-color:var(--accent-color);" title="달력에 표시하기">' +
+          '<input type="checkbox" id="ms-dd-show-' + i + '" checked onchange="msRenderCalendar()" style="cursor:pointer; width:15px; height:15px; flex-shrink:0; accent-color: var(--accent-fill);" title="달력에 표시하기">' +
           '<input type="color" id="ms-dd-color-' + i + '" value="' + examColors[i] + '" style="border:none; width:26px; height:26px; flex-shrink:0; cursor:pointer; background:transparent; padding:0;" oninput="msRenderCalendar()">' +
           '<input type="text" id="ms-dd-name-' + i + '" class="ms-input" placeholder="시험이름" style="flex:1; min-width:0; padding:6px 5px;" oninput="msRenderCalendar()">' +
           '<input type="number" id="ms-dd-days-' + i + '" class="ms-input" placeholder="0" min="1" max="10" style="flex:0 0 32px; padding:6px 3px; text-align:center;" oninput="msRenderCalendar()">' +
@@ -13854,7 +13895,7 @@
 
     customCont.innerHTML =
       '<div class="ms-row" style="margin-bottom:6px;">' +
-        '<input type="checkbox" id="ms-dd-show-4" checked onchange="msRenderCalendar()" style="cursor:pointer; width:15px; height:15px; flex-shrink:0; accent-color:var(--accent-color);" title="달력에 표시하기">' +
+        '<input type="checkbox" id="ms-dd-show-4" checked onchange="msRenderCalendar()" style="cursor:pointer; width:15px; height:15px; flex-shrink:0; accent-color: var(--accent-fill);" title="달력에 표시하기">' +
         '<input type="color" id="ms-dd-color-4" value="#BAE1FF" style="border:none; width:26px; height:26px; flex-shrink:0; cursor:pointer; background:transparent; padding:0;" oninput="msRenderCalendar()">' +
         '<input type="text" id="ms-dd-name-4" class="ms-input" placeholder="커스텀 고사명 입력(예: 수능)" style="flex:1; min-width:0;" oninput="msRenderCalendar()">' +
         '<input type="date" id="ms-dd-date-4" class="ms-input" style="flex:1; min-width:0;" onchange="msRenderCalendar()">' +
