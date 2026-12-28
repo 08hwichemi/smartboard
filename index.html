@@ -2338,6 +2338,7 @@
       --d-band-a: #BCD6F2; --d-band-b: #F6CDB8; --d-on-band: #1F2D40; --d-frame: #34557F; /* 처음 색(파스텔 하늘) */
       --d-deep: color-mix(in srgb, var(--bg-color) 93%, var(--text-main)); --d-page: var(--card-bg);
       --d-edge: color-mix(in srgb, var(--text-main) 20%, var(--card-bg));
+      --d-btn: color-mix(in srgb, var(--text-main) 6%, var(--card-bg)); --d-btn-h: color-mix(in srgb, var(--text-main) 12%, var(--card-bg)); /* 테두리 없는 단추의 옅은 채움 */
       --d-tint-1: color-mix(in srgb, var(--accent-color) 12%, var(--card-bg)); --d-tint-2: color-mix(in srgb, #2E9C6E 13%, var(--card-bg));
       --d-tint-3: color-mix(in srgb, #E2AE2C 15%, var(--card-bg)); --d-tint-4: color-mix(in srgb, var(--accent-secondary) 15%, var(--card-bg));
     }
@@ -2453,7 +2454,7 @@
     html[data-design="band"] :is(#main-dashboard, #m-content) #todo-work-widget > .widget-title, html[data-design="band"] :is(#main-dashboard, #m-content) #left-bottom-cal > div:first-child > .widget-title { min-height: 0; margin: 0 0 6px !important; padding: 0 0 6px !important; border-radius: 0; background: none; color: inherit; }
     html[data-design="band"] :is(#main-dashboard, #m-content) .m-pane #todo-work-widget > div:first-child { display: none !important; } /* 휴대폰: 탭도 이름 바꾸기도 없는 빈 줄 */
     html[data-design="band"] :is(#main-dashboard, #m-content) #todo-work-widget > div:first-child .todo-bdg { background: var(--d-on-band); color: var(--k); }
-    html[data-design="band"] :is(#main-dashboard, #m-content) #todo-work-widget > .widget-title .top-btn { background: var(--card-bg); border-color: var(--border-color); color: var(--text-main); }
+    html[data-design="band"] :is(#main-dashboard, #m-content) #todo-work-widget > .widget-title .top-btn { background: var(--d-btn); border-color: transparent; color: var(--text-main); }
     html[data-design="band"] :is(#main-dashboard, #m-content) #left-bottom-cal > div:first-child > .widget-title { margin: 0 !important; padding: 0 0 0 15px !important; }
     html[data-design="band"] :is(#main-dashboard, #m-content) #left-bottom-cal > div:first-child { align-items: center; }
     html[data-design="band"] :is(#main-dashboard, #m-content) #fav-widget, html[data-design="band"] :is(#main-dashboard, #m-content) #dday-panel, html[data-design="band"] :is(#main-dashboard, #m-content) .top-bar-widget { padding-top: 0 !important; padding-bottom: 0 !important; }
@@ -2471,7 +2472,7 @@
     html[data-design="tint"] :is(#main-dashboard, #m-content) .widget-title { border-bottom-color: color-mix(in srgb, var(--text-main) 12%, transparent); }
     html[data-design="tint"] :is(#main-dashboard, #m-content) .top-btn, html[data-design="tint"] :is(#main-dashboard, #m-content) .mini-select, html[data-design="tint"] :is(#main-dashboard, #m-content) .tab-switch, html[data-design="tint"] :is(#main-dashboard, #m-content) .tab-btn, html[data-design="float"] :is(#main-dashboard, #m-content) .top-btn, html[data-design="float"] :is(#main-dashboard, #m-content) .mini-select, html[data-design="float"] :is(#main-dashboard, #m-content) .tab-switch, html[data-design="float"] :is(#main-dashboard, #m-content) .tab-btn { border-radius: 999px; }
     html[data-design="tint"] :is(#main-dashboard, #m-content) .tab-switch { background: color-mix(in srgb, var(--card-bg) 55%, transparent); border-color: transparent; }
-    html[data-design="tint"] :is(#main-dashboard, #m-content) .fav-cell:not(.fav-fixed):not(.empty) { background: var(--card-bg); }
+    html[data-design="tint"] :is(#main-dashboard, #m-content) .fav-cell:not(.empty) { background: var(--card-bg); }
     /* 색면: 카드 안의 칸(시간표 빈 칸·달력 칸)은 테마 바탕색 대신 그 카드 색에 흰색을 얹은 색으로 — 연두 카드 안에 노란 칸처럼 따로 놀지 않게(12/28 사용자). 과목 색·오늘 테두리는 칸에 직접 넣은 값이라 그대로 */
     html[data-design="tint"] :is(#main-dashboard, #m-content) :is(.tt-cell, .big-cal-cell, .half-cal-cell) { background-color: color-mix(in srgb, var(--card-bg) 60%, transparent); border-color: color-mix(in srgb, var(--text-main) 9%, transparent); }
     html[data-design="tint"] :is(#main-dashboard, #m-content) .cal-blank { background: none !important; }
@@ -2558,6 +2559,37 @@
     }
     /* 할 일의 도구 줄(+ · Del · ALL) */
     html[data-design] #main-dashboard #todo-work-widget > .widget-title { box-sizing: border-box; height: 33px !important; margin: 0 0 6px !important; padding: 0 0 6px !important; }
+
+    /* ---------- 단추·표시를 시안과 맞춤 (12/28, 앱 옮기기 ②) ----------
+       시안의 새 디자인은 단추에 테두리를 두지 않고 옅게 채운다(--d-btn). 색인 탭의 색인 줄 단추만 흰 바탕 + 가는 테두리(바탕색 위에 놓이므로).
+       어두운 틀의 위쪽 바는 따로 정한 색(--f-btn)을 그대로 쓴다. */
+    html[data-design]:not([data-design="frame"]) .top-bar-row .qbtn, html[data-design]:not([data-design="frame"]) #theme-picker > .top-btn:not(.theme-active), html[data-design]:not([data-design="frame"]) .top-bar-row .user-chip, html[data-design] .quick-row .qbtn { border-color: transparent !important; background: var(--d-btn); }
+    html[data-design] .quick-row .qbtn { border-bottom-width: 1px !important; } /* 색 밑줄 없이, 아이콘 색만 남김 */
+    html[data-design]:not([data-design="frame"]) .top-bar-row .tour-btn { color: var(--accent-secondary-text) !important; }
+    html[data-design] .quick-row .qbtn:hover, html[data-design]:not([data-design="frame"]) .top-bar-row .qbtn:hover { background: var(--d-btn-h); filter: none; }
+    html:is([data-design="tint"], [data-design="float"]) :is(.top-bar-row .qbtn, .quick-row .qbtn, .top-bar-row .user-chip, #theme-picker > .top-btn) { border-radius: 999px; }
+    html[data-design] :where(#main-dashboard, #m-content) :where(.widget) .top-btn:where(:not(.accent, .active, .theme-active)) { border-color: transparent; background: var(--d-btn); }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) .widget-title .top-btn:not(.accent), html[data-design="tab"] :is(#main-dashboard, #m-content) #todo-work-widget > div:first-child .top-btn { background: var(--card-bg); border-color: var(--d-edge); }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) #todo-work-widget > .widget-title .top-btn:not(.accent) { background: var(--d-btn); border-color: transparent; }
+    /* 이전·다음 단추: ◀ ▶ 글자 대신 동그란 꺾쇠 단추 */
+    .dz-nav { width: 24px; height: 24px; padding: 0 !important; border-radius: 50% !important; line-height: 1; flex: none; }
+    .dz-nav.sm { width: 20px; height: 20px; }
+    .dz-nav svg { display: block; margin: auto; }
+    /* 즐겨찾기: 학교 고정 링크는 굵은 테두리 대신 오른쪽 위 점 하나("고정" 글자는 화면 낭독기용으로 남김) */
+    html[data-design] :is(#main-dashboard, #m-content) .fav-cell.fav-fixed { background: var(--bg-color); color: var(--text-main); box-shadow: none; font-weight: 700; }
+    html[data-design="tint"] :is(#main-dashboard, #m-content) .fav-cell.fav-fixed { background: var(--card-bg); }
+    html[data-design] :is(#main-dashboard, #m-content) .fav-cell.fav-fixed .fav-tag { top: 4px; right: 4px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent-color); font-size: 0; opacity: 1; overflow: hidden; }
+    /* D-day: 아직 안 정한 칸은 "D-0 설정(클릭)" 대신 점선 단추 */
+    .dday-half.dday-empty { cursor: pointer; }
+    .dday-half.dday-empty .dday-text { display: none; }
+    .dday-half.dday-empty .dday-desc { display: inline-flex; align-items: center; gap: 4px; height: 30px; margin: 0; padding: 0 10px; border: 1px dashed var(--text-sub); border-radius: 8px; font-size: 12px; font-weight: 600; color: var(--text-main); vertical-align: middle; }
+    /* 할 일: 진행 줄이 도구 줄(+ · Del · ALL) 위에 오고, 빈 줄에는 체크 칸을 숨김 */
+    #todo-work-widget > div:first-child { order: -3; }
+    #todo-work-widget > .todo-prog { order: -2; }
+    #todo-work-widget > .widget-title { order: -1; }
+    html[data-design] :is(#main-dashboard, #m-content) .todo-item:has(> .todo-text:empty) > input[type="checkbox"] { visibility: hidden; }
+    html[data-design] :is(#main-dashboard, #m-content) .todo-item > input[type="checkbox"] { width: 16px; height: 16px; flex: none; }
+    .dz-li { flex: none; vertical-align: -2px; }
 
     /* ---------- 휴대폰: 제목 줄이 두 줄로 접히는 카드 ---------- */
     html[data-design="tab"] :is(#main-dashboard, #m-content) .m-pane .widget-title { height: auto !important; align-items: flex-start; row-gap: 10px; }
@@ -3247,14 +3279,14 @@
         <div class="time-group" style="flex: 4; align-items: center; text-align: center;">
           <div class="time-display" id="clock" style="font-size: 48px;">00:00<span class="clock-sec" id="clock-sec">00</span></div>
           <div class="date-display" style="justify-content: center; font-size:15px; margin-top:4px;"><span id="date-text">...</span> <span class="badge-today" id="day-text" style="font-size:13px; padding:4px 10px;">...</span></div>
-          <div id="lunar-text" style="font-size:13px; color:var(--text-sub); margin-top:7px; font-weight:600;">🌙 음력 계산 중...</div>
+          <div id="lunar-text" style="font-size:13px; color:var(--text-sub); margin-top:7px; font-weight:600;"><svg class="dz-li" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:4px;"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>음력 계산 중...</div>
         </div>
 
         <div style="border-right: 1px dashed var(--border-color); height: 140px;"></div>
 
         <div class="weather-group" style="flex: 6; padding-left: 16px;">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
-            <span class="wx-head" style="font-weight:800; color:var(--text-sub); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0;">🌤️ 날씨 · <span id="weather-location-label">부광고</span></span>
+            <span class="wx-head" style="font-weight:800; color:var(--text-sub); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0;"><svg class="dz-li" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:3px;"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>날씨 · <span id="weather-location-label">부광고</span></span>
           </div>
           <div style="display:flex; align-items:center; justify-content:space-evenly; gap:8px; overflow:hidden;">
             <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
@@ -3284,11 +3316,11 @@
             <span id="active-semester-label" style="font-size:10px; font-weight:700; color:var(--text-sub); background:var(--tt-bg); padding:2px 6px; border-radius:6px;"></span>
           </div>
           <div class="m-tt-toolbar" style="display:flex; gap:4px; align-items:center;">
-            <button class="top-btn m-tt-nav" style="display:none; padding:2px 6px; font-size:11px;" onclick="mMoveTimetableTeacher(-1)">◀</button>
+            <button class="top-btn dz-nav m-tt-nav" style="display:none; padding:2px 6px; font-size:11px;" aria-label="이전" onclick="mMoveTimetableTeacher(-1)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
             <select id="m-tt-teacher-select" class="mini-select" style="display:none; font-size:11px;" onchange="mSelectTimetableTeacher(this.value)" title="다른 선생님 시간표 보기">
               <option value="">내 시간표</option>
             </select>
-            <button class="top-btn m-tt-nav" style="display:none; padding:2px 6px; font-size:11px;" onclick="mMoveTimetableTeacher(1)">▶</button>
+            <button class="top-btn dz-nav m-tt-nav" style="display:none; padding:2px 6px; font-size:11px;" aria-label="다음" onclick="mMoveTimetableTeacher(1)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
             <button class="top-btn m-tt-fz-desktop fz-b fz-in-more" style="padding:2px 6px; font-size:11px;" title="글씨 작게" aria-label="글씨 작게" onclick="changeFontSize('tt', -1)">−</button><span class="fz-mid m-tt-fz-desktop fz-in-more" style="" aria-hidden="true">가</span>
             <button class="top-btn m-tt-fz-desktop fz-b fz-in-more" style="padding:2px 6px; font-size:11px;" title="글씨 크게" aria-label="글씨 크게" onclick="changeFontSize('tt', 1)">+</button><button class="top-btn dz-more" style="padding:2px 6px; font-size:11px;" data-tip="글씨 크기 조절" aria-label="글씨 크기 조절" aria-haspopup="true" onclick="dzMore(this, 'tt')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" style="vertical-align:-2px;" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button>
             <button class="top-btn m-tt-fz-mobile fz-b" style="display:none; padding:2px 6px; font-size:11px;" title="글씨 작게" aria-label="글씨 작게" onclick="changeFontSize('tt-mobile', -1)">−</button><span class="fz-mid m-tt-fz-mobile" style="display:none;" aria-hidden="true">가</span>
@@ -3306,18 +3338,19 @@
             <button class="tab-btn" id="tab-halfcal" style="padding:4px 8px;" onclick="switchMainTab('halfcal')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-right:3px;" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M12 10v10M8 3v4M16 3v4"/></svg>1/2 캘린더</button>
           </div>
           <div id="search-teacher-picker" style="display:flex; align-items:center; gap:2px;">
-            <button class="top-btn" style="padding:2px 6px;" onclick="moveTeacher(-1)">◀</button>
+            <button class="top-btn dz-nav" style="padding:2px 6px;" aria-label="이전" onclick="moveTeacher(-1)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
             <select id="search-select" onchange="renderSearchTimetable()" class="mini-select" style="width:96px; text-overflow:ellipsis; overflow:hidden; white-space:nowrap;"><option value="">로딩중...</option></select>
-            <button class="top-btn" style="padding:2px 6px;" onclick="moveTeacher(1)">▶</button>
+            <button class="top-btn dz-nav" style="padding:2px 6px;" aria-label="다음" onclick="moveTeacher(1)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+            <button class="top-btn dz-more" style="padding:2px 6px; font-size:11px;" data-tip="글씨 크기 조절" aria-label="글씨 크기 조절" aria-haspopup="true" onclick="dzMore(this, 'tt')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" style="vertical-align:-2px;" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button>
           </div>
           <div id="half-cal-nav" style="display:none; align-items:center; gap:3px;">
             <!-- 캘린더 탭(#left-bottom-cal)의 글자 크기·달 이동 버튼과 크기·간격을 똑같이 맞춘다 — 두 탭을 번갈아 누를 때 버튼이 움직이지 않게. -->
             <button class="top-btn fz-b fz-in-more" style="padding:2px 4px; font-size:11px;" title="글씨 작게" aria-label="글씨 작게" onclick="changeFontSize('halfcal', -1)">−</button><span class="fz-mid fz-in-more" style="" aria-hidden="true">가</span>
             <button class="top-btn fz-b fz-in-more" style="padding:2px 4px; font-size:11px;" title="글씨 크게" aria-label="글씨 크게" onclick="changeFontSize('halfcal', 1)">+</button>
             <div class="fz-in-more" style="width: 1px; height: 12px; background: var(--border-color); margin: 0 1px;"></div>
-            <button class="top-btn" style="padding:2px 4px;" onclick="moveHalfCal(-1)">◀</button>
+            <button class="top-btn dz-nav" style="padding:2px 4px;" aria-label="이전" onclick="moveHalfCal(-1)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
             <span id="half-cal-month-label" style="font-size:14px; font-weight:800; min-width:60px; text-align:center;">0000. 00</span>
-            <button class="top-btn" style="padding:2px 4px;" onclick="moveHalfCal(1)">▶</button>
+            <button class="top-btn dz-nav" style="padding:2px 4px;" aria-label="다음" onclick="moveHalfCal(1)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
             <button class="top-btn dz-more" style="padding:2px 6px; font-size:11px;" data-tip="글씨 크기 조절" aria-label="글씨 크기 조절" aria-haspopup="true" onclick="dzMore(this, 'cal')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" style="vertical-align:-2px;" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button>
           </div>
         </div>
@@ -3346,9 +3379,9 @@
             <button class="top-btn m-cal-fz-mobile fz-b" style="display:none; padding:2px 4px; font-size:11px;" title="글씨 작게" aria-label="글씨 작게" onclick="changeFontSize('cal-mobile', -1)">−</button><span class="fz-mid m-cal-fz-mobile" style="display:none;" aria-hidden="true">가</span>
             <button class="top-btn m-cal-fz-mobile fz-b" style="display:none; padding:2px 4px; font-size:11px;" title="글씨 크게" aria-label="글씨 크게" onclick="changeFontSize('cal-mobile', 1)">+</button>
             <div class="fz-in-more" style="width: 1px; height: 12px; background: var(--border-color); margin: 0 1px;"></div>
-            <button class="top-btn" style="padding:2px 4px;" onclick="moveBigCal(-1)">◀</button>
+            <button class="top-btn dz-nav" style="padding:2px 4px;" aria-label="이전" onclick="moveBigCal(-1)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
             <span id="big-cal-month-label" style="font-size:14px; font-weight:800; min-width:60px; text-align:center;">0000. 00</span>
-            <button class="top-btn" style="padding:2px 4px;" onclick="moveBigCal(1)">▶</button>
+            <button class="top-btn dz-nav" style="padding:2px 4px;" aria-label="다음" onclick="moveBigCal(1)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
             <button class="top-btn dz-more" style="padding:2px 6px; font-size:11px;" data-tip="글씨 크기 조절" aria-label="글씨 크기 조절" aria-haspopup="true" onclick="dzMore(this, 'cal')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" style="vertical-align:-2px;" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button>
           </div>
         </div>
@@ -3375,7 +3408,7 @@
       <div class="widget-title">
         <div style="display:flex; align-items:center; gap:6px;">
           <div class="w-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4a1 1 0 0 0 1 1h2.5l4.5 4v-14l-4.5 4H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></div>
-          공지 &amp; 소담소담❤️
+          공지 &amp; 소담소담<svg class="dz-li" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:4px; opacity:.75;"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
         </div>
         <div style="display:flex; gap:2px;">
           <button class="top-btn fz-b fz-in-more" style="padding:2px 6px; font-size:10px;" title="글씨 작게" aria-label="글씨 작게" onclick="changeFontSize('noti', -1)">−</button><span class="fz-mid fz-in-more" style="" aria-hidden="true">가</span>
@@ -3395,8 +3428,8 @@
         </div>
         <div style="display:flex; gap:4px; align-items:center;">
           <span id="meal-kcal" style="font-size:10px; color:var(--text-sub);"></span>
-          <button class="top-btn" style="padding:0 4px; font-size:10px;" onclick="moveMeal(-1)">◀</button>
-          <button class="top-btn" style="padding:0 4px; font-size:10px;" onclick="moveMeal(1)">▶</button>
+          <button class="top-btn dz-nav sm" style="padding:0 4px; font-size:10px;" aria-label="이전" onclick="moveMeal(-1)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+          <button class="top-btn dz-nav sm" style="padding:0 4px; font-size:10px;" aria-label="다음" onclick="moveMeal(1)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
         </div>
       </div>
       <ul class="meal-tags" id="meal-list"><li class="dz-sk">로딩 중...</li><li class="dz-sk" aria-hidden="true">로딩 중</li><li class="dz-sk" aria-hidden="true">로딩</li><li class="dz-sk" aria-hidden="true">로딩 중...</li></ul>
@@ -6222,7 +6255,7 @@
   // 잠시 캐시에 쥐고 있을 수 있어서, 화면에 박아 둔 BUILD_ID와 저장소의 version.txt를
   // 주기적으로 견줘서 다르면 맨 위에 새로고침 띠를 띄운다.
   // 새 판을 올릴 때는 이 값과 version.txt를 함께 tools/판올리기.py로 맞춘다.
-  var BUILD_ID = '2026-12-28.8';
+  var BUILD_ID = '2026-12-28.9';
   var UPDATE_SHOWN = false;
   var SERVER_VERSION = null;
 
@@ -10885,7 +10918,8 @@
       const d = localStorage.getItem('dd' + i + '-d'); 
       const t = localStorage.getItem('dd' + i + '-t'); 
       if(t) document.getElementById('dday' + i + '-desc').innerText = t; 
-      else document.getElementById('dday' + i + '-desc').innerText = '설정(클릭)';
+      else document.getElementById('dday' + i + '-desc').innerText = d ? '설정(클릭)' : '+ D-day 정하기';
+      document.getElementById('dday' + i + '-num').parentElement.classList.toggle('dday-empty', !d && !t); // 날짜도 이름도 없으면 점선 단추로
       
       if(d) { 
         const parts = d.split('-'); 
@@ -12592,7 +12626,7 @@
 
     try {
       const lunarDate = new Intl.DateTimeFormat('ko-KR-u-ca-chinese', { month: 'long', day: 'numeric' }).format(now);
-      document.getElementById('lunar-text').innerText = '🌙 음력 ' + lunarDate;
+      document.getElementById('lunar-text').innerHTML = '<svg class="dz-li" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:4px;"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>음력 ' + escapeHtmlAttr(String(lunarDate));
     } catch(e) { document.getElementById('lunar-text').style.display = 'none'; }
 
     const curM = now.getHours()*60 + now.getMinutes();
