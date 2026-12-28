@@ -207,6 +207,8 @@
        그보다 작아지지는 않는다. 칸을 넘으면 fitSubjCells()가 넘치지 않는 크기로 줄인다. 휴대폰(.m-pane)은 따로 정한 크기 그대로. */
     #left-bottom-tt .tt-time { font-size: clamp(16px, calc(var(--fz-tt) + 3px), 23px); }
     #left-bottom-tt .tt-time div { font-size: clamp(12px, calc(var(--fz-tt) - 1px), 16px); }
+    #left-bottom-tt .tt-time-tight .tt-time { line-height: 1; }
+    #left-bottom-tt .tt-time-tight .tt-time div { line-height: 1.12 !important; margin-top: 2px !important; }
 
     .top-bar-widget { box-sizing: border-box; display: flex; flex-direction: row; justify-content: space-between; align-items: center; padding: 15px 25px;}
     .time-group { display: flex; flex-direction: column; align-items: flex-start; }
@@ -10839,30 +10841,38 @@
 
   // 시간표 칸 과목명이 "심화영/어Ⅰ"처럼 단어 가운데서 끊기지 않게(10/22 사용자): 줄은 띄어쓰기·<wbr> 자리에서만 바뀌고(CSS),
   // 그래도 한 단어가 칸보다 넓거나 줄이 넘치면 그 칸만 글자를 조금씩(최대 40%) 줄인다. 글자 크기(A+/A-)·창 크기가 바뀌면 다시 맞춘다.
-  // 교시·시간 글자(첫 화면 시간표에서 글자 크기를 따라 커짐)가 제 줄 높이나 칸 폭을 넘으면, 그 시간표의 교시 줄 전체를 같은 크기로 줄인다.
-  // 시간(08:50 -)을 먼저 기본 12px까지, 그래도 넘치면 교시 숫자를 기본 16px까지. 기본보다 작게는 안 줄인다.
+  // 교시·시간 글자(첫 화면 시간표에서 글자 크기를 따라 커짐)를 줄 높이·칸 폭에 맞춘다. 같은 시간표의 교시 줄은 모두 같은 크기.
+  // 넘치면 ① 먼저 교시 숫자와 시간 사이를 붙이고(tt-time-tight) ② 그래도 넘치면 교시 숫자와 시간을 같은 비율로 기본(16/12) 쪽으로 줄인다.
+  // 기본보다 작게는 안 줄이고, 기본 크기로 돌아가면 간격도 원래대로 둔다(기본 모양은 그대로).
   // 줄 높이는 표 높이를 교시 수로 나눈 값으로 잰다 — 칸은 내용만큼 늘어나 버려서(줄이 밀림) 칸 높이로는 넘침을 알 수 없다.
   function fitTimeCells() {
     document.querySelectorAll('#left-bottom-tt .timetable-grid').forEach(function(grid) {
       const els = [].slice.call(grid.querySelectorAll('.tt-time'));
       const subs = els.map(function(el) { return el.querySelector('div'); }).filter(Boolean);
       els.concat(subs).forEach(function(el) { if (el.style.fontSize) el.style.fontSize = ''; });
+      grid.classList.remove('tt-time-tight');
       if (!els.length || !grid.clientHeight || subs.length !== els.length) return;
       const gap = parseFloat(getComputedStyle(grid).rowGap) || 0;
       const rowH = (grid.clientHeight - 20 - gap * els.length) / els.length; // 요일 줄 20px
-      const el = els[els.length - 1], sub = subs[subs.length - 1]; // 교시 숫자가 두 자리일 수 있는 마지막 줄로 잰다
+      const el = els[els.length - 1], sub = subs[subs.length - 1];
       const range = document.createRange();
       const over = function() {
         range.selectNodeContents(el);
         const r = range.getBoundingClientRect();
         return r.height > rowH + 0.5 || sub.scrollWidth > el.clientWidth + 1 || el.scrollWidth > el.clientWidth + 1;
       };
-      let t = parseFloat(getComputedStyle(sub).fontSize) || 12;
-      let n = parseFloat(getComputedStyle(el).fontSize) || 16;
-      while ((t > 12 || n > 16) && over()) {
-        if (t > 12) { t = Math.max(12, t - 0.5); subs.forEach(function(x) { x.style.fontSize = t + 'px'; }); }
-        else { n = Math.max(16, n - 0.5); els.forEach(function(x) { x.style.fontSize = n + 'px'; }); }
-      }
+      const t0 = parseFloat(getComputedStyle(sub).fontSize) || 12;
+      const n0 = parseFloat(getComputedStyle(el).fontSize) || 16;
+      if ((t0 <= 12 && n0 <= 16) || !over()) return;
+      grid.classList.add('tt-time-tight');
+      let f = 1;
+      const set = function() {
+        const n = 16 + (n0 - 16) * f, t = 12 + (t0 - 12) * f;
+        els.forEach(function(x) { x.style.fontSize = n + 'px'; });
+        subs.forEach(function(x) { x.style.fontSize = t + 'px'; });
+      };
+      while (f > 0 && over()) { f = Math.max(0, f - 0.1); set(); }
+      if (f <= 0) { grid.classList.remove('tt-time-tight'); els.concat(subs).forEach(function(x) { x.style.fontSize = ''; x.style.fontSize = x.classList.contains('tt-time') ? '16px' : '12px'; }); }
     });
   }
   function fitSubjCells() {
