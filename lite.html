@@ -126,7 +126,7 @@
     .yaja-badge { color: white; padding: 4px 10px; border-radius: 7px; font-weight: 800; font-size: 11px; display: none; align-items: center; gap: 5px; margin-left: 4px; white-space: nowrap; flex-shrink: 0; }
 
     .top-controls { display: flex; gap: 6px; flex-shrink: 0; }
-    .top-btn { padding: 5px 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-main); font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s; white-space: nowrap; text-decoration: none;}
+    .top-btn { padding: 5px 12px; border-radius: 8px; border: 1px solid var(--btn-bd, var(--border-color)); background: var(--btn-bg, var(--card-bg)); color: var(--text-main); font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s; white-space: nowrap; text-decoration: none;}
     .top-btn-cluster { display: flex; gap: 4px; padding: 3px; background: var(--tt-bg); border: 1px solid var(--border-color); border-radius: 10px; }
     .top-btn-cluster .top-btn { border: none; background: transparent; }
     .top-btn.accent { background: var(--accent-fill); color: var(--on-accent); border-color: var(--accent-color); } /* 테두리를 남겨 옆 흰 버튼과 높이가 같게 */
@@ -2592,6 +2592,105 @@
     html[data-design] :is(#main-dashboard, #m-content) .todo-item > input[type="checkbox"] { width: 16px; height: 16px; flex: none; }
     .dz-li { flex: none; vertical-align: -2px; }
 
+    /* ==dz-pages 시작== */
+    /* ---------- 메뉴 화면(명렬표~설정)을 시안과 맞춤 (12/28, 앱 옮기기 ③) ----------
+       · 선 아이콘 .dz-i (묶음은 body 맨 앞 #dz-icons), 색 점 .dz-dot
+       · 상자 .dz-p > 제목 줄 .dz-pt > 제목 .dz-tt : 화면마다 이름이 다른 상자(sc-section·ms-section·lp-section·nt-box·pt-card-box·admin-card·sgbv-col)에
+         같이 붙인 이름표. 여섯 디자인은 이 세 이름표에만 건다.
+       · 모두 @media screen 안 — 인쇄·파일로 나가는 문서 모양에는 닿지 않게. 종이(…-paper)에는 아무것도 걸지 않는다. */
+    .dz-i { display: inline-block; width: 1.08em; height: 1.08em; flex: none; margin-right: .32em; vertical-align: -.17em; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .dz-i.dz-i0 { margin-right: 0; }
+    .dz-dot { display: inline-block; width: .62em; height: .62em; margin-right: .4em; border-radius: 50%; background: currentColor; opacity: .75; vertical-align: .06em; }
+    .dz-fz { display: inline-flex; align-items: stretch; border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; background: var(--card-bg); flex: none; }
+    .dz-fz .top-btn { border: 0 !important; border-radius: 0 !important; background: none !important; padding: 4px 9px !important; font-size: 12px !important; transform: none !important; }
+    .dz-fz .fz-mid { padding: 0 6px; border-left: 1px solid var(--border-color); border-right: 1px solid var(--border-color); }
+    @media screen {
+      /* 위쪽 줄: 단추는 테두리 없이 옅게 채움, 설명서는 둘째 색 글자 */
+      html[data-design] [id$="-page-header"] { --btn-bg: var(--d-btn); --btn-bd: transparent; }
+      html[data-design] :is([id$="-page-header"], #roster-overlay, #hwpkeys-overlay) .tour-btn { border-color: transparent !important; color: var(--accent-secondary-text) !important; }
+      html[data-design] :is(#ms-month-nav, #lp-zoom-group, #pt-zoom-group, #sc-zoom-group, #ms-zoom-group, #fm-zoom-group) { border-color: transparent !important; }
+      html:is([data-design="tint"], [data-design="float"]) [id$="-page-header"] :is(.top-btn, .mini-select, .tab-switch, .tab-btn, .dz-fz) { border-radius: 999px; }
+      /* 바탕과 상자 */
+      html[data-design] :is(#sc-panel, #ms-panel, #lp-panel, #pt-panel, #fm-left, #sgb-view, #st-main, #ab-left, #pa-main) { --btn-bg: var(--d-btn); --btn-bd: transparent; }
+      html[data-design] :is(#sc-preview, #ms-preview, #lp-preview, #pt-preview, #ab-right, #fm-right) { background: color-mix(in srgb, var(--text-main) 5%, var(--bg-color)) !important; box-shadow: inset 1px 0 0 var(--border-color); } /* 테두리 대신 안쪽 그림자: 칸 너비가 1px도 달라지지 않게(종이 맞춤 배율 그대로) */
+      html[data-design] .dz-p { --k: var(--d-band-a); --k-text: var(--accent-color); --k-soft: var(--accent-soft); position: relative; }
+      html[data-design] :is(#sc-col-2 .dz-p, #ms-col-2 .dz-p, #sgb-pane-find, #pt-box-size, #pt-box-fsize, #fm-grid > .dz-p:nth-child(n+5)) { --k: var(--d-band-b); --k-text: var(--accent-secondary-text); --k-soft: var(--accent-secondary-soft); --tint: var(--d-tint-2); }
+      /* 자리 맞춤: 어떤 디자인이든 제목 줄 30px + 틈 12px → 내용은 상자 위에서 42px, 옆 12px, 아래 12px (테두리 있는 디자인은 11+1) */
+      html[data-design] .dz-p { --ph: 30px; --pgap: 12px; padding: 0 12px 12px; }
+      html[data-design] #pt-panel .dz-p { padding: 0 12px 12px; } /* #pt-panel .pt-card-box 의 여백 규칙보다 앞서게 */
+      html:is([data-design="band"], [data-design="frame"]) #pt-panel .dz-p { padding: 0 11px 11px; }
+      html[data-design] :is(.nt-box, .pt-card-box).dz-p { --pgap: 4px; } /* 이 두 상자는 줄 사이 틈 8px이 따로 있음 */
+      html[data-design] .dz-p > .dz-pt { display: flex; align-items: center; justify-content: flex-start; gap: 8px; flex-wrap: nowrap; height: var(--ph); box-sizing: border-box; margin: 0 0 var(--pgap); padding: 0; border: 0; }
+      html[data-design] [id$="-page-header"] .dz-nav { width: 23px; height: 23px; } /* 예전 ◀ ▶ 단추와 같은 높이 → 위쪽 줄 높이 그대로 */
+      html[data-design] .sc-mode-btn > .dz-i { display: none; } /* 두 줄짜리 고르기 단추: 글만 */
+      html[data-design] .dz-p > .dz-pt > .dz-tt { display: inline-flex; align-items: center; gap: 5px; flex: 0 1 auto; min-width: 0; margin-right: 0; white-space: nowrap; color: var(--text-main); }
+      html[data-design] .dz-p > .dz-pt > .dz-tt .dz-i { margin-right: 0; }
+      html[data-design] .dz-p > .dz-pt > :is(.nt-muted, .se-muted) { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      html[data-design] .dz-p > .dz-pt > :is(.sc-st, .ms-st, .nt-st, .pt-st, .ms-chev, .top-btn, .nt-chip) { flex: none; }
+      html[data-design] .dz-p > .dz-pt > :is(.sc-st, .nt-st, .pt-st, .top-btn, .nt-chip, .ms-st) { margin-left: auto; }
+      html[data-design] .dz-p > .dz-pt > .ms-chev { margin-left: auto; }
+      html[data-design] .dz-p > .dz-pt > .ms-st:not(:empty) + .ms-chev { margin-left: 5px; }
+      html[data-design] :is(.sc-font-nav, .ms-font-nav, .lp-font-nav, .pt-font-nav) { border-color: transparent; border-radius: 50%; background: var(--d-btn); }
+      html[data-design] :is(.sc-font-nav, .ms-font-nav, .lp-font-nav, .pt-font-nav):hover { background: var(--d-btn-h); filter: none; }
+
+      /* 색인 탭 */
+      html[data-design="tab"] :is(#sc-panel, #ms-panel, #lp-panel, #pt-panel, #fm-left, #sgb-view, #st-main, #ab-left, #pa-main) { background: var(--d-deep); isolation: isolate; }
+      html[data-design="tab"] .dz-p { --tabh: var(--ph); background: none; border: 0; border-radius: 0; }
+      html[data-design="tab"] .dz-p::before { content: ""; position: absolute; inset: calc(var(--tabh) - 1px) 0 0 0; z-index: -1; background: var(--card-bg); border: 1px solid var(--d-edge); border-top: 2px solid var(--k); border-radius: 0 12px 12px 12px; pointer-events: none; }
+      html[data-design="tab"] .dz-p > .dz-pt { margin: 0 -12px var(--pgap); padding: 0 6px 0 0; align-items: stretch; }
+      html[data-design="tab"] .dz-p > .dz-pt > .dz-tt { padding: 0 14px 0 12px; border-radius: 10px 10px 0 0; background: var(--k); color: var(--d-on-band); font-weight: 700; }
+      html[data-design="tab"] .dz-p > .dz-pt > :not(.dz-tt) { align-self: center; }
+      html[data-design="tab"] .dz-p > .dz-pt > .dz-tt :is(.sc-no, .ms-no, .nt-no, .pt-no, .nt-muted, .se-muted, .sc-opt, .pt-opt), html[data-design="band"] .dz-p > .dz-pt :is(.sc-no, .ms-no, .nt-no, .pt-no, .nt-muted, .se-muted, .sc-opt, .pt-opt) { color: inherit; }
+      html[data-design="tab"] .dz-p > .dz-pt > .dz-tt .fm-step, html[data-design="band"] .dz-p > .dz-pt .fm-step { background: none; border-color: currentColor; color: inherit; }
+
+      /* 머리띠 */
+      html[data-design="band"] :is(#sc-panel, #ms-panel, #lp-panel, #pt-panel, #fm-left, #sgb-view, #st-main, #ab-left, #pa-main) { background: var(--d-deep); }
+      html[data-design="band"] .dz-p { padding: 0 11px 11px; border: 1px solid var(--d-edge); border-radius: 10px; background: var(--card-bg); }
+      html[data-design="band"] .dz-p > .dz-pt { margin: 0 -11px calc(var(--pgap) - 1px); padding: 0 9px 0 12px; border-radius: 9px 9px 0 0; background: var(--k); color: var(--d-on-band); }
+      html[data-design="band"] .dz-p > .dz-pt > .dz-tt { color: inherit; }
+      html[data-design="band"] .dz-p > .dz-pt :is(.nt-muted, .se-muted, .sc-opt, .pt-opt) { opacity: .85; }
+      html[data-design="band"] .dz-p > .dz-pt a { color: inherit; }
+      html[data-design="band"] .dz-p > .dz-pt :is(.top-btn, .nt-chip) { background: color-mix(in srgb, var(--d-on-band) 16%, transparent); border-color: transparent; color: inherit !important; }
+      html[data-design="band"] .dz-p > .dz-pt .ms-chev { border-color: currentColor; }
+
+      /* 색면 */
+      html[data-design="tint"] :is(#sc-panel, #ms-panel, #lp-panel, #pt-panel, #fm-left, #sgb-view, #st-main, #ab-left, #pa-main) { background: var(--d-page); }
+      html[data-design="tint"] .dz-p { border: 0; border-radius: 18px; background: var(--tint, var(--d-tint-1)); }
+      html[data-design="tint"] .dz-p :is(.top-btn:not(.accent), .mini-select, .nt-chip, .tab-switch, .tab-btn), html[data-design="float"] .dz-p :is(.top-btn:not(.accent), .mini-select, .tab-switch, .tab-btn) { border-radius: 999px; }
+      html[data-design="tint"] .dz-p { --btn-bg: color-mix(in srgb, var(--card-bg) 70%, transparent); }
+
+      /* 어두운 틀 */
+      html[data-design="frame"] :is(#sc-panel, #ms-panel, #lp-panel, #pt-panel, #fm-left, #sgb-view, #st-main, #ab-left, #pa-main) { background: var(--d-deep); }
+      html[data-design="frame"] .dz-p { padding: 0 11px 11px; border: 1px solid var(--d-edge); border-radius: 12px; background: var(--card-bg); }
+      html[data-design="frame"] .dz-p > .dz-pt { margin-bottom: calc(var(--pgap) - 1px); }
+      html[data-design="frame"] [id$="-page-header"] { --f-ink: #F1F3F7; --f-sub: color-mix(in srgb, #FFFFFF 72%, var(--d-frame)); --f-btn: rgba(255, 255, 255, .12); --f-hot: color-mix(in srgb, var(--accent-secondary) 50%, #FFFFFF);
+        --text-main: var(--f-ink); --text-sub: var(--f-sub); --border-color: rgba(255, 255, 255, .22); --tt-bg: var(--f-btn); --btn-bg: var(--f-btn); --accent-color: var(--f-ink); --accent-soft: rgba(255, 255, 255, .2); --alert: var(--f-hot);
+        background: var(--d-frame); border-bottom-color: transparent !important; color: var(--f-ink); }
+      html[data-design="frame"] [id$="-page-header"] .tour-btn { color: var(--f-hot) !important; }
+      html[data-design="frame"] [id$="-page-header"] :is(.top-btn.accent, .tab-btn.active, .top-btn.theme-active) { background: var(--f-ink); border-color: var(--f-ink); color: var(--d-frame); }
+      html[data-design="frame"] [id$="-page-header"] :is(select, input, .mini-select, .dz-fz) { background: var(--f-btn); border-color: transparent; color: var(--f-ink); }
+      html[data-design="frame"] [id$="-page-header"] select option { background: #FFFFFF; color: #1F2D40; }
+
+      /* 걸친 제목 */
+      html[data-design="legend"] :is(#sc-panel, #ms-panel, #lp-panel, #pt-panel, #fm-left, #sgb-view, #st-main, #ab-left, #pa-main) { background: var(--d-page); isolation: isolate; }
+      html[data-design="legend"] .dz-p { --hh: var(--ph); background: none; border: 0; }
+      html[data-design="legend"] .dz-p::before { content: ""; position: absolute; inset: calc(var(--hh) / 2) 0 0 0; z-index: -1; border: 1.5px solid color-mix(in srgb, var(--k) 62%, var(--card-bg)); border-radius: 12px; pointer-events: none; }
+      html[data-design="legend"] .dz-p > .dz-pt { margin: 0 -4px var(--pgap); }
+      html[data-design="legend"] .dz-p > .dz-pt > :is(.dz-tt, .nt-muted, .se-muted, .sc-st, .ms-st, .nt-st, .pt-st) { padding-left: 6px; padding-right: 6px; background: var(--d-page); }
+      html[data-design="legend"] .dz-p > .dz-pt > .ms-chev { background: var(--d-page); outline: 5px solid var(--d-page); }
+      html[data-design="legend"] .dz-p > .dz-pt > :is(.sc-st, .ms-st, .nt-st, .pt-st).next { background: var(--accent-fill); }
+      html[data-design="legend"] .dz-p > .dz-pt > .dz-tt { color: var(--k-text); font-weight: 800; }
+
+      /* 뜬 카드 */
+      html[data-design="float"] :is(#sc-panel, #ms-panel, #lp-panel, #pt-panel, #fm-left, #sgb-view, #st-main, #ab-left, #pa-main) { background: var(--d-deep); }
+      html[data-design="float"] .dz-p { border: 0; border-radius: 20px; background: var(--card-bg); box-shadow: 0 1px 2px rgba(0, 0, 0, .07), 0 14px 30px -10px rgba(0, 0, 0, .24), inset 0 0 0 1px color-mix(in srgb, var(--text-main) 9%, transparent); }
+
+      /* 옆에서 열리는 창(명렬표·단축키): 새 디자인에서는 모서리를 둥글려 띄움 */
+      html[data-design] :is(#roster-overlay, #hwpkeys-overlay) { --btn-bg: var(--d-btn); --btn-bd: transparent; }
+      html[data-design] :is(#roster-overlay, #hwpkeys-overlay) > .modal-box { height: calc(100% - 24px) !important; max-height: calc(100% - 24px) !important; margin: 12px 0 12px 12px !important; border-radius: 14px !important; box-shadow: 0 1px 2px rgba(0, 0, 0, .1), 0 18px 40px -12px rgba(0, 0, 0, .4) !important; }
+    }
+    /* ==dz-pages 끝== */
+
     /* ---------- 휴대폰: 제목 줄이 두 줄로 접히는 카드 ---------- */
     html[data-design="tab"] :is(#main-dashboard, #m-content) .m-pane .widget-title { height: auto !important; align-items: flex-start; row-gap: 10px; }
     html[data-design="tab"] :is(#main-dashboard, #m-content) .m-pane .widget-title > :first-child:not(.tab-switch) { height: var(--tabh); }
@@ -2686,6 +2785,65 @@
   </style>
 </head>
 <body onload="bootAuth()">
+<!-- 선 아이콘 묶음: <svg class="dz-i"><use href="#dzi-이름"/></svg> 로 씀(스크립트에서는 dzIc('이름')) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" id="dz-icons">
+<symbol id="dzi-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v8a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="dzi-list" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></symbol>
+<symbol id="dzi-key" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/></symbol>
+<symbol id="dzi-pen" viewBox="0 0 24 24"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v5h5M9.5 14.5l2 2 3.5-4"/></symbol>
+<symbol id="dzi-score" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 13l2 2 4-4"/></symbol>
+<symbol id="dzi-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v5h5M9 13h6M9 17h6"/></symbol>
+<symbol id="dzi-seat" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 15h18M9 4v16M15 4v16"/></symbol>
+<symbol id="dzi-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="dzi-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></symbol>
+<symbol id="dzi-absent" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M10 13.5l4 4M14 13.5l-4 4"/></symbol>
+<symbol id="dzi-out" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+<symbol id="dzi-set" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+<symbol id="dzi-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></symbol>
+<symbol id="dzi-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></symbol>
+<symbol id="dzi-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="dzi-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></symbol>
+<symbol id="dzi-mega" viewBox="0 0 24 24"><path d="M4 10v4h3l6 4V6l-6 4zM16 9a4 4 0 0 1 0 6"/></symbol>
+<symbol id="dzi-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+<symbol id="dzi-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="dzi-moon" viewBox="0 0 24 24"><path d="M19 14.5A8 8 0 0 1 9.5 5a7 7 0 1 0 9.500 9.500z"/></symbol>
+<symbol id="dzi-meal" viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-2.500 5-2.500 8H17zM17 11v10"/></symbol>
+<symbol id="dzi-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M5 19l1.500-1.500M17.500 6.500L19 5"/></symbol>
+<symbol id="dzi-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.500-4.500"/></symbol>
+<symbol id="dzi-star" viewBox="0 0 24 24"><path d="M12 3l2.700 5.600 6.100.800-4.500 4.200 1.100 6-5.400-3-5.400 3 1.100-6L3.200 9.400l6.100-.800z"/></symbol>
+<symbol id="dzi-mark" viewBox="0 0 24 24"><path d="M7 3h10a1 1 0 0 1 1 1v17l-6-4-6 4V4a1 1 0 0 1 1-1z"/></symbol>
+<symbol id="dzi-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="dzi-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="dzi-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+<symbol id="dzi-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+<symbol id="dzi-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></symbol>
+<symbol id="dzi-print" viewBox="0 0 24 24"><path d="M7 8V4h10v4M7 17H5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M7 14h10v6H7z"/></symbol>
+<symbol id="dzi-up" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"/></symbol>
+<symbol id="dzi-more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></symbol>
+<symbol id="dzi-left" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></symbol>
+<symbol id="dzi-right" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></symbol>
+<symbol id="dzi-chev" viewBox="0 0 24 24"><path d="M6 10l6 6 6-6"/></symbol>
+<symbol id="dzi-pc" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="1.500"/><path d="M8 21h8M12 17v4"/></symbol>
+<symbol id="dzi-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></symbol>
+<symbol id="dzi-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 8l9 6 9-6"/></symbol>
+<symbol id="dzi-school" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v10h14V10M10 20v-5h4v5"/></symbol>
+<symbol id="dzi-bag" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></symbol>
+<symbol id="dzi-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="dzi-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.400-7-10a4 4 0 0 1 7-2.600A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></symbol>
+<symbol id="dzi-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1 .500-8 5.500 5.500 0 0 1 10.600 1.500A3.300 3.300 0 0 1 17.500 18z"/></symbol>
+<symbol id="dzi-news" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></symbol>
+<symbol id="dzi-type" viewBox="0 0 24 24"><path d="M5 6.5h14M12 6.5V19M9.5 19h5"/></symbol>
+<symbol id="dzi-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-3.6 3.4-5.5 7-5.5s6.4 1.9 7 5.5"/></symbol>
+<symbol id="dzi-tag" viewBox="0 0 24 24"><path d="M3.5 12.2V4.5h7.7l9.3 9.3-7.7 7.7z"/><path d="M7.8 8.6h.01"/></symbol>
+<symbol id="dzi-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></symbol>
+<symbol id="dzi-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4L4 8.5"/><path d="M4 4v4.5h4.5"/><path d="M4 13a8 8 0 0 0 14.5 4l1.5-1.5"/><path d="M20 20v-4.5h-4.5"/></symbol>
+<symbol id="dzi-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+<symbol id="dzi-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m4.5 17 5-4.5 3.5 3 2.5-2 4 3.5"/></symbol>
+<symbol id="dzi-shuffle" viewBox="0 0 24 24"><path d="M3.5 7H7l10 10h3.5"/><path d="M3.5 17H7l3-3M14 10l3-3h3.5"/><path d="m18 4.5 2.5 2.5-2.5 2.5M18 14.5l2.5 2.5-2.5 2.5"/></symbol>
+<symbol id="dzi-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></symbol>
+<symbol id="dzi-width" viewBox="0 0 24 24"><path d="M3.5 12h17M7 8.5 3.5 12 7 15.5M17 8.5l3.5 3.5-3.5 3.5"/></symbol>
+<symbol id="dzi-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+</svg>
 
 <div id="updateBar" class="updatebar" hidden>
   <span id="updateBarText">🔄 새 버전이 있습니다. 지금 새로고침하거나, 다음에 켤 때(또는 내일) 저절로 바뀌어요.</span>
@@ -2890,23 +3048,22 @@
   <div class="modal-box" id="roster-modal-box" style="width: 400px; max-width: 86vw; height: 100%; max-height: 100%; margin: 0; border-radius: 0; box-shadow: 4px 0 24px rgba(0,0,0,0.25); box-sizing: border-box; display: none; flex-direction: column;">
     <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: 10px; gap:6px; flex-wrap:wrap;">
       <div style="display:flex; align-items:center; gap:6px; flex:1 1 auto;">
-        <div style="font-weight: 800; font-size: 15px; white-space:nowrap; flex:0 0 auto;">🧑‍🎓 명렬표</div>
+        <div style="font-weight: 800; font-size: 15px; white-space:nowrap; flex:0 0 auto;"><svg class="dz-i" aria-hidden="true"><use href="#dzi-user"/></svg>명렬표</div>
         <select id="roster-grade-select" class="mini-select" style="width:70px; flex:0 0 auto;" onchange="onRosterGradeChange()"><option value="">학년</option></select>
         <select id="roster-class-select" class="mini-select" style="width:62px; flex:0 0 auto;" onchange="onRosterClassChange()"><option value="">반</option></select>
       </div>
       <div style="display:flex; gap:6px; align-items:center; flex:0 0 auto;">
-        <button class="top-btn" style="font-size:11px; padding:4px 8px;" onclick="changeFontSize('roster', -1)">A-</button>
-        <button class="top-btn" style="font-size:11px; padding:4px 8px;" onclick="changeFontSize('roster', 1)">A+</button>
-        <button class="top-btn" id="roster-edit-toggle" style="font-size:11px; padding:4px 8px;" onclick="toggleRosterEditMode()">✏️ 수정</button>
+        <span class="dz-fz"><button class="top-btn fz-b" title="글씨 작게" aria-label="글씨 작게" onclick="changeFontSize('roster', -1)">−</button><span class="fz-mid" aria-hidden="true">가</span><button class="top-btn fz-b" title="글씨 크게" aria-label="글씨 크게" onclick="changeFontSize('roster', 1)">+</button></span>
+        <button class="top-btn" id="roster-edit-toggle" style="font-size:11px; padding:4px 8px;" onclick="toggleRosterEditMode()"><svg class="dz-i" aria-hidden="true"><use href="#dzi-edit"/></svg>수정</button>
       </div>
     </div>
     <div id="lite-roster-tools"><!-- 개인판에서만 보임(html.lite) — 명단을 이 브라우저에 넣는 세 가지 길 -->
       <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
         <input type="file" id="lite-roster-excel" accept=".xlsx,.xls" style="display:none;" onchange="liteRosterImportExcel(this.files[0]); this.value='';">
-        <button class="top-btn accent" style="font-size:11px; padding:4px 9px;" onclick="document.getElementById('lite-roster-excel').click()" title="'학년'·'반'·'번호'·'이름' 열(📄 양식) 또는 나이스식 '학번'(10203)·'이름' 열이 있는 엑셀 — 학생번호·어머니번호·아버지번호 열은 있으면 같이 읽어요. 파일에 든 모든 학년·반이 한 번에 들어가요.">📥 엑셀</button>
-        <button class="top-btn" style="font-size:11px; padding:4px 9px;" onclick="liteRosterTogglePaste()" title="고른 학년·반에 이름을 한 줄에 한 명씩 붙여 넣어요">📋 붙여넣기</button>
-        <button class="top-btn" style="font-size:11px; padding:4px 9px;" onclick="liteRosterTemplate()" title="학년·반·번호·이름·전화 열이 있는 빈 엑셀 양식을 받아요 — 채워서 📥 엑셀로 올리면 돼요">📄 양식 받기</button>
-        <button class="top-btn" style="font-size:11px; padding:4px 9px;" onclick="liteRosterClearClass()" title="고른 반의 명단만 지워요">🗑 이 반 지우기</button>
+        <button class="top-btn accent" style="font-size:11px; padding:4px 9px;" onclick="document.getElementById('lite-roster-excel').click()" title="'학년'·'반'·'번호'·'이름' 열(📄 양식) 또는 나이스식 '학번'(10203)·'이름' 열이 있는 엑셀 — 학생번호·어머니번호·아버지번호 열은 있으면 같이 읽어요. 파일에 든 모든 학년·반이 한 번에 들어가요."><svg class="dz-i" aria-hidden="true"><use href="#dzi-up"/></svg>엑셀</button>
+        <button class="top-btn" style="font-size:11px; padding:4px 9px;" onclick="liteRosterTogglePaste()" title="고른 학년·반에 이름을 한 줄에 한 명씩 붙여 넣어요"><svg class="dz-i" aria-hidden="true"><use href="#dzi-doc"/></svg>붙여넣기</button>
+        <button class="top-btn" style="font-size:11px; padding:4px 9px;" onclick="liteRosterTemplate()" title="학년·반·번호·이름·전화 열이 있는 빈 엑셀 양식을 받아요 — 채워서 📥 엑셀로 올리면 돼요"><svg class="dz-i" aria-hidden="true"><use href="#dzi-doc"/></svg>양식 받기</button>
+        <button class="top-btn" style="font-size:11px; padding:4px 9px;" onclick="liteRosterClearClass()" title="고른 반의 명단만 지워요"><svg class="dz-i" aria-hidden="true"><use href="#dzi-trash"/></svg>이 반 지우기</button>
         <span id="lite-roster-count" style="font-size:11px; color:var(--text-sub); margin-left:auto;"></span>
       </div>
       <div id="lite-roster-paste" style="display:none; flex-direction:column; gap:6px;">
@@ -2931,10 +3088,9 @@
 <div class="overlay" id="hwpkeys-overlay" style="left: 68px; width: calc(100% - 68px); justify-content: flex-start; align-items: stretch; background: rgba(0,0,0,0.25);" onclick="if (event.target === this) closeHwpKeys()">
   <div class="modal-box" style="width: 400px; max-width: 86vw; height: 100%; max-height: 100%; margin: 0; border-radius: 0; box-shadow: 4px 0 24px rgba(0,0,0,0.25); box-sizing: border-box; display: flex; flex-direction: column;">
     <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: 10px; gap:6px;">
-      <div style="font-weight: 800; font-size: 15px; white-space:nowrap;">⌨️ 단축키</div>
+      <div style="font-weight: 800; font-size: 15px; white-space:nowrap;"><svg class="dz-i" aria-hidden="true"><use href="#dzi-key"/></svg>단축키</div>
       <div style="display:flex; gap:6px; align-items:center;">
-        <button class="top-btn" style="font-size:11px; padding:4px 8px;" onclick="changeFontSize('hwp', -1)">A-</button>
-        <button class="top-btn" style="font-size:11px; padding:4px 8px;" onclick="changeFontSize('hwp', 1)">A+</button>
+        <span class="dz-fz"><button class="top-btn fz-b" title="글씨 작게" aria-label="글씨 작게" onclick="changeFontSize('hwp', -1)">−</button><span class="fz-mid" aria-hidden="true">가</span><button class="top-btn fz-b" title="글씨 크게" aria-label="글씨 크게" onclick="changeFontSize('hwp', 1)">+</button></span>
       </div>
     </div>
     <div class="top-btn-cluster" id="hwpkeys-tabs" style="margin-bottom: 8px;"></div>
@@ -3495,10 +3651,10 @@
 </div>
 
 <div id="settings-page" style="display:none; flex:1; min-height:0; flex-direction:column;">
-  <div style="display:flex; align-items:center; justify-content:space-between; padding: 14px 22px; border-bottom: 1px solid var(--border-color); flex: 0 0 auto;">
+  <div id="st-page-header" style="display:flex; align-items:center; justify-content:space-between; padding: 14px 22px; border-bottom: 1px solid var(--border-color); flex: 0 0 auto;">
     <div style="display:flex; align-items:center; gap:10px;">
-      <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="goHome()">← 홈으로</button>
-      <div style="font-weight: 800; font-size: 16px;">⚙️ 관리자 설정</div>
+      <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="goHome()"><svg class="dz-i" aria-hidden="true"><use href="#dzi-left"/></svg>홈으로</button>
+      <div style="font-weight: 800; font-size: 16px;"><svg class="dz-i" aria-hidden="true"><use href="#dzi-gear"/></svg>관리자 설정</div>
     </div>
     <div id="admin-settings-current-name" style="font-size:12px; color:var(--text-sub);"></div>
   </div>
@@ -3506,55 +3662,55 @@
   <div style="display:flex; flex:1; min-height:0;">
     <div style="width:160px; flex:0 0 auto; border-right:1px solid var(--border-color); padding:12px 8px; display:flex; flex-direction:column; gap:2px; overflow-y:auto;">
       <div class="admin-nav-group">학교 기본</div>
-      <button class="admin-tab-btn" data-tab="school" onclick="switchAdminTab('school')">📅 학사 기본</button>
+      <button class="admin-tab-btn" data-tab="school" onclick="switchAdminTab('school')"><svg class="dz-i" aria-hidden="true"><use href="#dzi-cal"/></svg>학사 기본</button>
       <div class="admin-nav-group">시간표 · 감독</div>
-      <button class="admin-tab-btn" data-tab="tt" onclick="switchAdminTab('tt')">🗓️ 교사 시간표</button>
-      <button class="admin-tab-btn" data-tab="duty" onclick="switchAdminTab('duty')">📋 감독표</button>
+      <button class="admin-tab-btn" data-tab="tt" onclick="switchAdminTab('tt')"><svg class="dz-i" aria-hidden="true"><use href="#dzi-cal"/></svg>교사 시간표</button>
+      <button class="admin-tab-btn" data-tab="duty" onclick="switchAdminTab('duty')"><svg class="dz-i" aria-hidden="true"><use href="#dzi-doc"/></svg>감독표</button>
       <div class="admin-nav-group">학생 · 교직원</div>
-      <button class="admin-tab-btn" data-tab="students" onclick="switchAdminTab('students')">🧑‍🎓 학생 자료</button>
-      <button class="admin-tab-btn" data-tab="accounts" onclick="switchAdminTab('accounts')">👤 계정 관리</button>
+      <button class="admin-tab-btn" data-tab="students" onclick="switchAdminTab('students')"><svg class="dz-i" aria-hidden="true"><use href="#dzi-user"/></svg>학생 자료</button>
+      <button class="admin-tab-btn" data-tab="accounts" onclick="switchAdminTab('accounts')"><svg class="dz-i" aria-hidden="true"><use href="#dzi-user"/></svg>계정 관리</button>
       <div class="admin-nav-group">공통 화면</div>
-      <button class="admin-tab-btn" data-tab="bookmarks" onclick="switchAdminTab('bookmarks')">🔗 즐겨찾기 고정</button>
+      <button class="admin-tab-btn" data-tab="bookmarks" onclick="switchAdminTab('bookmarks')"><svg class="dz-i" aria-hidden="true"><use href="#dzi-link"/></svg>즐겨찾기 고정</button>
       <div class="admin-nav-group">관리</div>
-      <button class="admin-tab-btn" data-tab="danger" onclick="switchAdminTab('danger')">🧹 초기화</button>
+      <button class="admin-tab-btn" data-tab="danger" onclick="switchAdminTab('danger')"><svg class="dz-i" aria-hidden="true"><use href="#dzi-refresh"/></svg>초기화</button>
     </div>
 
-    <div style="flex:1; min-width:0; overflow-y:auto; padding:20px 26px;">
+    <div id="st-main" style="flex:1; min-width:0; overflow-y:auto; padding:20px 26px;">
 
       <div class="admin-tab-pane" data-tab="tt" style="display:none; height:100%; flex-direction:column;">
-        <div class="admin-pane-head">🗓️ 교사 시간표 <span>선생님별 시간표를 보고 고치거나, 전체 시간표 엑셀을 한 번에 가져옵니다.</span></div>
+        <div class="admin-pane-head"><svg class="dz-i" aria-hidden="true"><use href="#dzi-cal"/></svg>교사 시간표 <span>선생님별 시간표를 보고 고치거나, 전체 시간표 엑셀을 한 번에 가져옵니다.</span></div>
         <div id="admin-tt-slot" style="flex:1; min-height:0; display:flex; flex-direction:column;"></div>
       </div>
 
       <div class="admin-tab-pane" data-tab="duty" style="display:none; height:100%; flex-direction:column;">
-        <div class="admin-pane-head">📋 감독표 <span>야자·급식·아침 감독 명단을 날짜별로 채웁니다.</span></div>
-        <div class="admin-card" style="flex:0 0 auto;">
-        <div class="admin-card-title">학기 평일 자리 한 번에 만들기</div>
+        <div class="admin-pane-head"><svg class="dz-i" aria-hidden="true"><use href="#dzi-doc"/></svg>감독표 <span>야자·급식·아침 감독 명단을 날짜별로 채웁니다.</span></div>
+        <div class="admin-card dz-p" style="flex:0 0 auto;">
+        <div class="admin-card-title dz-pt"><span class="dz-tt">학기 평일 자리 한 번에 만들기</span></div>
         <div class="admin-card-desc">"학사 기본" 탭에 등록해둔 학기 시작~종료일 그대로, 방학·휴업일을 뺀 평일 날짜를 체크한 감독표들에 이름 없는 빈 자리로 한 번에 등록합니다(감독 종류와 상관없이 평일 계산은 똑같아서 한 번만 하면 됩니다). 이미 등록된 날짜는 건너뜁니다 — 이름은 아래에서 채우면 됩니다.</div>
         <div style="display:flex; gap:16px; margin-bottom:10px; font-size:12px; font-weight:600;">
-          <label style="display:flex; align-items:center; gap:5px; cursor:pointer; white-space:nowrap;"><input type="checkbox" id="admin-duty-fill-야자감독" checked><span>🌙 야자 감독</span></label>
-          <label style="display:flex; align-items:center; gap:5px; cursor:pointer; white-space:nowrap;"><input type="checkbox" id="admin-duty-fill-급식감독" checked><span>🍱 급식 감독</span></label>
-          <label style="display:flex; align-items:center; gap:5px; cursor:pointer; white-space:nowrap;"><input type="checkbox" id="admin-duty-fill-아침감독" checked><span>☀️ 아침 감독</span></label>
+          <label style="display:flex; align-items:center; gap:5px; cursor:pointer; white-space:nowrap;"><input type="checkbox" id="admin-duty-fill-야자감독" checked><span><svg class="dz-i" aria-hidden="true"><use href="#dzi-moon"/></svg>야자 감독</span></label>
+          <label style="display:flex; align-items:center; gap:5px; cursor:pointer; white-space:nowrap;"><input type="checkbox" id="admin-duty-fill-급식감독" checked><span><svg class="dz-i" aria-hidden="true"><use href="#dzi-meal"/></svg>급식 감독</span></label>
+          <label style="display:flex; align-items:center; gap:5px; cursor:pointer; white-space:nowrap;"><input type="checkbox" id="admin-duty-fill-아침감독" checked><span><svg class="dz-i" aria-hidden="true"><use href="#dzi-sun"/></svg>아침 감독</span></label>
         </div>
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <button class="top-btn accent" style="font-size:12px; padding:6px 12px;" onclick="fillDutyRowsForSemester('1학기')">📅 1학기 빈 자리 만들기</button>
-          <button class="top-btn accent" style="font-size:12px; padding:6px 12px;" onclick="fillDutyRowsForSemester('2학기')">📅 2학기 빈 자리 만들기</button>
+          <button class="top-btn accent" style="font-size:12px; padding:6px 12px;" onclick="fillDutyRowsForSemester('1학기')"><svg class="dz-i" aria-hidden="true"><use href="#dzi-cal"/></svg>1학기 빈 자리 만들기</button>
+          <button class="top-btn accent" style="font-size:12px; padding:6px 12px;" onclick="fillDutyRowsForSemester('2학기')"><svg class="dz-i" aria-hidden="true"><use href="#dzi-cal"/></svg>2학기 빈 자리 만들기</button>
         </div>
         </div>
 
         <div class="tab-switch" id="admin-duty-board-switch" style="align-self:flex-start; margin-bottom:10px;">
-          <button class="tab-btn admin-duty-board-btn" data-board="야자감독" onclick="selectAdminDutyBoard('야자감독','🌙')">🌙 야자</button>
-          <button class="tab-btn admin-duty-board-btn" data-board="급식감독" onclick="selectAdminDutyBoard('급식감독','🍱')">🍱 급식</button>
-          <button class="tab-btn admin-duty-board-btn" data-board="아침감독" onclick="selectAdminDutyBoard('아침감독','☀️')">☀️ 아침</button>
+          <button class="tab-btn admin-duty-board-btn" data-board="야자감독" onclick="selectAdminDutyBoard('야자감독','🌙')"><svg class="dz-i" aria-hidden="true"><use href="#dzi-moon"/></svg>야자</button>
+          <button class="tab-btn admin-duty-board-btn" data-board="급식감독" onclick="selectAdminDutyBoard('급식감독','🍱')"><svg class="dz-i" aria-hidden="true"><use href="#dzi-meal"/></svg>급식</button>
+          <button class="tab-btn admin-duty-board-btn" data-board="아침감독" onclick="selectAdminDutyBoard('아침감독','☀️')"><svg class="dz-i" aria-hidden="true"><use href="#dzi-sun"/></svg>아침</button>
         </div>
         <div id="admin-duty-slot" style="flex:1; min-height:0; display:flex; flex-direction:column;"></div>
       </div>
 
       <div class="admin-tab-pane" data-tab="school" style="display:none;">
-        <div class="admin-pane-head">📅 학사 기본 <span>한 해(학기)를 시작할 때 정해 두면 모든 선생님 화면에 공통으로 적용됩니다.</span></div>
+        <div class="admin-pane-head"><svg class="dz-i" aria-hidden="true"><use href="#dzi-cal"/></svg>학사 기본 <span>한 해(학기)를 시작할 때 정해 두면 모든 선생님 화면에 공통으로 적용됩니다.</span></div>
 
-        <div class="admin-card">
-          <div class="admin-card-title">학기 날짜</div>
+        <div class="admin-card dz-p">
+          <div class="admin-card-title dz-pt"><span class="dz-tt">학기 날짜</span></div>
           <div class="admin-card-desc">이 기간으로 지금이 몇 학기인지 자동으로 판단합니다(시간표 학기 전환, 감독표 빈 자리 만들기에 쓰임).</div>
           <div class="admin-form-rows">
             <div class="admin-form-row"><span class="admin-form-label">1학기</span><input type="date" id="sem1-start" class="admin-input"><span>~</span><input type="date" id="sem1-end" class="admin-input"></div>
@@ -3563,8 +3719,8 @@
           <div class="admin-card-actions"><button class="top-btn accent" onclick="saveSemesterRanges()">학기 날짜 저장</button></div>
         </div>
 
-        <div class="admin-card">
-          <div class="admin-card-title">일과 시간 (교시별 시작·종료)</div>
+        <div class="admin-card dz-p">
+          <div class="admin-card-title dz-pt"><span class="dz-tt">일과 시간 (교시별 시작·종료)</span></div>
           <div class="admin-card-desc">모든 선생님의 시간표 화면과 "지금 이 시간" 표시에 공통으로 쓰입니다.</div>
           <table class="admin-time-table">
             <thead><tr><th>교시</th><th>시작</th><th>종료</th><th>수업 시간</th></tr></thead>
@@ -3573,8 +3729,8 @@
           <div class="admin-card-actions"><button class="top-btn accent" onclick="saveClassTimesUI()">일과 시간 저장</button></div>
         </div>
 
-        <div class="admin-card">
-          <div class="admin-card-title">학급 구성</div>
+        <div class="admin-card dz-p">
+          <div class="admin-card-title dz-pt"><span class="dz-tt">학급 구성</span></div>
           <div class="admin-card-desc">학년 수와 학년별 반 개수 — 담임 지정, 명렬표, 학생 시간표의 학년·반 목록에 쓰입니다.</div>
           <div class="admin-form-row" style="margin-bottom:10px;">
             <span class="admin-form-label">학년 수</span>
@@ -3588,16 +3744,16 @@
       </div>
 
       <div class="admin-tab-pane" data-tab="students" style="display:none;">
-        <div class="admin-pane-head">🧑‍🎓 학생 자료 <span>학년별 엑셀을 올립니다. 그 학년 파일을 다시 올리면 그 학년 자료만 새 내용으로 통째로 바뀝니다.</span></div>
+        <div class="admin-pane-head"><svg class="dz-i" aria-hidden="true"><use href="#dzi-user"/></svg>학생 자료 <span>학년별 엑셀을 올립니다. 그 학년 파일을 다시 올리면 그 학년 자료만 새 내용으로 통째로 바뀝니다.</span></div>
 
-        <div class="admin-card">
-          <div class="admin-card-title">명렬표</div>
+        <div class="admin-card dz-p">
+          <div class="admin-card-title dz-pt"><span class="dz-tt">명렬표</span></div>
           <div class="admin-card-desc">"학번, 이름, 학생번호(학생 전화번호), 어머니번호, 아버지번호" 열이 있는 엑셀. 왼쪽 레일 "명렬표"와 좌석배치표에서 씁니다.</div>
           <div id="student-upload-rows" style="display:flex; flex-direction:column; gap:8px;"></div>
         </div>
 
-        <div class="admin-card">
-          <div class="admin-card-title">학생 시간표</div>
+        <div class="admin-card dz-p">
+          <div class="admin-card-title dz-pt"><span class="dz-tt">학생 시간표</span></div>
           <div class="admin-card-desc">고교학점제 "배정내역·교실배정" 파일은 여러 개를 한 번에 골라도 됩니다. 모든 선생님이 왼쪽 레일 "시간표 → 학생 시간표"에서 함께 봅니다.</div>
           <div id="stt-upload-rows" style="display:flex; flex-direction:column; gap:8px;"></div>
           <input type="file" id="pt-excel-upload" accept=".xlsx,.xls" multiple style="display:none;">
@@ -3605,7 +3761,7 @@
       </div>
 
       <div class="admin-tab-pane" data-tab="bookmarks" style="display:none;">
-        <div class="admin-pane-head">🔗 즐겨찾기 고정 링크 <span>모든 선생님 홈 화면 즐겨찾기에 똑같이 보입니다.</span></div>
+        <div class="admin-pane-head"><svg class="dz-i" aria-hidden="true"><use href="#dzi-link"/></svg>즐겨찾기 고정 링크 <span>모든 선생님 홈 화면 즐겨찾기에 똑같이 보입니다.</span></div>
         <div class="admin-card">
           <div style="display:grid; grid-template-columns: 1fr 2fr; gap:6px;">
             <input type="text" id="fixed-bm-name-0" class="admin-input" placeholder="이름 (예: 업무포탈)">
@@ -3623,14 +3779,14 @@
 
       <div class="admin-tab-pane" data-tab="accounts" style="display:none;">
         <div class="admin-pane-head" style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-          <div>👤 계정 관리 <span>역할(담임·교사·교감·교장·실무사), 담임 학급, 관리자 지정, 비밀번호 초기화</span></div>
+          <div><svg class="dz-i" aria-hidden="true"><use href="#dzi-user"/></svg>계정 관리 <span>역할(담임·교사·교감·교장·실무사), 담임 학급, 관리자 지정, 비밀번호 초기화</span></div>
           <div style="display:flex; gap:6px;">
-            <button class="top-btn accent" style="font-size:11px; padding:4px 10px;" onclick="saveAllTeacherRolesUI()">✅ 역할·담당 전체 저장</button>
+            <button class="top-btn accent" style="font-size:11px; padding:4px 10px;" onclick="saveAllTeacherRolesUI()"><svg class="dz-i" aria-hidden="true"><use href="#dzi-check"/></svg>역할·담당 전체 저장</button>
             <button class="top-btn accent" style="font-size:11px; padding:4px 10px;" onclick="addTeacherAccountUI()">+ 계정 추가</button>
           </div>
         </div>
         <div class="admin-card" style="max-width:none;">
-          <div style="font-size:12.5px; font-weight:800; margin-bottom:4px;">🗓 교외체험학습 현황판 <span style="color:var(--text-sub); font-weight:600; font-size:11.5px;">결석계의 넷째 탭. 체크한 학년의 <b>교외체험학습</b> 기록은 그 반 담임·관리자·아래 "👁 학년 전체 보기" 선생님이 함께 봐요(담임은 입력, 전체 보기는 보기만). 질병·인정·기타결석은 그대로 각자 계정에만.</span></div>
+          <div style="font-size:12.5px; font-weight:800; margin-bottom:4px;"><svg class="dz-i" aria-hidden="true"><use href="#dzi-cal"/></svg>교외체험학습 현황판 <span style="color:var(--text-sub); font-weight:600; font-size:11.5px;">결석계의 넷째 탭. 체크한 학년의 <b>교외체험학습</b> 기록은 그 반 담임·관리자·아래 "👁 학년 전체 보기" 선생님이 함께 봐요(담임은 입력, 전체 보기는 보기만). 질병·인정·기타결석은 그대로 각자 계정에만.</span></div>
           <div id="trip-board-grades" style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; font-size:12px; margin-top:6px;"></div>
           <div id="trip-board-periods"></div>
           <div class="admin-card-actions"><button class="top-btn accent" onclick="saveTripBoardUI()">현황판 설정 저장</button></div>
@@ -3639,7 +3795,7 @@
       </div>
 
       <div class="admin-tab-pane" data-tab="danger" style="display:none;">
-        <div class="admin-pane-head" style="color:#E5484D;">🧹 학기별 초기화 <span>학기가 바뀌어 명단이나 시간표를 완전히 새로 시작할 때만 쓰세요. 되돌릴 수 없습니다.</span></div>
+        <div class="admin-pane-head" style="color:#E5484D;"><svg class="dz-i" aria-hidden="true"><use href="#dzi-refresh"/></svg>학기별 초기화 <span>학기가 바뀌어 명단이나 시간표를 완전히 새로 시작할 때만 쓰세요. 되돌릴 수 없습니다.</span></div>
         <div class="admin-card" style="border-color:#F2B8BA;">
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="top-btn" style="font-size:12px; padding:6px 12px; color:#E5484D;" onclick="resetAllTeachersUI()">선생님 계정 전체 삭제 (본인 제외)</button>
@@ -3656,18 +3812,18 @@
 <div id="seatchart-page" style="display:none; flex:1; min-height:0; flex-direction:column;">
   <div id="sc-page-header" style="display:flex; align-items:center; justify-content:space-between; padding: 14px 22px; border-bottom: 1px solid var(--border-color); flex: 0 0 auto; flex-wrap:wrap; gap:8px;">
     <div style="display:flex; align-items:center; gap:10px;">
-      <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="goHome()">← 홈으로</button>
-      <div style="font-weight: 800; font-size: 16px;">🪑 좌석배치표</div>
-      <button class="top-btn tour-btn" style="font-size:11px; padding:4px 10px;" onclick="scOpenTour()" title="처음 사용하시나요? 눌러서 순서대로 안내받으세요">📖 설명서</button>
+      <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="goHome()"><svg class="dz-i" aria-hidden="true"><use href="#dzi-left"/></svg>홈으로</button>
+      <div style="font-weight: 800; font-size: 16px;"><svg class="dz-i" aria-hidden="true"><use href="#dzi-seat"/></svg>좌석배치표</div>
+      <button class="top-btn tour-btn" style="font-size:11px; padding:4px 10px;" onclick="scOpenTour()" title="처음 사용하시나요? 눌러서 순서대로 안내받으세요"><svg class="dz-i" aria-hidden="true"><use href="#dzi-help"/></svg>설명서</button>
     </div>
     <div id="sc-header-save-group" style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-      <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="scDownloadThemeSettings()" title="지금 폰트·크기·색상 설정을 파일로 저장합니다">💾 디자인저장</button>
-      <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="document.getElementById('sc-theme-file-input').click()" title="저장해둔 디자인 설정 파일을 불러옵니다">📂 디자인로드</button>
-      <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="scSaveArrangement()" title="완성한 배치 결과를 파일로 저장합니다">📝 결과저장</button>
-      <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="document.getElementById('sc-arrangement-file-input').click()" title="저장해둔 배치 결과 파일을 불러옵니다">📂 결과로드</button>
+      <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="scDownloadThemeSettings()" title="지금 폰트·크기·색상 설정을 파일로 저장합니다"><svg class="dz-i" aria-hidden="true"><use href="#dzi-down"/></svg>디자인저장</button>
+      <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="document.getElementById('sc-theme-file-input').click()" title="저장해둔 디자인 설정 파일을 불러옵니다"><svg class="dz-i" aria-hidden="true"><use href="#dzi-up"/></svg>디자인로드</button>
+      <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="scSaveArrangement()" title="완성한 배치 결과를 파일로 저장합니다"><svg class="dz-i" aria-hidden="true"><use href="#dzi-pen"/></svg>결과저장</button>
+      <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="document.getElementById('sc-arrangement-file-input').click()" title="저장해둔 배치 결과 파일을 불러옵니다"><svg class="dz-i" aria-hidden="true"><use href="#dzi-up"/></svg>결과로드</button>
       <input type="file" id="sc-theme-file-input" style="display:none;" accept=".json" onchange="scUploadThemeSettings(event)">
       <input type="file" id="sc-arrangement-file-input" style="display:none;" accept=".json" onchange="scLoadArrangement(event)">
-      <button class="top-btn accent" id="sc-print-btn" style="font-size:11px; padding:4px 10px;" onclick="scPrintPaper()" title="인쇄하거나 PDF로 저장합니다">🖨️ 인쇄/PDF</button>
+      <button class="top-btn accent" id="sc-print-btn" style="font-size:11px; padding:4px 10px;" onclick="scPrintPaper()" title="인쇄하거나 PDF로 저장합니다"><svg class="dz-i" aria-hidden="true"><use href="#dzi-print"/></svg>인쇄/PDF</button>
     </div>
   </div>
 
@@ -3676,17 +3832,17 @@
      <div id="sc-next"></div>
      <div class="sc-col" id="sc-col-1">
 
-      <div class="sc-section" id="sc-roster-section">
-        <div class="sc-section-title"><span class="sc-no">①</span> 🧑‍🎓 학생 명단<span class="sc-st" id="sc-st-1"></span></div>
+      <div class="sc-section dz-p" id="sc-roster-section">
+        <div class="sc-section-title dz-pt"><span class="dz-tt"><span class="sc-no">①</span> <svg class="dz-i" aria-hidden="true"><use href="#dzi-user"/></svg>학생 명단</span><span class="sc-st" id="sc-st-1"></span></div>
         <div class="sc-row" id="sc-saved-row" style="display:none;">
           <select id="sc-saved-select" class="mini-select" onchange="scOnSavedPick(this.value)" title="반마다 저장해 둔 자리 배치를 골라 엽니다"></select>
-          <button class="top-btn" id="sc-saved-del" onclick="scDeleteSaved()" title="지금 보고 있는 배치를 목록에서 지웁니다(명렬표는 그대로)">🗑</button>
+          <button class="top-btn" id="sc-saved-del" onclick="scDeleteSaved()" title="지금 보고 있는 배치를 목록에서 지웁니다(명렬표는 그대로)"><svg class="dz-i" aria-hidden="true"><use href="#dzi-trash"/></svg></button>
         </div>
         <!-- 원반(학년·반 명렬표) / 이동반(여러 반 이름 붙여넣기) 중 고르기 — 상태는 숨긴 체크박스 sc-mix-toggle -->
         <input type="checkbox" id="sc-mix-toggle" style="display:none;" onchange="scToggleMix(this.checked)">
         <div class="sc-mode-tabs" id="sc-mode-tabs">
-          <button type="button" class="sc-mode-btn sc-on" id="sc-mode-class" onclick="scPickMode(false)">🏫 원반<small>학년·반 명렬표</small></button>
-          <button type="button" class="sc-mode-btn" id="sc-mode-mix" onclick="scPickMode(true)">🔀 이동반<small>여러 반 이름 붙여넣기</small></button>
+          <button type="button" class="sc-mode-btn sc-on" id="sc-mode-class" onclick="scPickMode(false)"><svg class="dz-i" aria-hidden="true"><use href="#dzi-school"/></svg>원반<small>학년·반 명렬표</small></button>
+          <button type="button" class="sc-mode-btn" id="sc-mode-mix" onclick="scPickMode(true)"><svg class="dz-i" aria-hidden="true"><use href="#dzi-shuffle"/></svg>이동반<small>여러 반 이름 붙여넣기</small></button>
         </div>
         <div id="sc-mix-box" style="display:none; flex-direction:column; gap:6px; margin-bottom:8px;">
           <div class="sc-row" id="sc-mix-label-row" style="margin-bottom:0;">
@@ -3694,7 +3850,7 @@
             <button class="top-btn" id="sc-mix-new-btn" onclick="scNewMix()" title="다른 이동반 명단을 새로 만듭니다(지금 이동반은 목록에 남아요)">＋ 새 이동반</button>
           </div>
           <textarea id="sc-mix-names" class="sc-text-input" rows="7" style="width:100%; resize:vertical;" placeholder="한 줄에 한 명씩 이름을 붙여넣으세요.&#10;엑셀에서 학번·이름 칸을 같이 복사해도 이름만 씁니다.&#10;가나다순으로 1번부터 번호가 매겨집니다."></textarea>
-          <button class="top-btn accent" id="sc-mix-apply-btn" style="width:100%; padding:6px; box-sizing:border-box;" onclick="scApplyMixNames()">✅ 명단 적용 (가나다순 번호)</button>
+          <button class="top-btn accent" id="sc-mix-apply-btn" style="width:100%; padding:6px; box-sizing:border-box;" onclick="scApplyMixNames()"><svg class="dz-i" aria-hidden="true"><use href="#dzi-check"/></svg>명단 적용 (가나다순 번호)</button>
         </div>
         <div class="sc-row" id="sc-roster-select-row">
           <select id="sc-grade-select" class="mini-select" style="flex:1;" onchange="scOnGradeChange()"><option value="">학년</option></select>
@@ -3702,23 +3858,23 @@
         </div>
         <div id="sc-roster-status" style="font-size:11px; color:var(--text-sub); margin-bottom:8px;">학년과 반을 선택하세요.</div>
         <div class="sc-row" id="sc-exclude-row" style="background: var(--alert-bg); padding: 6px 8px; border-radius: 8px; border: 1px dashed var(--alert-border); margin-bottom:0;">
-          <label style="color:var(--alert); font-size: 11px; font-weight:700; white-space:nowrap;">🚫 결석/제외</label>
+          <label style="color:var(--alert); font-size: 11px; font-weight:700; white-space:nowrap;"><svg class="dz-i" aria-hidden="true"><use href="#dzi-ban"/></svg>결석/제외</label>
           <input type="text" id="sc-exclude-nums" class="sc-text-input" placeholder="예: 5, 12" style="flex:1;">
         </div>
       </div>
 
-      <div class="sc-section">
-        <div class="sc-section-title"><span class="sc-no">②</span> 🏫 반 구조<span class="sc-st" id="sc-st-2"></span></div>
+      <div class="sc-section dz-p">
+        <div class="sc-section-title dz-pt"><span class="dz-tt"><span class="sc-no">②</span> <svg class="dz-i" aria-hidden="true"><use href="#dzi-school"/></svg>반 구조</span><span class="sc-st" id="sc-st-2"></span></div>
         <div class="sc-grid-3" id="sc-structure-grid">
           <div class="sc-field"><label>분단(열)</label><input type="number" id="sc-cfg-groups" min="1" value="1"></div>
           <div class="sc-field"><label>가로(행)</label><input type="number" id="sc-cfg-rows" min="1" value="1"></div>
           <div class="sc-field"><label>짝꿍 수</label><input type="number" id="sc-cfg-seats" min="1" value="1"></div>
         </div>
-        <button class="top-btn accent" id="sc-build-btn" style="width:100%; padding:8px; box-sizing:border-box;" onclick="scApplySettings()">🔄 구조 그리기 (입력 필수!)</button>
+        <button class="top-btn accent" id="sc-build-btn" style="width:100%; padding:8px; box-sizing:border-box;" onclick="scApplySettings()"><svg class="dz-i" aria-hidden="true"><use href="#dzi-refresh"/></svg>구조 그리기 (입력 필수!)</button>
       </div>
 
-      <div class="sc-section">
-        <div class="sc-section-title"><span class="sc-no">③</span> 📌 특수 좌석 <span class="sc-opt">(필요할 때만)</span><span class="sc-st" id="sc-st-3"></span></div>
+      <div class="sc-section dz-p">
+        <div class="sc-section-title dz-pt"><span class="dz-tt"><span class="sc-no">③</span> <svg class="dz-i" aria-hidden="true"><use href="#dzi-mark"/></svg>특수 좌석 </span><span class="sc-opt">(필요할 때만)</span><span class="sc-st" id="sc-st-3"></span></div>
         <div class="sc-btn-grid" id="sc-special-seat-row" style="margin-bottom:8px;">
           <button class="top-btn sc-btn-mode" id="sc-btn-fix" onclick="scToggleMode('fix')">고정석 지정 📌</button>
           <button class="top-btn sc-btn-mode" id="sc-btn-exclude" onclick="scToggleMode('exclude')">제외석 지정 🚫</button>
@@ -3729,39 +3885,39 @@
      </div>
      <div class="sc-col" id="sc-col-2">
 
-      <div class="sc-section" id="sc-arrange-section">
-        <div class="sc-section-title"><span class="sc-no">④</span> 🪄 자리 채우기<span class="sc-st" id="sc-st-4"></span></div>
+      <div class="sc-section dz-p" id="sc-arrange-section">
+        <div class="sc-section-title dz-pt"><span class="dz-tt"><span class="sc-no">④</span> <svg class="dz-i" aria-hidden="true"><use href="#dzi-star"/></svg>자리 채우기</span><span class="sc-st" id="sc-st-4"></span></div>
         <div class="sc-btn-grid" style="margin-bottom:6px;">
-          <button class="top-btn" id="sc-arr-seq" onclick="scArrangeSeats('seq')" title="번호순으로 배치합니다">🔢 번호순</button>
-          <button class="top-btn" id="sc-arr-random" onclick="scArrangeSeats('random')" title="빈 자리를 랜덤으로 섞습니다">🎲 랜덤배치</button>
+          <button class="top-btn" id="sc-arr-seq" onclick="scArrangeSeats('seq')" title="번호순으로 배치합니다">번호순</button>
+          <button class="top-btn" id="sc-arr-random" onclick="scArrangeSeats('random')" title="빈 자리를 랜덤으로 섞습니다">랜덤배치</button>
         </div>
         <div class="sc-btn-grid">
-          <button class="top-btn" onclick="scClearContent()" title="배정된 학생을 모두 지웁니다">🧹 초기화</button>
-          <button class="top-btn" onclick="scToggleTeacherView()" title="교탁에서 바라본 시점으로 상하좌우를 반전합니다">🔄 위치반전</button>
+          <button class="top-btn" onclick="scClearContent()" title="배정된 학생을 모두 지웁니다"><svg class="dz-i" aria-hidden="true"><use href="#dzi-refresh"/></svg>초기화</button>
+          <button class="top-btn" onclick="scToggleTeacherView()" title="교탁에서 바라본 시점으로 상하좌우를 반전합니다"><svg class="dz-i" aria-hidden="true"><use href="#dzi-refresh"/></svg>위치반전</button>
         </div>
       </div>
 
-      <div class="sc-section" id="sc-design-section">
-        <div class="sc-section-title"><span class="sc-no">⑤</span> 🎨 종이 디자인 <span class="sc-opt">(꾸미기 · 선택)</span><span class="sc-st" id="sc-st-5"></span></div>
+      <div class="sc-section dz-p" id="sc-design-section">
+        <div class="sc-section-title dz-pt"><span class="dz-tt"><span class="sc-no">⑤</span> <svg class="dz-i" aria-hidden="true"><use href="#dzi-set"/></svg>종이 디자인 </span><span class="sc-opt">(꾸미기 · 선택)</span><span class="sc-st" id="sc-st-5"></span></div>
         <div class="sc-theme-grid">
-          <button class="sc-theme-btn sc-active" id="sc-theme-classic" style="background:#e5eceb; color:#2d3735" onclick="scSetTheme('classic')">🌿 기본</button>
-          <button class="sc-theme-btn" id="sc-theme-cherry" style="background:#ffe4e1; color:#d6336c" onclick="scSetTheme('cherry')">🌸 벚꽃</button>
-          <button class="sc-theme-btn" id="sc-theme-ocean" style="background:#dbeafe; color:#1e3a8a" onclick="scSetTheme('ocean')">🌊 바다</button>
-          <button class="sc-theme-btn" id="sc-theme-wood" style="background:#fef3c7; color:#92400e" onclick="scSetTheme('wood')">☕ 우드</button>
-          <button class="sc-theme-btn" id="sc-theme-lavender" style="background:#ede9fe; color:#5b21b6" onclick="scSetTheme('lavender')">💜 라벤더</button>
-          <button class="sc-theme-btn" id="sc-theme-mint" style="background:#ccfbf1; color:#115e59" onclick="scSetTheme('mint')">🌱 민트</button>
-          <button class="sc-theme-btn" id="sc-theme-lemon" style="background:#fef08a; color:#713f12" onclick="scSetTheme('lemon')">🍋 레몬</button>
-          <button class="sc-theme-btn" id="sc-theme-peach" style="background:#ffedd5; color:#9a3412" onclick="scSetTheme('peach')">🍑 복숭아</button>
-          <button class="sc-theme-btn" id="sc-theme-sky" style="background:#cffafe; color:#155e75" onclick="scSetTheme('sky')">☁️ 하늘</button>
-          <button class="sc-theme-btn" id="sc-theme-olive" style="background:#ecfccb; color:#3f6212" onclick="scSetTheme('olive')">🫒 올리브</button>
-          <button class="sc-theme-btn" id="sc-theme-choco" style="background:#efe4dc; color:#4a2c1d" onclick="scSetTheme('choco')">🍫 초코</button>
-          <button class="sc-theme-btn" id="sc-theme-mono" style="background:#f3f4f6; color:#111827" onclick="scSetTheme('mono')">🖤 흑백</button>
+          <button class="sc-theme-btn sc-active" id="sc-theme-classic" style="background:#e5eceb; color:#2d3735" onclick="scSetTheme('classic')"><i class="dz-dot" aria-hidden="true"></i>기본</button>
+          <button class="sc-theme-btn" id="sc-theme-cherry" style="background:#ffe4e1; color:#d6336c" onclick="scSetTheme('cherry')"><i class="dz-dot" aria-hidden="true"></i>벚꽃</button>
+          <button class="sc-theme-btn" id="sc-theme-ocean" style="background:#dbeafe; color:#1e3a8a" onclick="scSetTheme('ocean')"><i class="dz-dot" aria-hidden="true"></i>바다</button>
+          <button class="sc-theme-btn" id="sc-theme-wood" style="background:#fef3c7; color:#92400e" onclick="scSetTheme('wood')"><i class="dz-dot" aria-hidden="true"></i>우드</button>
+          <button class="sc-theme-btn" id="sc-theme-lavender" style="background:#ede9fe; color:#5b21b6" onclick="scSetTheme('lavender')"><i class="dz-dot" aria-hidden="true"></i>라벤더</button>
+          <button class="sc-theme-btn" id="sc-theme-mint" style="background:#ccfbf1; color:#115e59" onclick="scSetTheme('mint')"><i class="dz-dot" aria-hidden="true"></i>민트</button>
+          <button class="sc-theme-btn" id="sc-theme-lemon" style="background:#fef08a; color:#713f12" onclick="scSetTheme('lemon')"><i class="dz-dot" aria-hidden="true"></i>레몬</button>
+          <button class="sc-theme-btn" id="sc-theme-peach" style="background:#ffedd5; color:#9a3412" onclick="scSetTheme('peach')"><i class="dz-dot" aria-hidden="true"></i>복숭아</button>
+          <button class="sc-theme-btn" id="sc-theme-sky" style="background:#cffafe; color:#155e75" onclick="scSetTheme('sky')"><i class="dz-dot" aria-hidden="true"></i>하늘</button>
+          <button class="sc-theme-btn" id="sc-theme-olive" style="background:#ecfccb; color:#3f6212" onclick="scSetTheme('olive')"><i class="dz-dot" aria-hidden="true"></i>올리브</button>
+          <button class="sc-theme-btn" id="sc-theme-choco" style="background:#efe4dc; color:#4a2c1d" onclick="scSetTheme('choco')"><i class="dz-dot" aria-hidden="true"></i>초코</button>
+          <button class="sc-theme-btn" id="sc-theme-mono" style="background:#f3f4f6; color:#111827" onclick="scSetTheme('mono')"><i class="dz-dot" aria-hidden="true"></i>흑백</button>
         </div>
 
         <div class="sc-field" style="text-align:left; margin-bottom:10px;">
           <label style="padding-left:2px;">글꼴</label>
           <div style="display:flex; align-items:center; gap:6px;">
-            <button type="button" class="sc-font-nav" onclick="scPrevFont()">◀</button>
+            <button type="button" class="sc-font-nav" onclick="scPrevFont()" aria-label="이전"><svg class="dz-i dz-i0" aria-hidden="true"><use href="#dzi-left"/></svg></button>
             <select id="sc-cfg-font" class="mini-select" style="flex:1;" onchange="scChangeStyleVars()">
               <optgroup label="단정/깔끔 (공식용)">
                 <option value="'IBM Plex Sans KR', sans-serif">IBM 플렉스 산스 (깔끔고딕)</option>
@@ -3796,7 +3952,7 @@
                 <option value="'Gugi', cursive">구기체</option>
               </optgroup>
             </select>
-            <button type="button" class="sc-font-nav" onclick="scNextFont()">▶</button>
+            <button type="button" class="sc-font-nav" onclick="scNextFont()" aria-label="다음"><svg class="dz-i dz-i0" aria-hidden="true"><use href="#dzi-right"/></svg></button>
           </div>
         </div>
 
@@ -3837,31 +3993,31 @@
 <div id="monthly-page" style="display:none; flex:1; min-height:0; flex-direction:column;">
   <div id="ms-page-header" style="display:flex; align-items:center; justify-content:space-between; padding: 14px 22px; border-bottom: 1px solid var(--border-color); flex: 0 0 auto; flex-wrap:wrap; gap:8px;">
     <div style="display:flex; align-items:center; gap:10px;">
-      <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="goHome()">← 홈으로</button>
-      <div style="font-weight: 800; font-size: 16px;">🗓️ 월간일정표</div>
-      <button class="top-btn tour-btn" style="font-size:11px; padding:4px 10px;" onclick="msOpenTour()" title="처음 사용하시나요? 눌러서 순서대로 안내받으세요">📖 설명서</button>
+      <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="goHome()"><svg class="dz-i" aria-hidden="true"><use href="#dzi-left"/></svg>홈으로</button>
+      <div style="font-weight: 800; font-size: 16px;"><svg class="dz-i" aria-hidden="true"><use href="#dzi-cal"/></svg>월간일정표</div>
+      <button class="top-btn tour-btn" style="font-size:11px; padding:4px 10px;" onclick="msOpenTour()" title="처음 사용하시나요? 눌러서 순서대로 안내받으세요"><svg class="dz-i" aria-hidden="true"><use href="#dzi-help"/></svg>설명서</button>
     </div>
     <div id="ms-month-nav" style="display:flex; align-items:center; gap:12px; background:var(--tt-bg); padding:5px 16px; border-radius:20px; border:1px solid var(--border-color);">
       <span class="ms-hdr-no" title="⑤ 인쇄할 달 고르기">⑤</span>
-      <button class="top-btn" style="padding:2px 8px;" onclick="msChangeMonth(-1)">◀</button>
+      <button class="top-btn dz-nav" style="padding:2px 8px;" onclick="msChangeMonth(-1)" aria-label="이전"><svg class="dz-i dz-i0" aria-hidden="true"><use href="#dzi-left"/></svg></button>
       <span id="ms-nav-month-text" style="font-size:13px; font-weight:800; min-width:66px; text-align:center;">2026. 04</span>
-      <button class="top-btn" style="padding:2px 8px;" onclick="msChangeMonth(1)">▶</button>
+      <button class="top-btn dz-nav" style="padding:2px 8px;" onclick="msChangeMonth(1)" aria-label="다음"><svg class="dz-i dz-i0" aria-hidden="true"><use href="#dzi-right"/></svg></button>
     </div>
     <div style="display:flex; align-items:center; gap:6px; background:var(--tt-bg); padding:5px 10px; border-radius:20px; border:1px solid var(--border-color);" title="미리보기 확대/축소">
-      <span style="font-size:12px;">🔍</span>
+      <span style="font-size:12px;"><svg class="dz-i" aria-hidden="true"><use href="#dzi-search"/></svg></span>
       <button class="top-btn" style="padding:2px 8px;" onclick="msZoomPaper(-0.1)">−</button>
       <span id="ms-zoom-text" style="font-size:12px; font-weight:800; min-width:38px; text-align:center;">100%</span>
       <button class="top-btn" style="padding:2px 8px;" onclick="msZoomPaper(0.1)">+</button>
     </div>
     <div id="ms-header-save-group" style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-      <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="msExportData()" title="지금 설정과 일정을 파일로 저장합니다">💾 저장</button>
-      <button class="top-btn" style="font-size:11px; padding:4px 10px; cursor:pointer; margin:0;" title="저장해둔 파일을 불러옵니다" onclick="this.nextElementSibling.click()">📂 불러오기</button><input type="file" id="ms-import-input" accept=".json" style="display:none;" onchange="msImportData(event)">
+      <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="msExportData()" title="지금 설정과 일정을 파일로 저장합니다"><svg class="dz-i" aria-hidden="true"><use href="#dzi-down"/></svg>저장</button>
+      <button class="top-btn" style="font-size:11px; padding:4px 10px; cursor:pointer; margin:0;" title="저장해둔 파일을 불러옵니다" onclick="this.nextElementSibling.click()"><svg class="dz-i" aria-hidden="true"><use href="#dzi-up"/></svg>불러오기</button><input type="file" id="ms-import-input" accept=".json" style="display:none;" onchange="msImportData(event)">
       <select id="ms-cfg-print-size" class="mini-select" style="font-size:11px;" onchange="msUpdatePrintScale()" title="인쇄 용지 크기">
         <option value="1">A4 용지</option>
         <option value="1.22">B4 용지</option>
         <option value="1.41">A3 용지</option>
       </select>
-      <span class="ms-hdr-no">⑥</span><button class="top-btn accent" id="ms-print-btn" style="font-size:11px; padding:4px 10px;" onclick="msPrintPaper()" title="인쇄하거나 PDF로 저장합니다">🖨️ 인쇄/PDF</button>
+      <span class="ms-hdr-no">⑥</span><button class="top-btn accent" id="ms-print-btn" style="font-size:11px; padding:4px 10px;" onclick="msPrintPaper()" title="인쇄하거나 PDF로 저장합니다"><svg class="dz-i" aria-hidden="true"><use href="#dzi-print"/></svg>인쇄/PDF</button>
     </div>
   </div>
 
@@ -3870,8 +4026,8 @@
      <div id="ms-next"></div>
      <div class="ms-col" id="ms-col-1">
 
-      <div class="ms-section" id="ms-section-info">
-        <div class="ms-section-title" onclick="msToggleSection('ms-sec-info')"><span><span class="ms-no">①</span> ⚙️ 기본 설정</span><span class="ms-st" id="ms-st-1"></span><span id="ms-icon-sec-info" class="ms-chev"></span></div>
+      <div class="ms-section dz-p" id="ms-section-info">
+        <div class="ms-section-title dz-pt" onclick="msToggleSection('ms-sec-info')"><span class="dz-tt"><span class="ms-no">①</span> <svg class="dz-i" aria-hidden="true"><use href="#dzi-gear"/></svg>기본 설정</span><span class="ms-st" id="ms-st-1"></span><span id="ms-icon-sec-info" class="ms-chev"></span></div>
         <div class="ms-section-body" id="ms-sec-info">
           <div class="ms-row">
             <label style="width:52px;">학교명</label>
@@ -3887,9 +4043,9 @@
             <span style="font-size:11.5px; font-weight:700; color:var(--text-sub);">나이스 학사일정 달력에 표시하기</span>
           </div>
           <div class="ms-row" style="flex-direction:column; align-items:stretch; gap:4px;">
-            <span style="font-size:11.5px; font-weight:800; color:var(--text-main);">✨ 출력 글꼴</span>
+            <span style="font-size:11.5px; font-weight:800; color:var(--text-main);"><svg class="dz-i" aria-hidden="true"><use href="#dzi-type"/></svg>출력 글꼴</span>
             <div style="display:flex; align-items:center; gap:6px;">
-              <button type="button" class="ms-font-nav" onclick="msPrevFont()">◀</button>
+              <button type="button" class="ms-font-nav" onclick="msPrevFont()" aria-label="이전"><svg class="dz-i dz-i0" aria-hidden="true"><use href="#dzi-left"/></svg></button>
               <select id="ms-cfg-font" class="mini-select" style="flex:1;" onchange="msChangeGlobalFont()">
                 <optgroup label="단정/깔끔 (공식용)">
                   <option value="'IBM Plex Sans KR', sans-serif">IBM 플렉스 산스</option>
@@ -3915,17 +4071,17 @@
                   <option value="'Gugi', cursive">구기체</option>
                 </optgroup>
               </select>
-              <button type="button" class="ms-font-nav" onclick="msNextFont()">▶</button>
+              <button type="button" class="ms-font-nav" onclick="msNextFont()" aria-label="다음"><svg class="dz-i dz-i0" aria-hidden="true"><use href="#dzi-right"/></svg></button>
             </div>
           </div>
           <div class="ms-row" style="align-items:center; gap:6px;" title="달력 칸 안의 일정 글씨(내가 적은 일정·나이스 학사일정)만 커지거나 작아져요 — 날짜 숫자·제목은 그대로">
-            <span style="font-size:11.5px; font-weight:800; color:var(--text-main); white-space:nowrap; width:78px;">🔠 일정 글자</span>
+            <span style="font-size:11.5px; font-weight:800; color:var(--text-main); white-space:nowrap; width:78px;"><svg class="dz-i" aria-hidden="true"><use href="#dzi-type"/></svg>일정 글자</span>
             <button type="button" class="ms-font-nav" onclick="msSizeBy('ev', -1)" title="일정 글자 작게">A−</button>
             <span id="ms-ev-size-val" style="font-size:12px; font-weight:800; min-width:38px; text-align:center; cursor:pointer;" onclick="msSizeBy('ev', 0)" title="눌러서 처음(100%)으로">100%</span>
             <button type="button" class="ms-font-nav" onclick="msSizeBy('ev', 1)" title="일정 글자 크게">A+</button>
           </div>
           <div class="ms-row" style="align-items:center; gap:6px;" title="달력 칸 오른쪽 위 D-Day 띠(정기고사 D-n·n일차, 커스텀 D-Day) 글씨만 커지거나 작아져요">
-            <span style="font-size:11.5px; font-weight:800; color:var(--text-main); white-space:nowrap; width:78px;">⏳ D-Day 글자</span>
+            <span style="font-size:11.5px; font-weight:800; color:var(--text-main); white-space:nowrap; width:78px;"><svg class="dz-i" aria-hidden="true"><use href="#dzi-clock"/></svg>D-Day 글자</span>
             <button type="button" class="ms-font-nav" onclick="msSizeBy('dd', -1)" title="D-Day 글자 작게">A−</button>
             <span id="ms-dd-size-val" style="font-size:12px; font-weight:800; min-width:38px; text-align:center; cursor:pointer;" onclick="msSizeBy('dd', 0)" title="눌러서 처음(100%)으로">100%</span>
             <button type="button" class="ms-font-nav" onclick="msSizeBy('dd', 1)" title="D-Day 글자 크게">A+</button>
@@ -3934,8 +4090,8 @@
         </div>
       </div>
 
-      <div class="ms-section" id="ms-section-dday">
-        <div class="ms-section-title" onclick="msToggleSection('ms-sec-dday')"><span><span class="ms-no">②</span> ⏳ 목표 D-Day</span><span class="ms-st" id="ms-st-2"></span><span id="ms-icon-sec-dday" class="ms-chev"></span></div>
+      <div class="ms-section dz-p" id="ms-section-dday">
+        <div class="ms-section-title dz-pt" onclick="msToggleSection('ms-sec-dday')"><span class="dz-tt"><span class="ms-no">②</span> ⏳ 목표 D-Day</span><span class="ms-st" id="ms-st-2"></span><span id="ms-icon-sec-dday" class="ms-chev"></span></div>
         <div class="ms-section-body" id="ms-sec-dday">
           <label style="font-size:10.5px; font-weight:800; color:var(--text-sub);">정기고사 (지나면 다음 고사가 자동 표시됨)</label>
           <div id="ms-exam-dday-container"></div>
@@ -3945,8 +4101,8 @@
         </div>
       </div>
 
-      <div class="ms-section" id="ms-section-cat">
-        <div class="ms-section-title" onclick="msToggleSection('ms-sec-cat')"><span><span class="ms-no">③</span> 🎨 일정 분류 및 컬러</span><span class="ms-st" id="ms-st-3"></span><span id="ms-icon-sec-cat" class="ms-chev"></span></div>
+      <div class="ms-section dz-p" id="ms-section-cat">
+        <div class="ms-section-title dz-pt" onclick="msToggleSection('ms-sec-cat')"><span class="dz-tt"><span class="ms-no">③</span> <svg class="dz-i" aria-hidden="true"><use href="#dzi-set"/></svg>일정 분류 및 컬러</span><span class="ms-st" id="ms-st-3"></span><span id="ms-icon-sec-cat" class="ms-chev"></span></div>
         <div class="ms-section-body" id="ms-sec-cat">
           <div id="ms-category-container" style="margin-bottom: 2px;"></div>
           <div style="display: flex; gap: 6px; background: var(--card-bg); padding: 8px; border-radius: 8px; border: 1px solid var(--border-color);">
@@ -3959,9 +4115,9 @@
 
      </div>
      <div class="ms-col" id="ms-col-2">
-      <div class="ms-section" id="ms-section-table">
-        <div class="ms-section-title" onclick="msToggleSection('ms-sec-table')">
-          <span><span class="ms-no">④</span> 📋 세부 일정 <span style="font-size:10px; color:var(--alert); font-weight:700;">(※ 최대 4줄 권장)</span></span>
+      <div class="ms-section dz-p" id="ms-section-table">
+        <div class="ms-section-title dz-pt" onclick="msToggleSection('ms-sec-table')">
+          <span class="dz-tt"><span class="ms-no">④</span> <svg class="dz-i" aria-hidden="true"><use href="#dzi-doc"/></svg>세부 일정 <span style="font-size:10px; color:var(--alert); font-weight:700;">(※ 최대 4줄 권장)</span></span>
           <span class="ms-st" id="ms-st-4"></span>
           <span id="ms-icon-sec-table" class="ms-chev"></span>
         </div>
@@ -4037,16 +4193,16 @@
 <div id="leavepass-page" style="display:none; flex:1; min-height:0; flex-direction:column;">
   <div id="lp-page-header" style="display:flex; align-items:center; justify-content:space-between; padding: 14px 22px; border-bottom: 1px solid var(--border-color); flex: 0 0 auto; flex-wrap:wrap; gap:8px;">
     <div style="display:flex; align-items:center; gap:10px;">
-      <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="goHome()">← 홈으로</button>
-      <div style="font-weight: 800; font-size: 16px;">📋 조퇴증</div>
-      <button class="top-btn tour-btn" style="font-size:11px; padding:4px 10px;" onclick="lpOpenTour()" title="처음 사용하시나요? 눌러서 순서대로 안내받으세요">📖 설명서</button>
+      <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="goHome()"><svg class="dz-i" aria-hidden="true"><use href="#dzi-left"/></svg>홈으로</button>
+      <div style="font-weight: 800; font-size: 16px;"><svg class="dz-i" aria-hidden="true"><use href="#dzi-doc"/></svg>조퇴증</div>
+      <button class="top-btn tour-btn" style="font-size:11px; padding:4px 10px;" onclick="lpOpenTour()" title="처음 사용하시나요? 눌러서 순서대로 안내받으세요"><svg class="dz-i" aria-hidden="true"><use href="#dzi-help"/></svg>설명서</button>
       <span id="lp-save-group" style="display:flex; gap:6px; align-items:center;">
-      <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="lpSaveSettings()" title="지금 설정을 파일로 저장합니다">💾 저장</button>
-      <button class="top-btn" style="font-size:11px; padding:4px 10px; cursor:pointer; margin:0;" title="저장해둔 파일을 불러옵니다" onclick="this.nextElementSibling.click()">📂 불러오기</button><input type="file" id="lp-import-input" accept=".json" style="display:none;" onchange="lpLoadSettings(event)">
+      <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="lpSaveSettings()" title="지금 설정을 파일로 저장합니다"><svg class="dz-i" aria-hidden="true"><use href="#dzi-down"/></svg>저장</button>
+      <button class="top-btn" style="font-size:11px; padding:4px 10px; cursor:pointer; margin:0;" title="저장해둔 파일을 불러옵니다" onclick="this.nextElementSibling.click()"><svg class="dz-i" aria-hidden="true"><use href="#dzi-up"/></svg>불러오기</button><input type="file" id="lp-import-input" accept=".json" style="display:none;" onchange="lpLoadSettings(event)">
       </span>
     </div>
     <div id="lp-zoom-group" style="display:flex; align-items:center; gap:6px; background:var(--tt-bg); padding:5px 10px; border-radius:20px; border:1px solid var(--border-color);" title="미리보기 확대/축소">
-      <span style="font-size:12px;">🔍</span>
+      <span style="font-size:12px;"><svg class="dz-i" aria-hidden="true"><use href="#dzi-search"/></svg></span>
       <button class="top-btn" style="padding:2px 8px;" onclick="lpZoomBy(-0.1)">−</button>
       <span id="lp-zoom-text" style="font-size:12px; font-weight:800; min-width:38px; text-align:center;">100%</span>
       <button class="top-btn" style="padding:2px 8px;" onclick="lpZoomBy(0.1)">+</button>
@@ -4056,15 +4212,15 @@
         📄 인쇄 매수
         <input type="number" id="lp-print-qty" class="mini-select" value="1" min="1" max="10" style="width:48px; text-align:center;" oninput="lpRender()">
       </div>
-      <button class="top-btn accent" style="font-size:11px; padding:4px 10px;" onclick="lpPrintPaper()" title="인쇄하거나 PDF로 저장합니다">🖨️ 인쇄/PDF</button>
+      <button class="top-btn accent" style="font-size:11px; padding:4px 10px;" onclick="lpPrintPaper()" title="인쇄하거나 PDF로 저장합니다"><svg class="dz-i" aria-hidden="true"><use href="#dzi-print"/></svg>인쇄/PDF</button>
     </div>
   </div>
 
   <div id="lp-body">
     <div id="lp-panel">
 
-      <div class="lp-section" id="lp-sec-school">
-        <div class="lp-section-title">🏫 학교 정보</div>
+      <div class="lp-section dz-p" id="lp-sec-school">
+        <div class="lp-section-title dz-pt"><span class="dz-tt"><svg class="dz-i" aria-hidden="true"><use href="#dzi-school"/></svg>학교 정보</span></div>
         <div class="lp-row">
           <div class="lp-field lp-grow-3">
             <label>학교명</label>
@@ -4073,8 +4229,8 @@
         </div>
       </div>
 
-      <div class="lp-section" id="lp-sec-class">
-        <div class="lp-section-title">🧑‍🎓 학급 정보</div>
+      <div class="lp-section dz-p" id="lp-sec-class">
+        <div class="lp-section-title dz-pt"><span class="dz-tt"><svg class="dz-i" aria-hidden="true"><use href="#dzi-user"/></svg>학급 정보</span></div>
         <div class="lp-row">
           <div class="lp-field" style="flex:1.5;">
             <label>년도</label>
@@ -4097,10 +4253,10 @@
         </div>
       </div>
 
-      <div class="lp-section" id="lp-sec-font">
-        <div class="lp-section-title">🎨 도장 전용 글꼴</div>
+      <div class="lp-section dz-p" id="lp-sec-font">
+        <div class="lp-section-title dz-pt"><span class="dz-tt"><svg class="dz-i" aria-hidden="true"><use href="#dzi-set"/></svg>도장 전용 글꼴</span></div>
         <div style="display:flex; align-items:center; gap:8px;">
-          <div class="lp-font-nav" onclick="lpPrevFont()">◀</div>
+          <div class="lp-font-nav" onclick="lpPrevFont()" aria-label="이전"><svg class="dz-i dz-i0" aria-hidden="true"><use href="#dzi-left"/></svg></div>
           <select id="lp-cfg-font" class="lp-input" onchange="lpChangeGlobalFont()" style="cursor:pointer;">
             <optgroup label="[ 정통/클래식 ]">
               <option value="'Chiron Sung HK', serif" selected>치론 성 명조 (기본)</option>
@@ -4122,15 +4278,15 @@
               <option value="'Dongle', sans-serif">동글 (귀여움)</option>
             </optgroup>
           </select>
-          <div class="lp-font-nav" onclick="lpNextFont()">▶</div>
+          <div class="lp-font-nav" onclick="lpNextFont()" aria-label="다음"><svg class="dz-i dz-i0" aria-hidden="true"><use href="#dzi-right"/></svg></div>
         </div>
         <div style="font-size:11px; color:var(--text-sub); margin-top:8px;">※ 본문 글씨체는 고정되어 있고, 도장 글꼴만 바뀝니다.</div>
       </div>
 
-      <div class="lp-section" id="lp-sec-stamp">
-        <div class="lp-section-title">
-          🎯 도장 위치/크기/간격
-          <button class="top-btn" style="font-size:10px; padding:3px 8px; color:#1F8F5C;" onclick="lpDownloadStampPNG()" title="투명 도장 이미지 다운로드">🖼️ 도장 저장</button>
+      <div class="lp-section dz-p" id="lp-sec-stamp">
+        <div class="lp-section-title dz-pt">
+          <span class="dz-tt"><svg class="dz-i" aria-hidden="true"><use href="#dzi-star"/></svg>도장 위치/크기/간격</span>
+          <button class="top-btn" style="font-size:10px; padding:3px 8px; color:#1F8F5C;" onclick="lpDownloadStampPNG()" title="투명 도장 이미지 다운로드"><svg class="dz-i" aria-hidden="true"><use href="#dzi-image"/></svg>도장 저장</button>
         </div>
         <div class="lp-slider-row">
           <div class="lp-slider-label"><span>좌우 이동</span><span id="lp-val-x">0px</span></div>
@@ -4168,28 +4324,28 @@
 <div id="absence-page" style="display:none; flex:1; min-height:0; flex-direction:column;">
   <div id="ab-page-header" style="display:flex; align-items:center; justify-content:space-between; padding: 14px 22px; border-bottom: 1px solid var(--border-color); flex: 0 0 auto; flex-wrap:wrap; gap:8px;">
     <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-      <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="goHome()">← 홈으로</button>
-      <div style="font-weight: 800; font-size: 16px;">📋 결석계</div>
+      <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="goHome()"><svg class="dz-i" aria-hidden="true"><use href="#dzi-left"/></svg>홈으로</button>
+      <div style="font-weight: 800; font-size: 16px;"><svg class="dz-i" aria-hidden="true"><use href="#dzi-doc"/></svg>결석계</div>
       <select id="ab-grade" class="mini-select" style="width:74px;" onchange="abOnClassChange('grade')"></select>
       <select id="ab-class" class="mini-select" style="width:64px;" onchange="abOnClassChange('class')"></select>
-      <button class="top-btn" style="font-size:11px; padding:4px 10px; cursor:pointer; margin:0;" title="예전에 쓰던 결석계 엑셀 파일(.xlsm)의 결석 현황을 그대로 가져옵니다" onclick="this.nextElementSibling.click()">📥 엑셀 가져오기</button><input type="file" id="ab-import-input" accept=".xlsm,.xlsx" style="display:none;" onchange="abImportExcel(this.files[0]); this.value='';">
-      <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="abResetClass()" title="지금 고른 반의 결석 기록을 모두 지웁니다">🗑 초기화</button>
+      <button class="top-btn" style="font-size:11px; padding:4px 10px; cursor:pointer; margin:0;" title="예전에 쓰던 결석계 엑셀 파일(.xlsm)의 결석 현황을 그대로 가져옵니다" onclick="this.nextElementSibling.click()"><svg class="dz-i" aria-hidden="true"><use href="#dzi-up"/></svg>엑셀 가져오기</button><input type="file" id="ab-import-input" accept=".xlsm,.xlsx" style="display:none;" onchange="abImportExcel(this.files[0]); this.value='';">
+      <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="abResetClass()" title="지금 고른 반의 결석 기록을 모두 지웁니다"><svg class="dz-i" aria-hidden="true"><use href="#dzi-trash"/></svg>초기화</button>
       <span id="ab-share-note" style="font-size:11px; color:var(--text-sub); display:none;"></span>
-      <span id="ab-private-note" style="font-size:11px; color:var(--text-sub);">🔒 결석 기록은 <b class="school-only">내 계정에만</b><b class="lite-only">이 컴퓨터의 브라우저에만</b> 저장돼요<span class="school-only">(다른 선생님·관리자 화면엔 안 보임)</span><span class="lite-only">(💾 백업 파일에도 들어가요)</span>.</span>
+      <span id="ab-private-note" style="font-size:11px; color:var(--text-sub);"><svg class="dz-i" aria-hidden="true"><use href="#dzi-lock"/></svg>결석 기록은 <b class="school-only">내 계정에만</b><b class="lite-only">이 컴퓨터의 브라우저에만</b> 저장돼요<span class="school-only">(다른 선생님·관리자 화면엔 안 보임)</span><span class="lite-only">(💾 백업 파일에도 들어가요)</span>.</span>
     </div>
-    <button class="top-btn accent" style="font-size:12px; padding:5px 14px;" onclick="abPrint()" title="미리보기에 보이는 양식을 인쇄합니다">🖨️ 출력</button>
+    <button class="top-btn accent" style="font-size:12px; padding:5px 14px;" onclick="abPrint()" title="미리보기에 보이는 양식을 인쇄합니다"><svg class="dz-i" aria-hidden="true"><use href="#dzi-print"/></svg>출력</button>
   </div>
   <div id="ab-body">
     <div id="ab-left">
       <div id="ab-tabrow">
       <div class="top-btn-cluster" id="ab-tabs">
-        <button class="top-btn theme-active" data-tab="input" onclick="abSetTab('input')">✏️ 결석 현황 입력</button>
-        <button class="top-btn" data-tab="stat" onclick="abSetTab('stat')">📊 학생별 현황</button>
-        <button class="top-btn" data-tab="hol" onclick="abSetTab('hol')">📅 휴일</button>
-        <button class="top-btn" data-tab="trip" style="display:none;" onclick="abSetTab('trip')" title="교외체험학습 신청 현황판 — 쓰는 기간의 날짜마다 학생별 색 띠, 신청서·현황표 출력">🗓 체험학습 현황</button>
+        <button class="top-btn theme-active" data-tab="input" onclick="abSetTab('input')"><svg class="dz-i" aria-hidden="true"><use href="#dzi-edit"/></svg>결석 현황 입력</button>
+        <button class="top-btn" data-tab="stat" onclick="abSetTab('stat')"><svg class="dz-i" aria-hidden="true"><use href="#dzi-chart"/></svg>학생별 현황</button>
+        <button class="top-btn" data-tab="hol" onclick="abSetTab('hol')"><svg class="dz-i" aria-hidden="true"><use href="#dzi-cal"/></svg>휴일</button>
+        <button class="top-btn" data-tab="trip" style="display:none;" onclick="abSetTab('trip')" title="교외체험학습 신청 현황판 — 쓰는 기간의 날짜마다 학생별 색 띠, 신청서·현황표 출력"><svg class="dz-i" aria-hidden="true"><use href="#dzi-cal"/></svg>체험학습 현황</button>
       </div>
       <div id="ab-zoom-group" title="화면 크기 — 아래 입력 표·안내 글을 같은 비율로 키우거나 줄여요(미리보기는 그대로, 내 계정에 기억)">
-        <span style="font-size:12px;">🔍</span><button class="top-btn" onclick="abZoomBy(-1)" title="작게">−</button><span id="ab-zoom-text" onclick="abZoomBy(0)" title="눌러서 100%로">100%</span><button class="top-btn" onclick="abZoomBy(1)" title="크게">+</button>
+        <span style="font-size:12px;"><svg class="dz-i" aria-hidden="true"><use href="#dzi-search"/></svg></span><button class="top-btn" onclick="abZoomBy(-1)" title="작게">−</button><span id="ab-zoom-text" onclick="abZoomBy(0)" title="눌러서 100%로">100%</span><button class="top-btn" onclick="abZoomBy(1)" title="크게">+</button>
       </div>
       </div>
 
@@ -4201,7 +4357,7 @@
       </div>
 
       <div id="ab-pane-stat" class="ab-pane" style="display:none;">
-        <div id="ab-stat-note" class="ab-muted" style="margin-bottom:8px; display:none;"><b>📅 일자 확인</b>을 누르면 그 학생의 결석·조퇴 입력 자료를 봐요. 결석 일수는 토·일·휴일을 뺀 날 수, 조퇴는 횟수(결석 합계에 안 들어가요).</div>
+        <div id="ab-stat-note" class="ab-muted" style="margin-bottom:8px; display:none;"><b><svg class="dz-i" aria-hidden="true"><use href="#dzi-cal"/></svg>일자 확인</b>을 누르면 그 학생의 결석·조퇴 입력 자료를 봐요. 결석 일수는 토·일·휴일을 뺀 날 수, 조퇴는 횟수(결석 합계에 안 들어가요).</div>
         <div id="ab-stat" class="ab-scroll"></div>
       </div>
 
@@ -4211,7 +4367,7 @@
         <div style="display:flex; gap:6px; align-items:center; margin-bottom:10px; flex-wrap:wrap;">
           <input type="date" id="ab-hol-date" class="lp-input" style="width:150px;">
           <input type="text" id="ab-hol-name" class="lp-input" style="width:160px;" placeholder="이름 (예: 재량휴업일)">
-          <button class="top-btn" style="padding:6px 12px;" onclick="abAddHoliday()">➕ 휴일 더하기</button>
+          <button class="top-btn" style="padding:6px 12px;" onclick="abAddHoliday()"><svg class="dz-i" aria-hidden="true"><use href="#dzi-plus"/></svg>휴일 더하기</button>
         </div>
         <div id="ab-hol-list" class="ab-scroll"></div>
       </div>
@@ -4227,7 +4383,7 @@
 
     <div id="ab-right">
       <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
-        <div style="font-weight:800; font-size:13px;">🖨️ 출력 미리보기</div>
+        <div style="font-weight:800; font-size:13px;"><svg class="dz-i" aria-hidden="true"><use href="#dzi-print"/></svg>출력 미리보기</div>
         <div id="ab-prev-label" class="ab-muted" style="text-align:right;"></div>
       </div>
       <div id="ab-prev-scroll">
@@ -4240,9 +4396,9 @@
 <div id="form-page" style="display:none; flex:1; min-height:0; flex-direction:column;">
   <div id="fm-page-header" style="display:flex; align-items:center; justify-content:space-between; padding: 14px 22px; border-bottom: 1px solid var(--border-color); flex: 0 0 auto; flex-wrap:wrap; gap:8px;">
     <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-      <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="goHome()">← 홈으로</button>
-      <div style="font-weight: 800; font-size: 16px;">📄 양식 만들기</div>
-      <button class="top-btn tour-btn" style="font-size:11px; padding:4px 10px;" onclick="fmOpenTour()" title="처음 사용하시나요? 눌러서 순서대로 안내받으세요">📖 설명서</button>
+      <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="goHome()"><svg class="dz-i" aria-hidden="true"><use href="#dzi-left"/></svg>홈으로</button>
+      <div style="font-weight: 800; font-size: 16px;"><svg class="dz-i" aria-hidden="true"><use href="#dzi-doc"/></svg>양식 만들기</div>
+      <button class="top-btn tour-btn" style="font-size:11px; padding:4px 10px;" onclick="fmOpenTour()" title="처음 사용하시나요? 눌러서 순서대로 안내받으세요"><svg class="dz-i" aria-hidden="true"><use href="#dzi-help"/></svg>설명서</button>
       <div class="tab-switch" id="fm-kind-switch">
         <button class="tab-btn" data-kind="bs" onclick="fmSetKind('bs')">시정표</button>
         <button class="tab-btn" data-kind="nt" onclick="fmSetKind('nt')">이름표</button>
@@ -4252,22 +4408,22 @@
         <button class="tab-btn" data-kind="an" onclick="fmSetKind('an')" title="공지·안내 글 — 제목·1. 2. 3.·점(•)·줄표(-)·표를 칸만 채우면 한글 파일로">안내문</button>
         <button class="tab-btn" data-kind="et" id="fm-tab-et" style="display:none;" onclick="fmSetKind('et')" title="모의고사 수험표(앞면)·가채점표(뒷면) — 지금은 관리자만">수험표</button>
       </div>
-      <button class="top-btn" id="fm-reset-btn" style="font-size:11px; padding:4px 10px;" onclick="fmResetKind()">🗑 초기화</button>
+      <button class="top-btn" id="fm-reset-btn" style="font-size:11px; padding:4px 10px;" onclick="fmResetKind()"><svg class="dz-i" aria-hidden="true"><use href="#dzi-trash"/></svg>초기화</button>
     </div>
     <div id="fm-out-btns" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
       <span class="nt-muted" id="fm-out-note">한글 파일은 한글에서 그대로 고칠 수 있어요.</span>
       <span class="nt-hdr-no" id="fm-print-no" title="7단계 · 출력" style="display:none;">⑦</span>
-      <button class="top-btn" id="fm-print-btn" style="font-size:12px; padding:5px 12px;" onclick="fmPrint()" title="인쇄하거나 PDF로 저장합니다">🖨️ 인쇄/PDF</button>
-      <button class="top-btn" id="fm-xlsx-btn" style="font-size:12px; padding:5px 12px;" onclick="fmDownloadXlsx()" title="엑셀(.xlsx)로 내려받기 — 반마다 한 시트, 1단">📊 엑셀</button>
-      <button class="top-btn accent" id="fm-hwpx-btn" style="font-size:12px; padding:5px 14px;" onclick="fmDownloadHwpx()" title="한글 파일은 진짜 표·글자로 만들어져서 한글에서 그대로 고칠 수 있어요">⬇️ 한글 파일(.hwpx)</button>
+      <button class="top-btn" id="fm-print-btn" style="font-size:12px; padding:5px 12px;" onclick="fmPrint()" title="인쇄하거나 PDF로 저장합니다"><svg class="dz-i" aria-hidden="true"><use href="#dzi-print"/></svg>인쇄/PDF</button>
+      <button class="top-btn" id="fm-xlsx-btn" style="font-size:12px; padding:5px 12px;" onclick="fmDownloadXlsx()" title="엑셀(.xlsx)로 내려받기 — 반마다 한 시트, 1단"><svg class="dz-i" aria-hidden="true"><use href="#dzi-chart"/></svg>엑셀</button>
+      <button class="top-btn accent" id="fm-hwpx-btn" style="font-size:12px; padding:5px 14px;" onclick="fmDownloadHwpx()" title="한글 파일은 진짜 표·글자로 만들어져서 한글에서 그대로 고칠 수 있어요"><svg class="dz-i" aria-hidden="true"><use href="#dzi-down"/></svg>한글 파일(.hwpx)</button>
     </div>
   </div>
   <div id="fm-body">
     <div id="fm-left">
-      <div class="fm-guide" id="fm-guide" title="①②③ 차례로 채우면 끝. ④~⑧은 필요할 때만 — 다 되면 ⬇️ 한글 파일"><b class="fm-step">1</b><b class="fm-step">2</b><b class="fm-step">3</b> 차례로 채우면 끝. <b class="fm-step opt">4</b>~<b class="fm-step opt">8</b>은 필요할 때만 — 다 되면 <b>⬇️ 한글 파일</b></div>
+      <div class="fm-guide" id="fm-guide" title="①②③ 차례로 채우면 끝. ④~⑧은 필요할 때만 — 다 되면 ⬇️ 한글 파일"><b class="fm-step">1</b><b class="fm-step">2</b><b class="fm-step">3</b> 차례로 채우면 끝. <b class="fm-step opt">4</b>~<b class="fm-step opt">8</b>은 필요할 때만 — 다 되면 <b><svg class="dz-i" aria-hidden="true"><use href="#dzi-down"/></svg>한글 파일</b></div>
       <div id="fm-grid">
-      <div class="nt-box" id="fm-class-box">
-        <div class="nt-title"><span class="fm-tt"><b class="fm-step">1</b>🏫 명단</span> <span class="nt-muted" id="fm-count"></span></div>
+      <div class="nt-box dz-p" id="fm-class-box">
+        <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step">1</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-school"/></svg>명단</span> <span class="nt-muted" id="fm-count"></span></div>
         <div class="tab-switch" id="fm-src-switch" style="align-self:flex-start;">
           <button class="tab-btn active" data-src="class" onclick="fmSetSrc('class')">반 명단 불러오기</button>
           <button class="tab-btn" data-src="manual" onclick="fmSetSrc('manual')">직접 입력</button>
@@ -4286,8 +4442,8 @@
           <div class="nt-muted">번호가 없으면 위에서부터 1, 2, 3…으로 붙여요. 다섯 자리 숫자(30103)는 학번으로 읽어요.</div>
         </div>
       </div>
-      <div class="nt-box" id="fm-text-box">
-        <div class="nt-title"><span class="fm-tt"><b class="fm-step">2</b>✏️ 제목·안내</span> <span class="nt-muted">글꼴은 학교 PC에 있는 것</span></div>
+      <div class="nt-box dz-p" id="fm-text-box">
+        <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step">2</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-edit"/></svg>제목·안내</span> <span class="nt-muted">글꼴은 학교 PC에 있는 것</span></div>
         <input type="text" id="fm-title" class="lp-input" placeholder="예) 현장체험학습 동의서 제출 확인" oninput="fmSet({ title: this.value }); fmRender();">
         <div class="nt-row fm-fontrow"><span class="fm-fl">제목 글꼴</span><select id="fm-tfont" class="mini-select" onchange="fmOnFontPick('tFont', this.value)"></select><input type="number" id="fm-tsize" class="lp-input" min="10" max="40" step="1" title="제목 글자 크기(pt)" oninput="fmOnSize('tSize', this.value, 10, 40)">pt</div>
         <input type="text" id="fm-tfont-custom" class="lp-input" list="fm-local-fonts" style="display:none;" placeholder="제목 글꼴 이름 (한글 글꼴 목록에 보이는 그대로)" oninput="fmOnFontCustom('tFont', this.value)">
@@ -4297,8 +4453,8 @@
         <datalist id="fm-local-fonts"></datalist>
         <div class="nt-muted" id="fm-font-msg"></div>
       </div>
-      <div class="nt-box" id="fm-cols-box">
-        <div class="nt-title"><span class="fm-tt"><b class="fm-step">3</b>☑️ 체크 칸</span> <span class="nt-muted">한 줄에 하나 · 최대 12개</span></div>
+      <div class="nt-box dz-p" id="fm-cols-box">
+        <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step">3</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-check"/></svg>체크 칸</span> <span class="nt-muted">한 줄에 하나 · 최대 12개</span></div>
         <textarea id="fm-cols" class="lp-input" rows="3" placeholder="예)&#10;동의서&#10;회비" oninput="fmSet({ cols: this.value }); fmRender();"></textarea>
         <div class="nt-row fm-opts">
           <label><input type="checkbox" id="fm-showid" onchange="fmSet({ showId: this.checked }); fmRender();"> 학번 칸</label>
@@ -4306,8 +4462,8 @@
           <label title="줄마다 번갈아 연한 회색 — 체크할 때 줄이 안 헷갈리게"><input type="checkbox" id="fm-zebra" onchange="fmSet({ zebra: this.checked }); fmRender();"> 줄 번갈아 회색</label>
         </div>
       </div>
-      <div class="nt-box" id="fm-page-box">
-        <div class="nt-title"><span class="fm-tt"><b class="fm-step opt">4</b>📄 쪽 설정</span> <span class="nt-muted">한글의 편집 용지(F7)</span></div>
+      <div class="nt-box dz-p" id="fm-page-box">
+        <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step opt">4</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-doc"/></svg>쪽 설정</span> <span class="nt-muted">한글의 편집 용지(F7)</span></div>
         <div class="nt-row" id="fm-paper"></div>
         <div class="nt-row" id="fm-mpre"></div>
         <div id="fm-margins" title="여백(mm)">
@@ -4317,24 +4473,24 @@
           <label>오른쪽<input type="number" class="lp-input" min="0" max="50" step="1" data-k="mR" oninput="fmOnMargin(this)"></label>
         </div>
       </div>
-      <div class="nt-box" id="fm-layout-box">
-        <div class="nt-title"><span class="fm-tt"><b class="fm-step opt">5</b>📐 배치</span></div>
+      <div class="nt-box dz-p" id="fm-layout-box">
+        <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step opt">5</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-table"/></svg>배치</span></div>
         <div class="nt-row" id="fm-colsn"></div>
         <div class="nt-row" id="fm-rowh-row"><span id="fm-rowh"></span><label class="fm-rowh-in" title="줄 높이를 mm로 직접 — 비우면 자동"><input type="number" id="fm-rowh-input" class="lp-input" min="5" max="30" step="0.5" onfocus="fmRowHFocus(this)" onblur="fmRowHBlur(this)" oninput="fmOnRowH(this.value)">mm</label></div>
         <div class="nt-muted" id="fm-fit-info"></div>
       </div>
-      <div class="nt-box" id="fm-width-box">
-        <div class="nt-title"><span class="fm-tt"><b class="fm-step opt">6</b>↔️ 칸 너비</span> <button class="nt-chip" onclick="fmResetWidths()" title="모든 칸을 자동 너비로">모두 자동</button></div>
+      <div class="nt-box dz-p" id="fm-width-box">
+        <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step opt">6</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-width"/></svg>칸 너비</span> <button class="nt-chip" onclick="fmResetWidths()" title="모든 칸을 자동 너비로">모두 자동</button></div>
         <label class="nt-row" style="cursor:pointer;" title="자동 너비 칸(비고·체크 칸)이 남는 폭을 나눠 가져요. 끄면 표가 필요한 만큼만 차지하고 가운데에 놓여요."><input type="checkbox" id="fm-fill" onchange="fmSet({ fill: this.checked }); fmRender();"> 표를 종이 폭에 꽉 차게</label>
         <div id="fm-widths"></div>
         <div class="nt-muted" id="fm-width-info"></div>
       </div>
-      <div class="nt-box" id="fm-align-box">
-        <div class="nt-title"><span class="fm-tt"><b class="fm-step opt">7</b>↹ 정렬</span></div>
+      <div class="nt-box dz-p" id="fm-align-box">
+        <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step opt">7</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-menu"/></svg>정렬</span></div>
         <div class="fm-al" id="fm-aligns"></div>
       </div>
-      <div class="nt-box" id="fm-line-box">
-        <div class="nt-title"><span class="fm-tt"><b class="fm-step opt">8</b>📏 표 선</span> <span class="nt-muted">고칠 곳 → 종류·굵기·색</span></div>
+      <div class="nt-box dz-p" id="fm-line-box">
+        <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step opt">8</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-menu"/></svg>표 선</span> <span class="nt-muted">고칠 곳 → 종류·굵기·색</span></div>
         <div class="nt-row" id="fm-ln-pre"></div>
         <div class="nt-row" id="fm-ln-parts"></div>
         <div class="nt-row fm-ln-edit">
@@ -4347,22 +4503,22 @@
       </div>
       <div class="fm-guide" id="ws-guide" style="display:none;" title="①② 단원·과목만 적으면 틀 완성. ③~⑥은 필요할 때만 — 내용은 한글 파일에서"><b class="fm-step">1</b><b class="fm-step">2</b> 단원·과목만 적으면 틀 완성. <b class="fm-step opt">3</b>~<b class="fm-step opt">6</b>은 필요할 때만 — 내용은 한글 파일에서</div>
       <div id="ws-grid" style="display:none;">
-      <div class="nt-box" id="ws-unit-box">
-        <div class="nt-title"><span class="fm-tt"><b class="fm-step">1</b>📚 단원</span> <span class="nt-muted">위 머리 띠에 나와요</span></div>
+      <div class="nt-box dz-p" id="ws-unit-box">
+        <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step">1</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-doc"/></svg>단원</span> <span class="nt-muted">위 머리 띠에 나와요</span></div>
         <div class="ws-row"><span class="ws-lb">대단원</span><input type="text" id="ws-uno" class="lp-input ws-no" placeholder="2" oninput="wsSet({ uNo: this.value })"><input type="text" id="ws-uname" class="lp-input" placeholder="반응엔탈피와 화학 평형" oninput="wsSet({ uName: this.value })"></div>
         <div class="ws-row"><span class="ws-lb">소단원</span><input type="text" id="ws-sno" class="lp-input ws-no" placeholder="01" oninput="wsSet({ sNo: this.value })"><input type="text" id="ws-sname" class="lp-input" placeholder="반응엔탈피와 열화학 반응식" oninput="wsSet({ sName: this.value })"></div>
         <div class="nt-muted">대단원은 짝수 쪽 아래에도 "○단원 …"으로 나와요.</div>
         <label class="ws-row" id="ws-stu-row" style="cursor:pointer;"><input type="checkbox" id="ws-stu" onchange="wsSet({ stu: this.checked })"><span style="flex:none; white-space:nowrap;">반·번호·이름 칸 넣기</span><span class="nt-muted">— 학생이 직접 쓰는 빈칸</span></label>
       </div>
-      <div class="nt-box" id="ws-subj-box">
-        <div class="nt-title"><span class="fm-tt"><b class="fm-step">2</b>🏷️ 과목</span> <span class="nt-muted">쪽 번호·학교명·과목명은 늘 나와요</span></div>
+      <div class="nt-box dz-p" id="ws-subj-box">
+        <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step">2</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-tag"/></svg>과목</span> <span class="nt-muted">쪽 번호·학교명·과목명은 늘 나와요</span></div>
         <div class="ws-row"><span class="ws-lb">과목명</span><input type="text" id="ws-subj" class="lp-input" placeholder="화학Ⅱ" oninput="wsSet({ subj: this.value }, true)"></div>
         <div class="ws-row"><span class="ws-lb">수업명</span><input type="text" id="ws-cls" class="lp-input" placeholder="화학이랑 놀자 (없으면 비워 두세요)" oninput="wsSet({ cls: this.value })"></div>
         <div class="ws-row"><span class="ws-lb">학교명</span><input type="text" id="ws-school" class="lp-input" placeholder="○○고등학교" oninput="wsSet({ school: this.value })"></div>
         <div class="ws-row" style="align-items:flex-start;"><span class="ws-lb" style="padding-top:4px;">아이콘</span><div id="ws-icons"></div></div>
       </div>
-      <div class="nt-box" id="ws-outline-box">
-        <div class="nt-title"><span class="fm-tt"><b class="fm-step opt">3</b>📝 본문 제목 뼈대</span> <span class="nt-muted">비워도 돼요 · <a href="#" id="ws-ol-mode" onclick="wsOlMode(); return false;"></a></span></div>
+      <div class="nt-box dz-p" id="ws-outline-box">
+        <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step opt">3</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-pen"/></svg>본문 제목 뼈대</span> <span class="nt-muted">비워도 돼요 · <a href="#" id="ws-ol-mode" onclick="wsOlMode(); return false;"></a></span></div>
         <div id="ws-ol-rows"></div>
         <div class="nt-row" id="ws-ol-add">더하기
           <button class="nt-chip" onclick="wsOlAdd('h1')" title="대제목: 1 ○○">1 대제목</button><button class="nt-chip" onclick="wsOlAdd('h2')" title="중제목: 1. ○○">1. 중제목</button>
@@ -4372,8 +4528,8 @@
         <div class="nt-row" id="ws-h2c"></div>
         <div class="nt-muted" id="ws-ol-help"></div>
       </div>
-      <div class="nt-box" id="ws-page-box">
-        <div class="nt-title"><span class="fm-tt"><b class="fm-step opt">4</b>📄 쪽 설정</span> <span class="nt-muted">한글의 편집 용지(F7)</span></div>
+      <div class="nt-box dz-p" id="ws-page-box">
+        <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step opt">4</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-doc"/></svg>쪽 설정</span> <span class="nt-muted">한글의 편집 용지(F7)</span></div>
         <div class="nt-row" id="ws-paper"></div>
         <div id="ws-margins" class="fm-mgrid" title="여백(mm)">
           <label>위<input type="number" class="lp-input" min="0" max="40" step="1" data-k="mT" oninput="wsOnNum(this, 0, 40)"></label>
@@ -4383,20 +4539,20 @@
         </div>
         <div class="ws-row"><span class="ws-lb" style="width:auto;">시작 쪽 번호</span><input type="number" id="ws-start" class="lp-input ws-no" min="1" max="999" step="1" data-k="start" oninput="wsOnNum(this, 1, 999)"></div>
       </div>
-      <div class="nt-box" id="ws-layout-box">
-        <div class="nt-title"><span class="fm-tt"><b class="fm-step opt">5</b>📐 배치</span></div>
+      <div class="nt-box dz-p" id="ws-layout-box">
+        <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step opt">5</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-table"/></svg>배치</span></div>
         <div class="nt-row" id="ws-colsn"></div>
         <div class="nt-row" id="ws-note"></div>
         <div class="nt-row" id="ws-theme"></div>
         <div class="nt-muted">NOTE 칸은 쪽마다 같은 자리에 깔리는 바탕 상자예요. 본문은 표가 아니라 글이라서 다음 쪽으로 자연스럽게 넘어가요.</div>
       </div>
-      <div class="nt-box" id="ws-font-box">
-        <div class="nt-title"><span class="fm-tt"><b class="fm-step opt">6</b>🔤 글꼴·글씨 크기</span> <span class="nt-muted">학교 PC에 있는 글꼴</span></div>
+      <div class="nt-box dz-p" id="ws-font-box">
+        <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step opt">6</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-type"/></svg>글꼴·글씨 크기</span> <span class="nt-muted">학교 PC에 있는 글꼴</span></div>
         <div class="nt-row fm-fontrow" title="위 머리 띠·아래 쪽 번호 줄(아래 '부분별로'에서 따로 고른 곳 빼고)"><span class="fm-fl">머리·꼬리</span><select id="ws-tfont" class="mini-select" onchange="wsOnFontPick('tFont', this.value)"></select></div>
         <input type="text" id="ws-tfont-custom" class="lp-input" list="fm-local-fonts" style="display:none;" placeholder="머리·꼬리 글꼴 이름 (한글 글꼴 목록에 보이는 그대로)" oninput="wsOnFontCustom('tFont', this.value)">
         <div class="nt-row fm-fontrow" title="본문 제목 뼈대·본문"><span class="fm-fl">본문</span><select id="ws-bfont" class="mini-select" onchange="wsOnFontPick('bFont', this.value)"></select><input type="number" id="ws-bsize" class="lp-input" min="8" max="14" step="0.5" title="본문 글자 크기(pt) — 제목은 이보다 크게" data-k="bSize" oninput="wsOnNum(this, 8, 14)">pt</div>
         <input type="text" id="ws-bfont-custom" class="lp-input" list="fm-local-fonts" style="display:none;" placeholder="본문 글꼴 이름 (한글 글꼴 목록에 보이는 그대로)" oninput="wsOnFontCustom('bFont', this.value)">
-        <div class="ws-fs-head"><span>본문 제목 크기 <span class="nt-muted">(pt · 안 고치면 본문 크기를 따라감)</span></span><a href="#" id="ws-fs-reset" onclick="wsFsReset(); return false;" title="본문 제목·부분별 글씨 크기를 모두 처음 크기로">↺ 처음 크기</a></div>
+        <div class="ws-fs-head"><span>본문 제목 크기 <span class="nt-muted">(pt · 안 고치면 본문 크기를 따라감)</span></span><a href="#" id="ws-fs-reset" onclick="wsFsReset(); return false;" title="본문 제목·부분별 글씨 크기를 모두 처음 크기로"><svg class="dz-i" aria-hidden="true"><use href="#dzi-refresh"/></svg>처음 크기</a></div>
         <div id="ws-hsize" class="ws-fsgrid"></div>
         <div class="ws-fs-head"><span>부분별 글씨 크기 <span class="nt-muted">(pt)</span></span></div>
         <div id="ws-fsize" class="ws-fsgrid"></div>
@@ -4404,29 +4560,29 @@
         <div class="nt-muted" id="ws-font-msg"></div>
       </div>
       </div>
-      <div class="fm-guide" id="pe-guide" style="display:none;" title="①②③ 종류를 고르고 채우면 끝. ④⑤는 필요할 때만 — 다 되면 ⬇️ 한글 파일"><b class="fm-step">1</b><b class="fm-step">2</b><b class="fm-step">3</b> 종류를 고르고 채우면 끝. <b class="fm-step opt">4</b><b class="fm-step opt">5</b>는 필요할 때만 — 다 되면 <b>⬇️ 한글 파일</b></div>
+      <div class="fm-guide" id="pe-guide" style="display:none;" title="①②③ 종류를 고르고 채우면 끝. ④⑤는 필요할 때만 — 다 되면 ⬇️ 한글 파일"><b class="fm-step">1</b><b class="fm-step">2</b><b class="fm-step">3</b> 종류를 고르고 채우면 끝. <b class="fm-step opt">4</b><b class="fm-step opt">5</b>는 필요할 때만 — 다 되면 <b><svg class="dz-i" aria-hidden="true"><use href="#dzi-down"/></svg>한글 파일</b></div>
       <div id="pe-grid" style="display:none;">
-      <div class="nt-box" id="pe-type-box">
-        <div class="nt-title"><span class="fm-tt"><b class="fm-step">1</b>📝 종류</span> <span class="nt-muted">과목에 맞게 골라요</span></div>
+      <div class="nt-box dz-p" id="pe-type-box">
+        <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step">1</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-pen"/></svg>종류</span> <span class="nt-muted">과목에 맞게 골라요</span></div>
         <div class="nt-row" id="pe-types"></div>
         <div class="nt-muted" id="pe-type-help"></div>
       </div>
-      <div class="nt-box" id="pe-head-box">
-        <div class="nt-title"><span class="fm-tt"><b class="fm-step">2</b>🏷️ 머리 표</span> <span class="nt-muted">맨 위 표 — 학생 칸은 빈칸</span></div>
+      <div class="nt-box dz-p" id="pe-head-box">
+        <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step">2</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-tag"/></svg>머리 표</span> <span class="nt-muted">맨 위 표 — 학생 칸은 빈칸</span></div>
         <div class="ws-row"><span class="ws-lb">제목</span><input type="text" id="pe-title" class="lp-input" placeholder="화학 기사 탐구(기사 1개당 2쪽 작성)" oninput="peSet({ title: this.value })"></div>
         <div class="nt-row" id="pe-who"></div>
         <div class="ws-row"><label class="pe-chk"><input type="checkbox" id="pe-topic" onchange="peSet({ topic: this.checked }, true)">둘째 줄</label><input type="text" id="pe-topic-text" class="lp-input" placeholder="주제 :" oninput="peSet({ topicText: this.value })"></div>
         <div class="nt-muted">학번·이름 칸과 둘째 줄(주제 등)은 학생이 직접 쓰는 빈칸이에요.</div>
       </div>
-      <div class="nt-box" id="pe-items-box">
-        <div class="nt-title"><span class="fm-tt"><b class="fm-step">3</b>📋 항목</span> <span class="nt-muted">항목마다 아래에 쓸 빈 줄 수</span></div>
+      <div class="nt-box dz-p" id="pe-items-box">
+        <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step">3</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-doc"/></svg>항목</span> <span class="nt-muted">항목마다 아래에 쓸 빈 줄 수</span></div>
         <div class="nt-row" id="pe-no"></div>
         <div id="pe-rows"></div>
         <div class="nt-row"><button class="nt-chip" id="pe-add" onclick="peAddRow()">＋ 항목 더하기</button><span class="nt-muted">Enter = 아래에 항목 · 여러 줄 붙여 넣으면 줄마다 항목</span></div>
         <textarea id="pe-note" class="lp-input" rows="2" placeholder="안내 글(없어도 돼요) — 머리 표 아래에 나와요&#10;예) 10월 20일까지 제출 · 사진 첨부 가능" oninput="peSet({ note: this.value })"></textarea>
       </div>
-      <div class="nt-box" id="pe-ms-box" style="display:none;">
-        <div class="nt-title"><span class="fm-tt"><b class="fm-step">3</b>✍️ 원고지</span> <span class="nt-muted">한 줄 20칸 · 100자마다 글자 수</span></div>
+      <div class="nt-box dz-p" id="pe-ms-box" style="display:none;">
+        <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step">3</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-pen"/></svg>원고지</span> <span class="nt-muted">한 줄 20칸 · 100자마다 글자 수</span></div>
         <div class="nt-row" id="pe-ms-chars"></div>
         <div class="nt-row" id="pe-ms-cell"></div>
         <div class="nt-row" id="pe-ms-gap"></div>
@@ -4435,11 +4591,11 @@
         <textarea id="pe-ms-prompt" class="lp-input" rows="3" placeholder="발문(없어도 돼요) — 머리 표 아래, 원고지 위에 나와요&#10;예) 제시문을 읽고 '공정'에 대한 자신의 생각을 800자 내외로 논술하시오." oninput="peSet({ msPrompt: this.value })"></textarea>
         <div class="nt-muted" id="pe-ms-info"></div>
       </div>
-      <div class="nt-box" id="pe-word-box" style="display:none;">
-        <div class="nt-title"><span class="fm-tt"><b class="fm-step">3</b>🔤 단어 시험</span> <span class="nt-muted">엑셀에서 붙여 넣거나 파일로</span></div>
+      <div class="nt-box dz-p" id="pe-word-box" style="display:none;">
+        <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step">3</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-type"/></svg>단어 시험</span> <span class="nt-muted">엑셀에서 붙여 넣거나 파일로</span></div>
         <div class="nt-row" id="pe-w-kind"></div>
         <div class="nt-row" id="pe-w-tools">
-          <label class="nt-chip" id="pe-w-file-btn" title="엑셀(.xlsx·.xls)·CSV 파일의 첫 칸 = 단어(문제), 둘째 칸 = 뜻(답). 번호·품사 칸이 있어도 알아서 골라요.">📂 엑셀·CSV 파일<input type="file" id="pe-w-file" accept=".xlsx,.xls,.csv,.tsv,.txt" style="display:none;" onchange="peWordFile(this.files[0]); this.value='';"></label>
+          <label class="nt-chip" id="pe-w-file-btn" title="엑셀(.xlsx·.xls)·CSV 파일의 첫 칸 = 단어(문제), 둘째 칸 = 뜻(답). 번호·품사 칸이 있어도 알아서 골라요."><svg class="dz-i" aria-hidden="true"><use href="#dzi-up"/></svg>엑셀·CSV 파일<input type="file" id="pe-w-file" accept=".xlsx,.xls,.csv,.tsv,.txt" style="display:none;" onchange="peWordFile(this.files[0]); this.value='';"></label>
           <button class="nt-chip" id="pe-w-dedupe" style="display:none;" onclick="peWordDedupe()" title="같은 단어는 처음 것만 남겨요">중복 지우기</button>
         </div>
         <textarea id="pe-w-text" class="lp-input" rows="4" spellcheck="false" oninput="peWordInput(this.value)" onkeydown="peWordTab(event)"></textarea>
@@ -4455,8 +4611,8 @@
         <div class="nt-row" id="pe-w-opts"></div>
         <textarea id="pe-w-note" class="lp-input" rows="2" oninput="peSet({ wNote: this.value })"></textarea>
       </div>
-      <div class="nt-box" id="pe-page-box">
-        <div class="nt-title"><span class="fm-tt"><b class="fm-step opt">4</b>📄 쪽 설정</span> <span class="nt-muted" id="pe-page-note">한글의 편집 용지(F7)</span></div>
+      <div class="nt-box dz-p" id="pe-page-box">
+        <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step opt">4</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-doc"/></svg>쪽 설정</span> <span class="nt-muted" id="pe-page-note">한글의 편집 용지(F7)</span></div>
         <div class="nt-row" id="pe-paper"></div>
         <div id="pe-margins" class="fm-mgrid" title="여백(mm)">
           <label>위<input type="number" class="lp-input" min="0" max="40" step="1" data-k="mT" oninput="peOnPageNum(this, 0, 40)"></label>
@@ -4465,8 +4621,8 @@
           <label>오른쪽<input type="number" class="lp-input" min="0" max="40" step="1" data-k="mR" oninput="peOnPageNum(this, 0, 40)"></label>
         </div>
       </div>
-      <div class="nt-box" id="pe-font-box">
-        <div class="nt-title"><span class="fm-tt"><b class="fm-step opt">5</b>🔤 글꼴</span> <span class="nt-muted">학교 PC에 있는 글꼴</span></div>
+      <div class="nt-box dz-p" id="pe-font-box">
+        <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step opt">5</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-type"/></svg>글꼴</span> <span class="nt-muted">학교 PC에 있는 글꼴</span></div>
         <div class="nt-row fm-fontrow" title="맨 위 머리 표"><span class="fm-fl">머리 표</span><select id="pe-tfont" class="mini-select" onchange="peOnFontPick('tFont', this.value)"></select><input type="number" id="pe-tsize" class="lp-input" min="9" max="20" step="0.5" data-k="tSize" oninput="peOnNum(this, 9, 20)">pt</div>
         <input type="text" id="pe-tfont-custom" class="lp-input" list="fm-local-fonts" style="display:none;" placeholder="머리 표 글꼴 이름 (한글 글꼴 목록에 보이는 그대로)" oninput="peOnFontCustom('tFont', this.value)">
         <div class="nt-row fm-fontrow" title="항목·안내 글"><span class="fm-fl">본문</span><select id="pe-bfont" class="mini-select" onchange="peOnFontPick('bFont', this.value)"></select><input type="number" id="pe-bsize" class="lp-input" min="8" max="16" step="0.5" data-k="bSize" oninput="peOnNum(this, 8, 16)">pt</div>
@@ -4474,38 +4630,38 @@
         <div class="nt-muted" id="pe-font-msg"></div>
       </div>
       </div>
-      <div class="fm-guide" id="an-guide" style="display:none;" title="①②만 채우면 끝. 🎨 더 꾸미기는 필요할 때만 — 다 되면 ⬇️ 한글 파일"><b class="fm-step">1</b><b class="fm-step">2</b>만 채우면 끝. <b>🎨 더 꾸미기</b>는 필요할 때만 — 다 되면 <b>⬇️ 한글 파일</b></div>
+      <div class="fm-guide" id="an-guide" style="display:none;" title="①②만 채우면 끝. 🎨 더 꾸미기는 필요할 때만 — 다 되면 ⬇️ 한글 파일"><b class="fm-step">1</b><b class="fm-step">2</b>만 채우면 끝. <b><svg class="dz-i" aria-hidden="true"><use href="#dzi-set"/></svg>더 꾸미기</b>는 필요할 때만 — 다 되면 <b><svg class="dz-i" aria-hidden="true"><use href="#dzi-down"/></svg>한글 파일</b></div>
       <!-- 📢 안내문: 종이와 같은 순서로 한 열(① 제목 → ② 내용 → 끝맺음). 모양·쪽·글꼴은 "🎨 더 꾸미기"로 접어 둠(10/9 사용자: 끝맺음이 스크롤 아래 숨어 있는지도 모름) -->
       <div id="an-grid" style="display:none;">
-      <div class="nt-box" id="an-title-box">
-        <div class="nt-title"><span class="fm-tt"><b class="fm-step">1</b>📢 제목</span> <span id="an-tpls" title="틀: 마우스를 올리면 미리보기에 예시가 보이고, 누르면 그 예시 제목·내용으로 바뀌어요"></span></div>
+      <div class="nt-box dz-p" id="an-title-box">
+        <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step">1</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-mega"/></svg>제목</span> <span id="an-tpls" title="틀: 마우스를 올리면 미리보기에 예시가 보이고, 누르면 그 예시 제목·내용으로 바뀌어요"></span></div>
         <div class="ws-row"><span class="ws-lb">제목</span><input type="text" id="an-title" class="lp-input" placeholder="2학기 화학Ⅱ 수행평가 안내" oninput="anSet({ title: this.value })"></div>
         <div class="ws-row"><span class="ws-lb">부제목</span><input type="text" id="an-sub" class="lp-input" placeholder="없어도 돼요 — 예) 2학년 화학Ⅱ 수강생 대상" oninput="anSet({ sub: this.value })"></div>
         <!-- 🏫 학교 머리(부광고 가정통신문 양식): 켜면 머리 그림·부서·발행일 + 맨 아래 학교장 고정 -->
-        <div class="ws-row" id="an-school-row"><label class="pe-chk" title="우리 학교 가정통신문 양식: 맨 위에 학교 머리 그림(인천광역시교육청 · 가정통신문 · 주소)이 들어가고, 그 위 칸에 부서와 발행일이 적혀요. 맨 아래는 발행일 날짜와 부광고등학교장으로 고정돼요"><input type="checkbox" id="an-school" onchange="anSet({ school: this.checked }, true)">🏫 학교 머리</label>
+        <div class="ws-row" id="an-school-row"><label class="pe-chk" title="우리 학교 가정통신문 양식: 맨 위에 학교 머리 그림(인천광역시교육청 · 가정통신문 · 주소)이 들어가고, 그 위 칸에 부서와 발행일이 적혀요. 맨 아래는 발행일 날짜와 부광고등학교장으로 고정돼요"><input type="checkbox" id="an-school" onchange="anSet({ school: this.checked }, true)"><svg class="dz-i" aria-hidden="true"><use href="#dzi-school"/></svg>학교 머리</label>
           <span class="ws-lb">부서</span><input type="text" id="an-dept" class="lp-input" placeholder="교육과정부" oninput="anSet({ dept: this.value })"><span class="ws-lb">발행일</span><input type="text" id="an-issue" class="lp-input" oninput="anSet({ issue: this.value })"></div>
         <!-- 내가 만든 안내문 보관함(서버에 같이 저장): 다 만든 글을 이름 붙여 두고, 다음에 불러와 고쳐 씀. 틀 단추처럼 올리면 미리보기, 누르면 불러오기 -->
-        <div class="ws-row" id="an-saved-row"><span class="ws-lb" title="내가 보관해 둔 안내문 — 올리면 미리보기에 보이고, 누르면 불러와 고쳐 쓸 수 있어요(제목·내용·끝맺음·모양·글꼴·쪽 설정이 함께)">내 안내문</span><span id="an-saved"></span><button class="nt-chip" id="an-save-btn" onclick="anSaveDoc()" title="지금 글(제목·내용·끝맺음·모양·글꼴·쪽 설정)을 이름 붙여 보관해요. 다음에 불러와 고쳐 쓸 수 있어요">💾 지금 글 보관</button></div>
+        <div class="ws-row" id="an-saved-row"><span class="ws-lb" title="내가 보관해 둔 안내문 — 올리면 미리보기에 보이고, 누르면 불러와 고쳐 쓸 수 있어요(제목·내용·끝맺음·모양·글꼴·쪽 설정이 함께)">내 안내문</span><span id="an-saved"></span><button class="nt-chip" id="an-save-btn" onclick="anSaveDoc()" title="지금 글(제목·내용·끝맺음·모양·글꼴·쪽 설정)을 이름 붙여 보관해요. 다음에 불러와 고쳐 쓸 수 있어요"><svg class="dz-i" aria-hidden="true"><use href="#dzi-down"/></svg>지금 글 보관</button></div>
       </div>
-      <div class="nt-box" id="an-rows-box">
-        <div class="nt-title"><span class="fm-tt"><b class="fm-step">2</b>📝 내용</span> <span class="nt-muted">종이에 보이는 그대로 · <a href="#" onclick="anClearRows(); return false;">내용 비우기</a></span></div>
+      <div class="nt-box dz-p" id="an-rows-box">
+        <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step">2</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-pen"/></svg>내용</span> <span class="nt-muted">종이에 보이는 그대로 · <a href="#" onclick="anClearRows(); return false;">내용 비우기</a></span></div>
         <div id="an-cur"></div>
         <div id="an-rows" onclick="if (event.target === this) anUnpick()"></div>
         <div class="nt-row" id="an-add"></div>
         <div class="nt-muted" id="an-help" title="줄을 누르면 위 도구에서 그 줄의 종류·들여쓰기·정렬·순서를 바꿔요(다시 누르면 고르기 취소). 줄 오른쪽 ＋ ✕ = 아래에 더하기·지우기, ⠿ 끌기 = 순서. Enter = 줄 안 줄바꿈, Shift+Enter = 아래에 새 줄, Tab·Shift+Tab = 한 단계 안·밖, 빈 칸 Backspace = 지우기. 여러 줄을 붙여 넣으면 &quot;1.&quot; &quot;-&quot; &quot;•&quot; 같은 앞 기호를 보고 알아서 나눠요.">줄을 누르면 위 도구에서 그 줄의 종류·들여쓰기·정렬·순서를 바꿔요(다시 누르면 고르기 취소). 줄 오른쪽 ＋ ✕ = 아래에 더하기·지우기, ⠿ 끌기 = 순서. Enter = 줄 안 줄바꿈, Shift+Enter = 아래에 새 줄, Tab·Shift+Tab = 한 단계 안·밖, 빈 칸 Backspace = 지우기. 여러 줄을 붙여 넣으면 "1." "-" "•" 같은 앞 기호를 보고 알아서 나눠요.</div>
         <div id="an-end-box">
-          <div class="nt-title"><span class="fm-tt">✍️ 끝맺음</span> <span class="nt-muted">종이 맨 아래 날짜·보내는 사람</span></div>
-          <div class="nt-muted" id="an-end-fixed" style="display:none;">🏫 학교 머리를 켰으니 맨 아래는 발행일 날짜 + "부 광 고 등 학 교 장"으로 고정돼요(① 발행일 칸).</div>
+          <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><svg class="dz-i" aria-hidden="true"><use href="#dzi-pen"/></svg>끝맺음</span> <span class="nt-muted">종이 맨 아래 날짜·보내는 사람</span></div>
+          <div class="nt-muted" id="an-end-fixed" style="display:none;"><svg class="dz-i" aria-hidden="true"><use href="#dzi-school"/></svg>학교 머리를 켰으니 맨 아래는 발행일 날짜 + "부 광 고 등 학 교 장"으로 고정돼요(① 발행일 칸).</div>
           <div class="ws-row an-end-row"><label class="pe-chk"><input type="checkbox" id="an-end" onchange="anSet({ end: this.checked }, true)">넣기</label><span class="nt-row" id="an-end-align" style="gap:4px;"></span>
             <span class="ws-lb">날짜</span><input type="text" id="an-end-date" class="lp-input" oninput="anSet({ endDate: this.value })">
             <span class="ws-lb">보낸 이</span><input type="text" id="an-end-from" class="lp-input" placeholder="○○고등학교장 · 2학년 담임 ○○○" oninput="anSet({ endFrom: this.value })"></div>
         </div>
       </div>
       <details id="an-more" ontoggle="anMoreToggle(this)">
-        <summary title="제목 꾸미기·번호 모양·기호·줄 간격·쪽 설정·글꼴 — 처음엔 안 건드려도 돼요"><span class="fm-tt">🎨 더 꾸미기</span> <span class="nt-muted">모양 · 쪽 설정 · 글꼴 — 처음엔 안 건드려도 돼요</span></summary>
+        <summary title="제목 꾸미기·번호 모양·기호·줄 간격·쪽 설정·글꼴 — 처음엔 안 건드려도 돼요"><span class="fm-tt"><svg class="dz-i" aria-hidden="true"><use href="#dzi-set"/></svg>더 꾸미기</span> <span class="nt-muted">모양 · 쪽 설정 · 글꼴 — 처음엔 안 건드려도 돼요</span></summary>
         <div id="an-more-grid">
-      <div class="nt-box" id="an-look-box">
-        <div class="nt-title"><span class="fm-tt"><b class="fm-step opt">3</b>🎨 모양</span> <span class="nt-muted">번호·기호·제목 꾸미기</span></div>
+      <div class="nt-box dz-p" id="an-look-box">
+        <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step opt">3</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-set"/></svg>모양</span> <span class="nt-muted">번호·기호·제목 꾸미기</span></div>
         <div class="nt-row" id="an-deco"></div>
         <div class="nt-row" id="an-talign"></div>
         <div class="nt-row" id="an-n1"></div>
@@ -4517,8 +4673,8 @@
         <div class="nt-row" id="an-step"></div>
         <div class="nt-row" id="an-hang"></div>
       </div>
-      <div class="nt-box" id="an-page-box">
-        <div class="nt-title"><span class="fm-tt"><b class="fm-step opt">4</b>📄 쪽 설정</span> <span class="nt-muted">한글의 편집 용지(F7)</span></div>
+      <div class="nt-box dz-p" id="an-page-box">
+        <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step opt">4</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-doc"/></svg>쪽 설정</span> <span class="nt-muted">한글의 편집 용지(F7)</span></div>
         <div class="nt-row" id="an-paper"></div>
         <div id="an-margins" class="fm-mgrid" title="여백(mm)">
           <label>위<input type="number" class="lp-input" min="0" max="40" step="1" data-k="mT" oninput="anOnNum(this, 0, 40)"></label>
@@ -4527,8 +4683,8 @@
           <label>오른쪽<input type="number" class="lp-input" min="0" max="40" step="1" data-k="mR" oninput="anOnNum(this, 0, 40)"></label>
         </div>
       </div>
-      <div class="nt-box" id="an-font-box">
-        <div class="nt-title"><span class="fm-tt"><b class="fm-step opt">5</b>🔤 글꼴</span> <span class="nt-muted">학교 PC에 있는 글꼴</span></div>
+      <div class="nt-box dz-p" id="an-font-box">
+        <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step opt">5</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-type"/></svg>글꼴</span> <span class="nt-muted">학교 PC에 있는 글꼴</span></div>
         <div class="nt-row fm-fontrow" title="맨 위 제목"><span class="fm-fl">제목</span><select id="an-tfont" class="mini-select" onchange="anOnFontPick('tFont', this.value)"></select><input type="number" id="an-tsize" class="lp-input" min="12" max="40" step="1" data-k="tSize" oninput="anOnNum(this, 12, 40)">pt</div>
         <input type="text" id="an-tfont-custom" class="lp-input" list="fm-local-fonts" style="display:none;" placeholder="제목 글꼴 이름 (한글 글꼴 목록에 보이는 그대로)" oninput="anOnFontCustom('tFont', this.value)">
         <div class="nt-row fm-fontrow" title="부제목·내용·표·끝맺음"><span class="fm-fl">본문</span><select id="an-bfont" class="mini-select" onchange="anOnFontPick('bFont', this.value)"></select><input type="number" id="an-bsize" class="lp-input" min="9" max="18" step="0.5" data-k="bSize" oninput="anOnNum(this, 9, 18)">pt</div>
@@ -4542,8 +4698,8 @@
       <div class="fm-guide" id="bs-guide" style="display:none;"></div>
       <div id="bs-grid" style="display:none;">
       <div class="bs-col">
-      <div class="nt-box" id="bs-mode-box">
-        <div class="nt-title"><span class="fm-tt"><b class="fm-step">1</b>🔔 시정표</span> <span class="nt-muted">평상시·단축 수업·시험 기간은 따로 기억해요</span></div>
+      <div class="nt-box dz-p" id="bs-mode-box">
+        <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step">1</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-bell"/></svg>시정표</span> <span class="nt-muted">평상시·단축 수업·시험 기간은 따로 기억해요</span></div>
         <div class="nt-row" id="bs-modes"></div>
         <div class="nt-muted" id="bs-mode-help"></div>
         <div class="ws-row" id="bs-title-row"><span class="ws-lb">제목</span><input type="text" id="bs-title" class="lp-input" placeholder="부광고등학교 시정표" oninput="bsSetText('title', this.value)"></div>
@@ -4554,8 +4710,8 @@
           <div class="ws-row"><span class="ws-lb">학교 번호</span><input type="text" id="bs-mc-no" class="lp-input" inputmode="numeric" maxlength="8" oninput="bsMcText('schoolNo', this.value)" title="비우면 🎫 수험표의 학교 번호를 써요"><label class="pe-chk"><input type="checkbox" id="bs-mc-showno" onchange="bsMcShowNo(this.checked)">제목 옆에 표시</label></div>
         </div>
       </div>
-      <div class="nt-box" id="bs-rows-box">
-        <div class="nt-title"><span class="fm-tt"><b class="fm-step">2</b>⏰ 시간</span> <span id="bs-tools"></span></div>
+      <div class="nt-box dz-p" id="bs-rows-box">
+        <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step">2</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-clock"/></svg>시간</span> <span id="bs-tools"></span></div>
         <div class="nt-row" id="bs-np"></div>
         <div class="nt-row" id="bs-calc"></div>
         <div id="bs-rows"></div>
@@ -4563,29 +4719,29 @@
         <div class="nt-muted" id="bs-info"></div>
       </div>
       <!-- 📝 시험 기간: ② 본령 시간(예비령·준비령은 저절로) ④ 넣을 쪽·글씨·종이 / 오른쪽 ③ 일차별 과목 -->
-      <div class="nt-box" id="bs-ex-bell-box" style="display:none;">
-        <div class="nt-title"><span class="fm-tt"><b class="fm-step">2</b>⏰ 시험 시간</span> <span class="nt-muted">본령만 적으면 예비령·준비령은 저절로</span></div>
+      <div class="nt-box dz-p" id="bs-ex-bell-box" style="display:none;">
+        <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step">2</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-clock"/></svg>시험 시간</span> <span class="nt-muted">본령만 적으면 예비령·준비령은 저절로</span></div>
         <div class="nt-row" id="bs-ex-np"></div>
         <div class="nt-row" id="bs-ex-pre"></div>
         <div id="bs-ex-periods"></div>
       </div>
       <!-- 🎯 학력평가: ② 시험 시간 — 기본값(올해·내년) · 예비령 · 교시 수 · 교시마다 과목 줄(과목 | 시작 ∼ 끝) -->
-      <div class="nt-box" id="bs-mc-box" style="display:none;">
-        <div class="nt-title"><span class="fm-tt"><b class="fm-step">2</b>⏰ 시험 시간</span> <span class="nt-muted">본령만 적으면 예비령·총시간은 저절로</span></div>
+      <div class="nt-box dz-p" id="bs-mc-box" style="display:none;">
+        <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step">2</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-clock"/></svg>시험 시간</span> <span class="nt-muted">본령만 적으면 예비령·총시간은 저절로</span></div>
         <div class="nt-row" id="bs-mc-presets"></div>
         <div class="nt-row" id="bs-mc-pre"></div>
         <div id="bs-mc-rows"></div>
         <div class="nt-muted">한 교시에 과목이 여럿이면 ＋ 과목 · 이름을 <b>탐구/1선택</b>처럼 적으면 "탐구"가 묶음 칸이 돼요</div>
       </div>
       <!-- 📚 정시반 모의고사: ② 시간 — 준비령 · 머리 글 · 줄(교시 | 과목 | 시작 ∼ 끝), 줄 더하기(교시·점심시간·쉬는 줄) -->
-      <div class="nt-box" id="bs-js-box" style="display:none;">
-        <div class="nt-title"><span class="fm-tt"><b class="fm-step">2</b>⏰ 시간</span> <span class="nt-muted">본령만 적으면 준비 시각은 저절로 · 시작 시각 순</span></div>
+      <div class="nt-box dz-p" id="bs-js-box" style="display:none;">
+        <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step">2</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-clock"/></svg>시간</span> <span class="nt-muted">본령만 적으면 준비 시각은 저절로 · 시작 시각 순</span></div>
         <div class="nt-row" id="bs-js-ready"></div>
         <div id="bs-js-rows"></div>
         <div class="nt-row" id="bs-js-add"></div>
       </div>
-      <div class="nt-box" id="bs-ex-opt-box" style="display:none;">
-        <div class="nt-title"><span class="fm-tt"><b class="fm-step opt" id="bs-ex-opt-step">4</b>🔤 글씨·종이</span> <span class="nt-muted">글씨 크기 · 글꼴 · 용지 · 여백</span></div>
+      <div class="nt-box dz-p" id="bs-ex-opt-box" style="display:none;">
+        <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step opt" id="bs-ex-opt-step">4</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-type"/></svg>글씨·종이</span> <span class="nt-muted">글씨 크기 · 글꼴 · 용지 · 여백</span></div>
         <div class="nt-row" id="bs-ex-pages"></div>
         <div class="nt-row bs-szrow"><span class="bs-szl">글씨</span><button class="nt-chip" id="bs-ex-smaller" onclick="bsExScale(-1)" title="글씨를 모두 5% 작게">A−</button><b class="bs-szv" id="bs-ex-scale"></b><button class="nt-chip" id="bs-ex-bigger" onclick="bsExScale(1)" title="글씨를 모두 5% 크게">A+</button><span class="nt-muted">100% = 칸에 들어가는 가장 큰 글씨</span></div>
         <div class="nt-row fm-fontrow" title="모든 글씨"><span class="fm-fl">글꼴</span><select id="bs-ex-font" class="mini-select" onchange="bsExFontPick(this.value)"></select></div>
@@ -4595,24 +4751,24 @@
       </div>
       </div>
       <div class="bs-col">
-      <div class="nt-box" id="bs-ex-days-box" style="display:none;">
-        <div class="nt-title"><span class="fm-tt"><b class="fm-step">3</b>📅 일차별 시간표</span> <span class="nt-muted">하루 한 장 · 두 과목은 ＋</span></div>
+      <div class="nt-box dz-p" id="bs-ex-days-box" style="display:none;">
+        <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step">3</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-cal"/></svg>일차별 시간표</span> <span class="nt-muted">하루 한 장 · 두 과목은 ＋</span></div>
         <div class="ws-row"><span class="ws-lb">시험명</span><input type="text" id="bs-ex-name" class="lp-input" placeholder="1차시험" oninput="bsSetText('name', this.value)" title="제목이 &quot;1차시험 1일차 시간표&quot;처럼 나와요"></div>
         <div id="bs-ex-days"></div>
         <div class="nt-row"><button class="nt-chip" id="bs-ex-add-day" onclick="bsExAddDay()" title="다음 일차(날짜는 앞 일차 다음 평일)">＋ 일차 더하기</button></div>
       </div>
       <!-- 📚 정시반 모의고사: ③ 표 아래 안내 글(줄마다 빨강) -->
-      <div class="nt-box" id="bs-js-note-box" style="display:none;">
-        <div class="nt-title"><span class="fm-tt"><b class="fm-step">3</b>📢 표 아래 안내 글</span> <span class="nt-muted">없어도 돼요 · 줄마다 빨강</span></div>
+      <div class="nt-box dz-p" id="bs-js-note-box" style="display:none;">
+        <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step">3</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-mega"/></svg>표 아래 안내 글</span> <span class="nt-muted">없어도 돼요 · 줄마다 빨강</span></div>
         <div id="bs-js-notes"></div>
         <div class="nt-row"><button class="nt-chip" id="bs-js-note-add" onclick="bsJsNoteAdd()">＋ 줄 더하기</button></div>
       </div>
-      <div class="nt-box" id="bs-design-box">
-        <div class="nt-title"><span class="fm-tt"><b class="fm-step opt">3</b>🎨 디자인</span> <span class="nt-muted">마음에 드는 것을 하나 골라요</span></div>
+      <div class="nt-box dz-p" id="bs-design-box">
+        <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step opt">3</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-set"/></svg>디자인</span> <span class="nt-muted">마음에 드는 것을 하나 골라요</span></div>
         <div class="bs-designs" id="bs-designs"></div>
       </div>
-      <div class="nt-box" id="bs-font-box">
-        <div class="nt-title"><span class="fm-tt"><b class="fm-step opt">4</b>🔤 글씨·종이</span> <span class="nt-muted">필요할 때만</span></div>
+      <div class="nt-box dz-p" id="bs-font-box">
+        <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step opt">4</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-type"/></svg>글씨·종이</span> <span class="nt-muted">필요할 때만</span></div>
         <div class="nt-row bs-szrow"><span class="bs-szl">제목 글씨</span><button class="nt-chip" id="bs-t-smaller" onclick="bsSizeAll(-1, 't')" title="제목 1pt 작게">A−</button><b class="bs-szv" id="bs-t-now"></b><button class="nt-chip" id="bs-t-bigger" onclick="bsSizeAll(1, 't')" title="제목 1pt 크게">A+</button></div>
         <div class="nt-row bs-szrow"><span class="bs-szl">시간 글씨</span><button class="nt-chip" id="bs-smaller" onclick="bsSizeAll(-1, 'b')" title="표 글씨(머리 줄·구분·시간·분) 1pt 작게">A−</button><b class="bs-szv" id="bs-size-now"></b><button class="nt-chip" id="bs-bigger" onclick="bsSizeAll(1, 'b')" title="표 글씨(머리 줄·구분·시간·분) 1pt 크게">A+</button><span class="nt-muted">구분·분도 같이</span></div>
         <div class="nt-row fm-fontrow" title="제목"><span class="fm-fl">제목 글꼴</span><select id="bs-tfont" class="mini-select" onchange="bsOnFontPick('tFont', this.value)"></select></div>
@@ -4646,8 +4802,8 @@
       <!-- 🏷️ 이름표(게시판·사물함·분리수거함): 양식의 둘째 탭(시정표 뒤). 위 "지금 할 일" 상자(#nt-guide) + ①~⑥ 상자(#nt-grid, 넓으면 ①은 한 줄 전체·②③④ | ⑤⑥ 두 줄). 미리보기는 공용 #fm-pages -->
       <div id="nt-guide" style="display:none;"><div id="nt-next"></div></div>
       <div id="nt-grid" style="display:none;">
-        <div class="nt-box" id="nt-mode-box">
-          <div class="nt-title"><span><span class="nt-no">①</span> 🏷️ 무엇을 만들지</span><span class="nt-st" id="nt-st-1"></span></div>
+        <div class="nt-box dz-p" id="nt-mode-box">
+          <div class="nt-title dz-pt"><span class="dz-tt"><span class="nt-no">①</span> <svg class="dz-i" aria-hidden="true"><use href="#dzi-tag"/></svg>무엇을 만들지</span><span class="nt-st" id="nt-st-1"></span></div>
           <div class="tab-switch" id="nt-mode-switch" style="align-self:flex-start;">
             <button class="tab-btn active" data-mode="board" onclick="ntSetMode('board')">게시판</button>
             <button class="tab-btn" data-mode="locker" onclick="ntSetMode('locker')">사물함</button>
@@ -4656,21 +4812,21 @@
           <div class="nt-muted">게시판·교실 문에 붙이는 큰 글씨 이름표 / 반 학생 전원의 사물함 이름표 / 분리수거함 이름표 — 세 가지는 내용·크기·글자 설정을 따로 기억해요.</div>
         </div>
         <div class="nt-col" id="nt-col-1">
-         <div class="nt-box" id="nt-board-box">
-           <div class="nt-title"><span><span class="nt-no">②</span> ✏️ 내용 <span class="nt-muted">한 줄에 하나 · 개수 제한 없음</span></span><span class="nt-st nt-st-2"></span></div>
+         <div class="nt-box dz-p" id="nt-board-box">
+           <div class="nt-title dz-pt"><span class="dz-tt"><span class="nt-no">②</span> <svg class="dz-i" aria-hidden="true"><use href="#dzi-edit"/></svg>내용 <span class="nt-muted">한 줄에 하나 · 개수 제한 없음</span></span><span class="nt-st nt-st-2"></span></div>
            <textarea id="nt-text" class="lp-input" placeholder="예)&#10;월간 일정표&#10;오늘의 메뉴&#10;수능 D-Day&#10;시간표 변경 / TIMETABLE" oninput="ntOnText()"></textarea>
            <div class="nt-muted">작은 글씨(부제)를 붙이려면 <b>/</b> 뒤에 적으세요. 예) <b>월간 일정표 / MONTHLY PLAN</b></div>
          </div>
 
-         <div class="nt-box" id="nt-rc-box" style="display:none;">
-           <div class="nt-title"><span><span class="nt-no">②</span> ♻️ 분리수거 종류 <span class="nt-muted">체크한 것만 만들어요</span></span><span class="nt-st nt-st-2"></span></div>
+         <div class="nt-box dz-p" id="nt-rc-box" style="display:none;">
+           <div class="nt-title dz-pt"><span class="dz-tt"><span class="nt-no">②</span> <svg class="dz-i" aria-hidden="true"><use href="#dzi-refresh"/></svg>분리수거 종류 <span class="nt-muted">체크한 것만 만들어요</span></span><span class="nt-st nt-st-2"></span></div>
            <div id="nt-rc-list"></div>
            <textarea id="nt-rc-text" class="lp-input" style="min-height:52px; resize:vertical;" placeholder="직접 더하기 (한 줄에 하나) 예) 건전지" oninput="ntOnRcText()"></textarea>
            <label class="nt-row" style="cursor:pointer;"><input type="checkbox" id="nt-rc-eng" onchange="ntSet({ rcEng: this.checked }); ntRender();"> 영어 이름 함께 쓰기 (PLASTIC, PAPER …)</label>
          </div>
 
-         <div class="nt-box" id="nt-lk-box" style="display:none;">
-           <div class="nt-title"><span><span class="nt-no">②</span> 🔐 사물함 이름표 <span class="nt-muted">명렬표에서 반 학생 전원을 가져와요</span></span><span class="nt-st nt-st-2"></span></div>
+         <div class="nt-box dz-p" id="nt-lk-box" style="display:none;">
+           <div class="nt-title dz-pt"><span class="dz-tt"><span class="nt-no">②</span> <svg class="dz-i" aria-hidden="true"><use href="#dzi-lock"/></svg>사물함 이름표 <span class="nt-muted">명렬표에서 반 학생 전원을 가져와요</span></span><span class="nt-st nt-st-2"></span></div>
            <div class="nt-row">
              <select id="nt-lk-grade" class="mini-select" style="width:74px;" onchange="ntOnLkClass('grade')"></select>
              <select id="nt-lk-class" class="mini-select" style="width:64px;" onchange="ntOnLkClass('class')"></select>
@@ -4679,8 +4835,8 @@
            <div class="nt-row" id="nt-lk-fmt"></div>
          </div>
 
-         <div class="nt-box" id="nt-size-box">
-           <div class="nt-title"><span><span class="nt-no">③</span> 📏 크기</span><span class="nt-muted" id="nt-fit-info"></span><span class="nt-st" id="nt-st-3"></span></div>
+         <div class="nt-box dz-p" id="nt-size-box">
+           <div class="nt-title dz-pt"><span class="dz-tt"><span class="nt-no">③</span> <svg class="dz-i" aria-hidden="true"><use href="#dzi-menu"/></svg>크기</span><span class="nt-muted" id="nt-fit-info"></span><span class="nt-st" id="nt-st-3"></span></div>
            <div class="nt-row">
              가로 <input type="number" id="nt-w" class="lp-input" min="2" max="28.1" step="0.1" oninput="ntOnSize()"> cm
              × 세로 <input type="number" id="nt-h" class="lp-input" min="1" max="28.1" step="0.1" oninput="ntOnSize()"> cm
@@ -4688,8 +4844,8 @@
            <div class="nt-row" id="nt-presets"></div>
          </div>
 
-         <div class="nt-box" id="nt-copies-box">
-           <div class="nt-title"><span><span class="nt-no">④</span> 📄 장수 · 글자 크기</span><span class="nt-st" id="nt-st-4"></span></div>
+         <div class="nt-box dz-p" id="nt-copies-box">
+           <div class="nt-title dz-pt"><span class="dz-tt"><span class="nt-no">④</span> <svg class="dz-i" aria-hidden="true"><use href="#dzi-doc"/></svg>장수 · 글자 크기</span><span class="nt-st" id="nt-st-4"></span></div>
            <div class="nt-row" style="justify-content:space-between;">
              <span>같은 이름표를 <input type="number" id="nt-copies" class="lp-input" min="1" max="50" step="1" style="width:56px;" oninput="ntOnCopies()"> 장씩</span>
              <label style="cursor:pointer; display:flex; align-items:center; gap:4px;"><input type="checkbox" id="nt-same" onchange="ntSetM('same', this.checked); ntRender();"> 글자 크기 모두 같게</label>
@@ -4698,14 +4854,14 @@
 
         </div>
         <div class="nt-col" id="nt-col-2">
-         <div class="nt-box" id="nt-font-box">
-           <div class="nt-title"><span><span class="nt-no">⑤</span> 🔤 글꼴</span><span class="nt-st" id="nt-st-5"></span></div>
+         <div class="nt-box dz-p" id="nt-font-box">
+           <div class="nt-title dz-pt"><span class="dz-tt"><span class="nt-no">⑤</span> <svg class="dz-i" aria-hidden="true"><use href="#dzi-type"/></svg>글꼴</span><span class="nt-st" id="nt-st-5"></span></div>
            <button type="button" id="nt-font-btn" onclick="ntToggleFontMenu()" title="글꼴 고르기"></button>
            <div id="nt-font-menu" style="display:none;"></div>
            <div id="nt-custom-row" style="display:none; flex-direction:column; gap:6px;">
              <div class="nt-row">
                <input type="text" id="nt-custom" class="lp-input" style="flex:1; min-width:150px;" list="nt-local-fonts" placeholder="PC에 설치된 글꼴 이름 (예: 맑은 고딕)" oninput="ntOnCustomFont()">
-               <button class="top-btn" style="font-size:11px; padding:5px 8px;" onclick="ntLoadLocalFonts()" title="이 PC에 설치된 글꼴 목록을 불러와 고를 수 있게 합니다">💻 내 PC 글꼴 목록</button>
+               <button class="top-btn" style="font-size:11px; padding:5px 8px;" onclick="ntLoadLocalFonts()" title="이 PC에 설치된 글꼴 목록을 불러와 고를 수 있게 합니다"><svg class="dz-i" aria-hidden="true"><use href="#dzi-pc"/></svg>내 PC 글꼴 목록</button>
                <datalist id="nt-local-fonts"></datalist>
              </div>
              <div class="nt-muted" id="nt-custom-msg">이 PC에 설치된 글꼴을 그대로 써요(인터넷으로 받는 것 없음). 다른 PC에 그 글꼴이 없으면 기본 글꼴로 나와요.</div>
@@ -4719,8 +4875,8 @@
            <div class="nt-row">자간 <input type="range" id="nt-ls" min="0" max="60" step="2" style="flex:1;" oninput="ntSetM('ls', parseInt(this.value)); ntRender();"> <span id="nt-ls-val" class="nt-muted" style="width:34px; text-align:right;"></span></div>
          </div>
 
-         <div class="nt-box" id="nt-design-box">
-           <div class="nt-title"><span><span class="nt-no">⑥</span> 🎨 디자인 · 색</span><span class="nt-st" id="nt-st-6"></span></div>
+         <div class="nt-box dz-p" id="nt-design-box">
+           <div class="nt-title dz-pt"><span class="dz-tt"><span class="nt-no">⑥</span> <svg class="dz-i" aria-hidden="true"><use href="#dzi-set"/></svg>디자인 · 색</span><span class="nt-st" id="nt-st-6"></span></div>
            <div id="nt-styles"></div>
            <div class="nt-row">모서리
              <span class="top-btn-cluster" id="nt-radius" style="display:inline-flex;">
@@ -4736,16 +4892,16 @@
       </div>
       <!-- 🎫 수험표·가채점표(관리자만, 10/6): 모의고사 때 학생에게 주는 수험표(앞면) + 가채점표(뒷면), A4 한 장에 4명, 양면 인쇄.
            명단·사진은 서버에 안 올리고 이 컴퓨터(브라우저 IndexedDB)에만 — ⑤ 백업 파일(JSON, 사진 포함)로 USB 등에 보관. 미리보기는 공용 #fm-pages -->
-      <div class="fm-guide" id="et-guide" style="display:none;" title="①③④ 차례로 채우면 끝. ②는 수능과 같으면 그대로 — 다 되면 🖨️ 인쇄/PDF를 양면(긴 쪽 넘김)으로"><b class="fm-step">1</b><b class="fm-step">3</b><b class="fm-step">4</b> 차례로 채우면 끝. <b class="fm-step opt">2</b>는 수능과 같으면 그대로 — 다 되면 <b>🖨️ 인쇄/PDF</b>를 양면(긴 쪽 넘김)으로</div>
+      <div class="fm-guide" id="et-guide" style="display:none;" title="①③④ 차례로 채우면 끝. ②는 수능과 같으면 그대로 — 다 되면 🖨️ 인쇄/PDF를 양면(긴 쪽 넘김)으로"><b class="fm-step">1</b><b class="fm-step">3</b><b class="fm-step">4</b> 차례로 채우면 끝. <b class="fm-step opt">2</b>는 수능과 같으면 그대로 — 다 되면 <b><svg class="dz-i" aria-hidden="true"><use href="#dzi-print"/></svg>인쇄/PDF</b>를 양면(긴 쪽 넘김)으로</div>
       <div id="et-grid" style="display:none;">
-        <div class="nt-box" id="et-exam-box">
-          <div class="nt-title"><span class="fm-tt"><b class="fm-step">1</b>📝 시험 정보</span> <span class="nt-muted">수험표·가채점표 머리에 들어가요</span></div>
+        <div class="nt-box dz-p" id="et-exam-box">
+          <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step">1</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-pen"/></svg>시험 정보</span> <span class="nt-muted">수험표·가채점표 머리에 들어가요</span></div>
           <div class="et-frow"><span class="ws-lb">학년도</span><input type="text" class="lp-input et-cfg" data-k="year" style="width:64px;" placeholder="2026" inputmode="numeric"><span class="ws-lb" style="width:auto;">시험명</span><input type="text" class="lp-input et-cfg" data-k="exam" placeholder="7월 전국연합학력평가" style="flex:1; min-width:120px;"></div>
           <div class="et-frow"><span class="ws-lb">학교</span><input type="text" class="lp-input et-cfg" data-k="school" placeholder="부광고등학교" style="flex:1; min-width:100px;"><span class="ws-lb" style="width:auto;">학교번호</span><input type="text" class="lp-input et-cfg" data-k="schoolNo" style="width:70px;" placeholder="14115" inputmode="numeric"></div>
           <div class="et-frow"><span class="ws-lb">시험장소</span><input type="text" class="lp-input et-cfg" data-k="place" placeholder="부광고등학교" style="flex:1; min-width:100px;" title="수험표 오른쪽 '시험장소' 칸"></div>
           <div class="et-frow"><span class="ws-lb">학년·반</span><select id="et-grade" class="mini-select et-cfg" data-k="grade" style="width:70px;"></select><select id="et-cls" class="mini-select et-cfg" data-k="cls" style="width:64px;"></select><span class="nt-muted">학번은 학년·반·번호로 만들어요(3학년 1반 4번 → 30104)</span></div>
           <div id="et-shift-box" class="et-shift-sec"> <!-- ① 칸 아래 빈 자리에(사용자 10/7 — 따로 칸을 두면 세로 스크롤만 늘어서) -->
-            <div class="nt-title"><span class="fm-tt">🖨️ 뒷면 위치 맞추기</span> <span class="nt-muted">이 컴퓨터(프린터)에만 기억 · 0.1mm씩</span></div>
+            <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><svg class="dz-i" aria-hidden="true"><use href="#dzi-print"/></svg>뒷면 위치 맞추기</span> <span class="nt-muted">이 컴퓨터(프린터)에만 기억 · 0.1mm씩</span></div>
             <div class="et-frow"><span class="ws-lb">위·아래</span>
               <button class="nt-chip" onclick="etShiftBy(0, -0.1)" title="뒷면을 0.1mm 위로">▲ 올리기</button>
               <button class="nt-chip" onclick="etShiftBy(0, 0.1)" title="뒷면을 0.1mm 아래로">▼ 내리기</button>
@@ -4754,29 +4910,29 @@
               <button class="nt-chip" onclick="etShiftBy(-0.1, 0)" title="앞에서 비춰 볼 때 뒷면을 0.1mm 왼쪽으로">◀ 왼쪽으로</button>
               <button class="nt-chip" onclick="etShiftBy(0.1, 0)" title="앞에서 비춰 볼 때 뒷면을 0.1mm 오른쪽으로">▶ 오른쪽으로</button>
               <span class="et-shift-val" id="et-shift-x"></span></div>
-            <div class="nt-row"><button class="nt-chip" id="et-shift-reset" onclick="etShiftReset()">↺ 처음대로(0)</button></div>
+            <div class="nt-row"><button class="nt-chip" id="et-shift-reset" onclick="etShiftReset()"><svg class="dz-i" aria-hidden="true"><use href="#dzi-refresh"/></svg>처음대로(0)</button></div>
             <div class="nt-muted">양면으로 한 장 뽑아 <b>앞면에서 빛에 비춰 보고</b>, 뒷면 테두리가 앞면보다 <b>아래로 보이면 ▲ 올리기</b>, 오른쪽으로 보이면 ◀ 왼쪽으로 — 보이는 대로 누르면 돼요(좌우는 종이를 뒤집는 것까지 계산해 둠). 앞면은 그대로이고 뒷면만 옮겨져요. 프린터는 장마다 0.1mm쯤 흔들릴 수 있어요.</div>
           </div>
         </div>
-        <div class="nt-box" id="et-time-box">
-          <div class="nt-title"><span class="fm-tt"><b class="fm-step opt">2</b>⏰ 시험 시간표</span> <span class="nt-muted">수능과 같으면 그대로</span></div>
+        <div class="nt-box dz-p" id="et-time-box">
+          <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step opt">2</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-clock"/></svg>시험 시간표</span> <span class="nt-muted">수능과 같으면 그대로</span></div>
           <div class="nt-row" id="et-time-presets"></div>
           <div class="nt-row" id="et-back-row" title="뒷면 가채점표의 문항 칸 — 기본값 단추를 누르면 같이 바뀌고, 따로 고를 수도 있어요"></div>
           <table class="et-table et-times" id="et-times"></table>
           <div class="nt-row"><button class="nt-chip" id="et-time-add" onclick="etTimeAdd()" title="줄 더하기(최대 6줄 — 6줄이면 입실 안내 글은 오른쪽 아래로)">＋ 줄 더하기</button><span class="nt-muted">같은 교시를 여러 줄 적으면(4교시 한국사·탐구) 교시 칸이 합쳐져요. 최대 6줄. 국어·수학 영역엔 학생의 선택 과목이 붙어요(국어-화법과작문).</span></div>
           <textarea id="et-note" class="lp-input et-cfg" data-k="note" rows="2" spellcheck="false" title="시간표 아래 안내 글(두 줄)"></textarea>
         </div>
-        <div class="nt-box" id="et-list-box">
-          <div class="nt-title"><span class="fm-tt"><b class="fm-step">3</b>👥 학생 명단</span> <span class="nt-muted" id="et-count"></span></div>
+        <div class="nt-box dz-p" id="et-list-box">
+          <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step">3</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-user"/></svg>학생 명단</span> <span class="nt-muted" id="et-count"></span></div>
           <div class="nt-row">
-            <button class="nt-chip" id="et-roster-btn" onclick="etImportRoster()" title="관리자 명렬표에서 이 반의 번호·이름을 가져와요(이미 적은 생년월일·과목·사진은 그대로)">🏫 명렬표에서 번호·이름 가져오기</button>
+            <button class="nt-chip" id="et-roster-btn" onclick="etImportRoster()" title="관리자 명렬표에서 이 반의 번호·이름을 가져와요(이미 적은 생년월일·과목·사진은 그대로)"><svg class="dz-i" aria-hidden="true"><use href="#dzi-school"/></svg>명렬표에서 번호·이름 가져오기</button>
             <button class="nt-chip" id="et-add-btn" onclick="etAddStudent()" title="빈 줄 하나 더하기">＋ 줄 더하기</button>
             <button class="nt-chip" id="et-sort-btn" onclick="etSortStudents()" title="번호 순으로 다시 늘어놓기">↕ 번호순</button>
-            <button class="nt-chip" id="et-file-btn" onclick="document.getElementById('et-file-input').click()" title="엑셀(.xlsx·.xlsm)·CSV 파일에서 명단을 읽어요 — 예전 수험표 엑셀의 '데이터' 시트도 그대로(학년도·시험명·학교번호까지)">📂 엑셀 파일에서</button>
+            <button class="nt-chip" id="et-file-btn" onclick="document.getElementById('et-file-input').click()" title="엑셀(.xlsx·.xlsm)·CSV 파일에서 명단을 읽어요 — 예전 수험표 엑셀의 '데이터' 시트도 그대로(학년도·시험명·학교번호까지)"><svg class="dz-i" aria-hidden="true"><use href="#dzi-up"/></svg>엑셀 파일에서</button>
             <input type="file" id="et-file-input" accept=".xlsx,.xlsm,.xls,.csv" style="display:none;" onchange="etImportFile(this.files[0]); this.value='';">
           </div>
           <details id="et-paste-box">
-            <summary>📋 엑셀에서 붙여 넣기 — 번호 · 이름 · 생년월일 · 국어 · 수학 · 탐구1 · 탐구2 <span class="nt-muted">(아래 표의 칸에 바로 붙여 넣어도 돼요)</span></summary>
+            <summary><svg class="dz-i" aria-hidden="true"><use href="#dzi-doc"/></svg>엑셀에서 붙여 넣기 — 번호 · 이름 · 생년월일 · 국어 · 수학 · 탐구1 · 탐구2 <span class="nt-muted">(아래 표의 칸에 바로 붙여 넣어도 돼요)</span></summary>
             <div class="bs-more-in">
               <textarea id="et-paste" class="lp-input" rows="5" spellcheck="false" placeholder="엑셀 표를 그대로 복사해 붙여 넣어요(머리 줄은 있어도 돼요). 예)&#10;1&#9;고다윤&#9;080710&#9;화법과작문&#9;미적분&#9;생활과윤리&#9;사회문화&#10;2&#9;김민건&#9;080819&#9;화법과작문&#9;미적분&#9;생활과윤리&#9;사회문화"></textarea>
               <div class="nt-row"><button class="nt-chip" id="et-paste-btn" onclick="etApplyPaste()">명단에 넣기</button><span class="nt-muted">같은 번호가 있으면 그 줄을 고치고(사진은 그대로), 없으면 더해요. 학번(30101)·반 숫자가 있어도 알아서 읽어요.</span></div>
@@ -4787,21 +4943,21 @@
           <div id="et-table-wrap"><table class="et-table" id="et-table"></table></div>
           <div class="nt-muted" id="et-list-msg"></div>
         </div>
-        <div class="nt-box" id="et-photo-box">
-          <div class="nt-title"><span class="fm-tt"><b class="fm-step">4</b>📷 사진</span> <span class="nt-muted" id="et-photo-count"></span></div>
+        <div class="nt-box dz-p" id="et-photo-box">
+          <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step">4</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-image"/></svg>사진</span> <span class="nt-muted" id="et-photo-count"></span></div>
           <div class="nt-row">
-            <button class="nt-chip" id="et-photos-btn" onclick="document.getElementById('et-photos-input').click()" title="나이스 사진명렬표에서 일괄 내려받은 사진(jpg·png)을 한 번에 골라요">📷 사진 여러 장 올리기</button>
+            <button class="nt-chip" id="et-photos-btn" onclick="document.getElementById('et-photos-input').click()" title="나이스 사진명렬표에서 일괄 내려받은 사진(jpg·png)을 한 번에 골라요"><svg class="dz-i" aria-hidden="true"><use href="#dzi-image"/></svg>사진 여러 장 올리기</button>
             <input type="file" id="et-photos-input" accept="image/*" multiple style="display:none;" onchange="etPhotosPicked(this.files); this.value='';">
-            <button class="nt-chip" id="et-photos-clear" onclick="etClearPhotos()" title="명단은 두고 사진만 모두 지워요">🗑 사진 모두 지우기</button>
+            <button class="nt-chip" id="et-photos-clear" onclick="etClearPhotos()" title="명단은 두고 사진만 모두 지워요"><svg class="dz-i" aria-hidden="true"><use href="#dzi-trash"/></svg>사진 모두 지우기</button>
           </div>
           <div class="nt-muted">파일 이름으로 학생을 찾아요 — <b>이름(번호).jpg</b>(고다윤(1).jpg), <b>학번</b>(30101.jpg), <b>번호</b>(1.jpg), <b>이름</b>(고다윤.jpg). 표의 📷로 한 명씩 올려도 돼요. 사진은 작게 줄여(가로 360px) 이 컴퓨터에만 저장돼요.</div>
           <div class="nt-muted" id="et-photo-msg"></div>
         </div>
-        <div class="nt-box" id="et-store-box">
-          <div class="nt-title"><span class="fm-tt"><b class="fm-step opt">5</b>💾 보관</span> <span class="nt-muted">서버에 올라가지 않아요</span></div>
+        <div class="nt-box dz-p" id="et-store-box">
+          <div class="nt-title dz-pt"><span class="fm-tt dz-tt"><b class="fm-step opt">5</b><svg class="dz-i" aria-hidden="true"><use href="#dzi-down"/></svg>보관</span> <span class="nt-muted">서버에 올라가지 않아요</span></div>
           <div class="nt-row">
-            <button class="nt-chip" id="et-backup-btn" onclick="etBackupSave()" title="명단·사진·시험 정보를 파일 하나(JSON)로 — 저장할 곳(USB 등)을 고를 수 있어요">💾 백업 파일 저장</button>
-            <button class="nt-chip" id="et-restore-btn" onclick="document.getElementById('et-restore-input').click()" title="백업 파일을 불러와 지금 명단·사진을 그 내용으로 바꿔요">📂 백업 파일 불러오기</button>
+            <button class="nt-chip" id="et-backup-btn" onclick="etBackupSave()" title="명단·사진·시험 정보를 파일 하나(JSON)로 — 저장할 곳(USB 등)을 고를 수 있어요"><svg class="dz-i" aria-hidden="true"><use href="#dzi-down"/></svg>백업 파일 저장</button>
+            <button class="nt-chip" id="et-restore-btn" onclick="document.getElementById('et-restore-input').click()" title="백업 파일을 불러와 지금 명단·사진을 그 내용으로 바꿔요"><svg class="dz-i" aria-hidden="true"><use href="#dzi-up"/></svg>백업 파일 불러오기</button>
             <input type="file" id="et-restore-input" accept=".json,application/json" style="display:none;" onchange="etBackupRestore(this.files[0]); this.value='';">
           </div>
           <div class="nt-muted">이 양식의 명단·사진은 개인정보라 <b>서버(계정)에 올리지 않고 이 컴퓨터의 브라우저에만</b> 저장돼요(홈의 💾 백업에도 안 들어가요). 다른 컴퓨터에서 쓰거나 브라우저 자료가 지워질 때를 대비해 백업 파일을 USB 등에 저장해 두세요.</div>
@@ -4812,9 +4968,9 @@
     <div id="fm-right">
       <div id="fm-right-head" style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
         <div style="display:flex; align-items:center; gap:10px; flex:none;">
-          <div style="font-weight:800; font-size:13px;">🖨️ 미리보기</div>
+          <div style="font-weight:800; font-size:13px;"><svg class="dz-i" aria-hidden="true"><use href="#dzi-print"/></svg>미리보기</div>
           <div id="fm-zoom-group" style="display:flex; align-items:center; gap:6px; background:var(--tt-bg); padding:3px 10px; border-radius:20px; border:1px solid var(--border-color);" title="미리보기 확대/축소 — 화면에서 보기만 바뀌고 한글 파일·인쇄 크기는 그대로예요">
-            <span style="font-size:12px;">🔍</span>
+            <span style="font-size:12px;"><svg class="dz-i" aria-hidden="true"><use href="#dzi-search"/></svg></span>
             <button class="top-btn" style="padding:2px 8px;" onclick="fmZoomBy(-1)" title="작게">−</button>
             <span id="fm-zoom-text" style="font-size:12px; font-weight:800; min-width:38px; text-align:center; cursor:pointer;" onclick="fmZoomBy(0)" title="눌러서 폭에 맞춤(100%)">100%</span>
             <button class="top-btn" style="padding:2px 8px;" onclick="fmZoomBy(1)" title="크게">+</button>
@@ -4832,29 +4988,28 @@
 <div id="se-page" style="display:none; flex:1; min-height:0; flex-direction:column;">
   <div id="se-page-header">
     <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-      <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="goHome()">← 홈으로</button>
-      <div style="font-weight: 800; font-size: 16px; white-space:nowrap;">📝 생기부 <span id="sgb-year" style="font-size:11px; font-weight:700; color:var(--text-sub);"></span></div>
+      <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="goHome()"><svg class="dz-i" aria-hidden="true"><use href="#dzi-left"/></svg>홈으로</button>
+      <div style="font-weight: 800; font-size: 16px; white-space:nowrap;"><svg class="dz-i" aria-hidden="true"><use href="#dzi-pen"/></svg>생기부 <span id="sgb-year" style="font-size:11px; font-weight:700; color:var(--text-sub);"></span></div>
       <div class="tab-switch" id="sgb-tabs">
-        <button class="tab-btn" data-tab="check" onclick="setSgbTab('check')" title="왼쪽 문장 점검 · 오른쪽 길라잡이 찾기를 한 화면에">✍️ 문장 점검 · 🔍 길라잡이</button>
-        <button class="tab-btn" data-tab="edit" onclick="setSgbTab('edit')" title="자율·진로 활동 문장을 학생별로 모아 골라 합치고, 행발은 관찰 기록을 보며 쓰고, 바이트에 맞게 다듬는 화면">🗂 자율·진로·행발 편집기</button>
+        <button class="tab-btn" data-tab="check" onclick="setSgbTab('check')" title="왼쪽 문장 점검 · 오른쪽 길라잡이 찾기를 한 화면에"><svg class="dz-i" aria-hidden="true"><use href="#dzi-pen"/></svg>문장 점검 · 길라잡이</button>
+        <button class="tab-btn" data-tab="edit" onclick="setSgbTab('edit')" title="자율·진로 활동 문장을 학생별로 모아 골라 합치고, 행발은 관찰 기록을 보며 쓰고, 바이트에 맞게 다듬는 화면"><svg class="dz-i" aria-hidden="true"><use href="#dzi-doc"/></svg>자율·진로·행발 편집기</button>
       </div>
-      <button class="top-btn tour-btn se-only" id="se-tour-btn" style="font-size:11px; padding:4px 10px;" onclick="seOpenTour()" title="처음 사용하시나요? 눌러서 순서대로 안내받으세요">📖 설명서</button>
+      <button class="top-btn tour-btn se-only" id="se-tour-btn" style="font-size:11px; padding:4px 10px;" onclick="seOpenTour()" title="처음 사용하시나요? 눌러서 순서대로 안내받으세요"><svg class="dz-i" aria-hidden="true"><use href="#dzi-help"/></svg>설명서</button>
       <select id="se-grade" class="mini-select se-only" style="width:74px;" onchange="seOnClassChange('grade')"></select>
       <select id="se-class" class="mini-select se-only" style="width:64px;" onchange="seOnClassChange('class')"></select>
       <span id="se-limit-note" class="se-muted se-only"></span>
-      <button class="top-btn se-only" id="se-import-btn" style="font-size:11px; padding:4px 10px; cursor:pointer; margin:0;" title="📊 엑셀 내려받기로 받은 파일(자율 입력·진로 입력·행발 관찰·최종 시트)이나 예전에 쓰던 자율·진로 엑셀(데이터·최종 시트)을 가져옵니다. 이미 적힌 칸은 그대로 두고 빈 칸만 채워요." onclick="this.nextElementSibling.click()">📥 엑셀 가져오기</button><input type="file" id="se-import-input" accept=".xlsm,.xlsx" style="display:none;" onchange="seImportExcel(this.files[0]); this.value='';">
-      <button class="top-btn se-only" id="se-export-btn" style="font-size:11px; padding:4px 10px;" onclick="seExportExcel()" title="지금 반의 자율·진로 받은 내용, 행발 관찰 기록, 최종을 엑셀로 내려받습니다">📊 엑셀 내려받기</button>
-      <button class="top-btn se-only" id="se-reset-btn" style="font-size:11px; padding:4px 10px;" onclick="seResetClass()" title="지금 고른 반의 자율·진로·행발 자료를 모두 지웁니다">🗑 초기화</button>
+      <button class="top-btn se-only" id="se-import-btn" style="font-size:11px; padding:4px 10px; cursor:pointer; margin:0;" title="📊 엑셀 내려받기로 받은 파일(자율 입력·진로 입력·행발 관찰·최종 시트)이나 예전에 쓰던 자율·진로 엑셀(데이터·최종 시트)을 가져옵니다. 이미 적힌 칸은 그대로 두고 빈 칸만 채워요." onclick="this.nextElementSibling.click()"><svg class="dz-i" aria-hidden="true"><use href="#dzi-up"/></svg>엑셀 가져오기</button><input type="file" id="se-import-input" accept=".xlsm,.xlsx" style="display:none;" onchange="seImportExcel(this.files[0]); this.value='';">
+      <button class="top-btn se-only" id="se-export-btn" style="font-size:11px; padding:4px 10px;" onclick="seExportExcel()" title="지금 반의 자율·진로 받은 내용, 행발 관찰 기록, 최종을 엑셀로 내려받습니다"><svg class="dz-i" aria-hidden="true"><use href="#dzi-chart"/></svg>엑셀 내려받기</button>
+      <button class="top-btn se-only" id="se-reset-btn" style="font-size:11px; padding:4px 10px;" onclick="seResetClass()" title="지금 고른 반의 자율·진로·행발 자료를 모두 지웁니다"><svg class="dz-i" aria-hidden="true"><use href="#dzi-trash"/></svg>초기화</button>
     </div>
     <div style="display:flex; gap:6px; align-items:center;">
       <span class="sgbc-only" style="display:flex; gap:6px; align-items:center;" title="문장 점검·길라잡이 글씨 크기">
-        <button class="top-btn" style="font-size:11px; padding:4px 8px;" onclick="changeFontSize('sgb', -1)">A-</button>
-        <button class="top-btn" style="font-size:11px; padding:4px 8px;" onclick="changeFontSize('sgb', 1)">A+</button>
+        <span class="dz-fz"><button class="top-btn fz-b" title="글씨 작게" aria-label="글씨 작게" onclick="changeFontSize('sgb', -1)">−</button><span class="fz-mid" aria-hidden="true">가</span><button class="top-btn fz-b" title="글씨 크게" aria-label="글씨 크게" onclick="changeFontSize('sgb', 1)">+</button></span>
       </span>
       <div class="se-only" style="display:flex; gap:6px; align-items:center;">
       <span id="se-save-state"></span>
       <div id="se-zoom-group" title="화면 크기 — 아래 편집기 화면을 같은 비율로 키우거나 줄여요(표가 틀어지지 않아요, 내 계정에 기억)">
-        <span style="font-size:12px;">🔍</span><button class="top-btn" onclick="seZoomBy(-1)" title="작게">−</button><span id="se-zoom-text" onclick="seZoomBy(0)" title="눌러서 100%로">100%</span><button class="top-btn" onclick="seZoomBy(1)" title="크게">+</button>
+        <span style="font-size:12px;"><svg class="dz-i" aria-hidden="true"><use href="#dzi-search"/></svg></span><button class="top-btn" onclick="seZoomBy(-1)" title="작게">−</button><span id="se-zoom-text" onclick="seZoomBy(0)" title="눌러서 100%로">100%</span><button class="top-btn" onclick="seZoomBy(1)" title="크게">+</button>
       </div>
       </div>
     </div>
@@ -4868,7 +5023,7 @@
           <button class="top-btn" data-tab="edit" onclick="seSetTab('edit')">② 편집</button>
           <button class="top-btn" data-tab="final" onclick="seSetTab('final')">③ 최종</button>
         </div>
-        <span class="se-muted">🔒 <b class="school-only">내 계정에만</b><b class="lite-only">이 컴퓨터의 브라우저에만</b> 저장<span class="school-only">(다른 선생님·관리자 안 보임)</span> · 입력 중엔 화면에만 있다가 <b>칸을 벗어나면</b> 저장돼요</span>
+        <span class="se-muted"><svg class="dz-i" aria-hidden="true"><use href="#dzi-lock"/></svg><b class="school-only">내 계정에만</b><b class="lite-only">이 컴퓨터의 브라우저에만</b> 저장<span class="school-only">(다른 선생님·관리자 안 보임)</span> · 입력 중엔 화면에만 있다가 <b>칸을 벗어나면</b> 저장돼요</span>
       </div>
       <!-- 자율/진로 고르기: 세 탭 모두 이 자리에 고정(최종 탭에선 "전체"도). 옆 안내는 탭마다 바뀜. -->
       <div id="se-kind-row">
@@ -4898,8 +5053,8 @@
   </div>
   <!-- 📝 문장 점검(왼쪽) · 🔍 길라잡이(오른쪽) — 생기부 첫 탭. 학생 문장은 이 화면(브라우저) 안에서만 점검하고 저장·전송하지 않는다. -->
   <div id="sgb-view">
-    <div id="sgb-pane-check" class="sgbv-col">
-    <div class="sgbv-title">✍️ 문장 점검 <span class="se-muted">바이트·기재 불가 표현을 적는 대로 점검</span></div>
+    <div id="sgb-pane-check" class="sgbv-col dz-p">
+    <div class="sgbv-title dz-pt"><span class="dz-tt"><svg class="dz-i" aria-hidden="true"><use href="#dzi-pen"/></svg>문장 점검 </span><span class="se-muted">바이트·기재 불가 표현을 적는 대로 점검</span></div>
     <div class="top-btn-cluster" id="sgb-areas" style="margin-bottom: 8px; flex-wrap: wrap;"></div>
     <div style="flex: 1; overflow-y: auto; padding-right: 5px; min-height: 0;">
       <div id="sgb-prefix-row" style="display:none; align-items:center; gap:8px; margin-bottom:8px;">
@@ -4910,7 +5065,7 @@
       <textarea id="sgb-text" placeholder="여기에 문장을 붙여 넣거나 적으세요. 적는 대로 바로 점검해요." oninput="renderSgb()" spellcheck="false"></textarea>
       <div style="display: flex; gap: 8px; margin-top: 6px;">
         <button class="top-btn" style="flex: 1 1 0; padding:7px;" onclick="clearSgb()">지우기</button>
-        <button class="top-btn" id="sgb-copy-btn" style="flex: 1 1 0; padding:7px; font-weight:800;" onclick="copySgb()">📋 복사</button>
+        <button class="top-btn" id="sgb-copy-btn" style="flex: 1 1 0; padding:7px; font-weight:800;" onclick="copySgb()"><svg class="dz-i" aria-hidden="true"><use href="#dzi-doc"/></svg>복사</button>
       </div>
       <div class="sgb-count" id="sgb-count"></div>
       <div class="sgb-bar" id="sgb-bar"><div></div></div>
@@ -4922,8 +5077,8 @@
       자동 점검은 놓치는 것이 있을 수 있어요 — 최종 확인은 직접 해 주세요. · 쪽 번호는 「<span id="sgb-src"></span>」 기준.
     </div>
     </div>
-    <div id="sgb-pane-find" class="sgbv-col">
-      <div class="sgbv-title">🔍 길라잡이 찾기 <span class="se-muted">학교생활기록부 기재요령 찾아보기</span></div>
+    <div id="sgb-pane-find" class="sgbv-col dz-p">
+      <div class="sgbv-title dz-pt"><span class="dz-tt"><svg class="dz-i" aria-hidden="true"><use href="#dzi-search"/></svg>길라잡이 찾기 </span><span class="se-muted">학교생활기록부 기재요령 찾아보기</span></div>
       <input type="text" id="sgb-find-q" class="admin-input" placeholder="🔍 궁금한 말 (예: 자율동아리, 영문, 봉사 시간, 전학)" onfocus="sgbFindWant()" oninput="sgbGuideWanted = true; renderSgbFind()" style="margin-bottom: 8px;">
       <div style="flex: 1; overflow-y: auto; padding-right: 5px; min-height: 0;" id="sgb-find-list"></div>
       <div style="font-size: 10.5px; color: var(--text-sub); margin-top: 8px; line-height: 1.5;">
@@ -4939,17 +5094,17 @@
        🔍 화면 크기는 아래 본문(#pa-main)만 키움 — 머리까지 키우면 노트북 화면에서 머리 줄이 넘어갔음. -->
   <div id="pa-page-header">
     <div class="pa-hrow">
-      <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="goHome()">← 홈으로</button>
-      <div style="font-weight: 800; font-size: 16px;">📊 수행평가</div>
-      <button class="top-btn tour-btn" id="pa-tour-btn" style="font-size:11px; padding:4px 10px;" onclick="paOpenTour()" title="처음 사용하시나요? 예시 화면으로 순서대로 안내해요(선생님 자료는 안 바뀌어요)">📖 설명서</button>
+      <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="goHome()"><svg class="dz-i" aria-hidden="true"><use href="#dzi-left"/></svg>홈으로</button>
+      <div style="font-weight: 800; font-size: 16px;"><svg class="dz-i" aria-hidden="true"><use href="#dzi-chart"/></svg>수행평가</div>
+      <button class="top-btn tour-btn" id="pa-tour-btn" style="font-size:11px; padding:4px 10px;" onclick="paOpenTour()" title="처음 사용하시나요? 예시 화면으로 순서대로 안내해요(선생님 자료는 안 바뀌어요)"><svg class="dz-i" aria-hidden="true"><use href="#dzi-help"/></svg>설명서</button>
       <div class="pa-htools">
-      <div class="pa-backup" id="pa-backup" title="자료는 칸을 벗어날 때마다 선생님 계정에 저장돼요. 보관용으로 엑셀에 받아 두거나 다시 넣을 때 써요."><span class="pa-backup-label">💾 백업</span>
-        <button class="top-btn" id="pa-xl-import" style="cursor:pointer; margin:0;" title="📊 엑셀 내려받기로 받은 파일(또는 그 모양으로 채운 파일)을 넣어요 — 여러 파일을 한꺼번에 골라도 파일마다 과목·반을 알아서 찾아 넣어요. 이미 적힌 칸은 그대로 두고 빈 칸만 채워요." onclick="this.nextElementSibling.click()">📥 엑셀 가져오기</button><input type="file" id="pa-xl-input" accept=".xlsx" multiple style="display:none;" onchange="paXlImport(this.files); this.value='';">
-      <button class="top-btn" id="pa-xl-export" onclick="paXlOpen()" title="점수·평가내용·합계·세특을 엑셀로 내려받아요(백업·보관용) — 과목·수업반과 담을 것을 골라요(반마다 파일 하나)">📤 엑셀 내려받기</button>
+      <div class="pa-backup" id="pa-backup" title="자료는 칸을 벗어날 때마다 선생님 계정에 저장돼요. 보관용으로 엑셀에 받아 두거나 다시 넣을 때 써요."><span class="pa-backup-label"><svg class="dz-i" aria-hidden="true"><use href="#dzi-down"/></svg>백업</span>
+        <button class="top-btn" id="pa-xl-import" style="cursor:pointer; margin:0;" title="📊 엑셀 내려받기로 받은 파일(또는 그 모양으로 채운 파일)을 넣어요 — 여러 파일을 한꺼번에 골라도 파일마다 과목·반을 알아서 찾아 넣어요. 이미 적힌 칸은 그대로 두고 빈 칸만 채워요." onclick="this.nextElementSibling.click()"><svg class="dz-i" aria-hidden="true"><use href="#dzi-up"/></svg>엑셀 가져오기</button><input type="file" id="pa-xl-input" accept=".xlsx" multiple style="display:none;" onchange="paXlImport(this.files); this.value='';">
+      <button class="top-btn" id="pa-xl-export" onclick="paXlOpen()" title="점수·평가내용·합계·세특을 엑셀로 내려받아요(백업·보관용) — 과목·수업반과 담을 것을 골라요(반마다 파일 하나)"><svg class="dz-i" aria-hidden="true"><use href="#dzi-down"/></svg>엑셀 내려받기</button>
       </div>
       <span id="pa-save-state"></span>
       <div id="pa-zoom-group" title="화면 크기 — 아래 수행평가 화면을 같은 비율로 키우거나 줄여요(표가 틀어지지 않아요, 내 계정에 기억)">
-        <span style="font-size:12px;">🔍</span><button class="top-btn" onclick="paZoomBy(-1)" title="작게">−</button><span id="pa-zoom-text" onclick="paZoomBy(0)" title="눌러서 100%로">100%</span><button class="top-btn" onclick="paZoomBy(1)" title="크게">+</button>
+        <span style="font-size:12px;"><svg class="dz-i" aria-hidden="true"><use href="#dzi-search"/></svg></span><button class="top-btn" onclick="paZoomBy(-1)" title="작게">−</button><span id="pa-zoom-text" onclick="paZoomBy(0)" title="눌러서 100%로">100%</span><button class="top-btn" onclick="paZoomBy(1)" title="크게">+</button>
       </div>
       </div>
     </div>
@@ -4980,17 +5135,17 @@
 <div id="persontt-page" style="display:none; flex:1; min-height:0; flex-direction:column;">
   <div id="pt-page-header" style="display:flex; align-items:center; justify-content:space-between; padding: 14px 22px; border-bottom: 1px solid var(--border-color); flex: 0 0 auto; flex-wrap:wrap; gap:8px;">
     <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-      <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="goHome()">← 홈으로</button>
-      <div style="font-weight: 800; font-size: 16px;">🗓️ 시간표 만들기</div>
-      <button class="top-btn tour-btn" style="font-size:11px; padding:4px 10px;" onclick="ptOpenTour()" title="처음 사용하시나요? 눌러서 순서대로 안내받으세요">📖 설명서</button>
+      <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="goHome()"><svg class="dz-i" aria-hidden="true"><use href="#dzi-left"/></svg>홈으로</button>
+      <div style="font-weight: 800; font-size: 16px;"><svg class="dz-i" aria-hidden="true"><use href="#dzi-cal"/></svg>시간표 만들기</div>
+      <button class="top-btn tour-btn" style="font-size:11px; padding:4px 10px;" onclick="ptOpenTour()" title="처음 사용하시나요? 눌러서 순서대로 안내받으세요"><svg class="dz-i" aria-hidden="true"><use href="#dzi-help"/></svg>설명서</button>
       <span class="pt-hdr-no" title="1단계">①</span>
       <div class="tab-switch" id="pt-tab-switch">
-        <button class="tab-btn active" id="pt-tab-me-btn" onclick="ptSwitchTab('me')">⭐ 내 시간표</button>
-        <button class="tab-btn" id="pt-tab-student-btn" onclick="ptSwitchTab('student')">👨‍🎓 학생 시간표</button>
+        <button class="tab-btn active" id="pt-tab-me-btn" onclick="ptSwitchTab('me')"><svg class="dz-i" aria-hidden="true"><use href="#dzi-star"/></svg>내 시간표</button>
+        <button class="tab-btn" id="pt-tab-student-btn" onclick="ptSwitchTab('student')"><svg class="dz-i" aria-hidden="true"><use href="#dzi-user"/></svg>학생 시간표</button>
       </div>
     </div>
     <div id="pt-zoom-group" style="display:flex; align-items:center; gap:6px; background:var(--tt-bg); padding:5px 10px; border-radius:20px; border:1px solid var(--border-color);" title="미리보기 확대/축소">
-      <span style="font-size:12px;">🔍</span>
+      <span style="font-size:12px;"><svg class="dz-i" aria-hidden="true"><use href="#dzi-search"/></svg></span>
       <button class="top-btn" style="padding:2px 8px;" onclick="ptZoomBy(-0.1)">−</button>
       <span id="pt-zoom-text" style="font-size:12px; font-weight:800; min-width:38px; text-align:center;">100%</span>
       <button class="top-btn" style="padding:2px 8px;" onclick="ptZoomBy(0.1)">+</button>
@@ -4998,8 +5153,8 @@
     <div id="pt-header-actions" style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
       <!-- 디자인 저장/불러오기: 왼쪽 칸 맨 아래에 있으면 왼쪽에 스크롤이 생겨서 위쪽으로(좌석배치표·월간일정표처럼) -->
       <div id="pt-design-save-row" style="display:flex; gap:6px; align-items:center;">
-        <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="ptSaveSettings()" title="지금 꾸민 디자인을 파일로 저장합니다(다른 선생님과 나누기)">💾 디자인 저장</button>
-        <button class="top-btn" style="font-size:11px; padding:4px 10px; cursor:pointer; margin:0;" onclick="this.nextElementSibling.click()" title="저장해 둔 디자인 파일을 불러옵니다">📂 디자인 불러오기</button><input type="file" id="pt-import-input" accept=".json" style="display:none;" onchange="ptLoadSettings(event)">
+        <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="ptSaveSettings()" title="지금 꾸민 디자인을 파일로 저장합니다(다른 선생님과 나누기)"><svg class="dz-i" aria-hidden="true"><use href="#dzi-down"/></svg>디자인 저장</button>
+        <button class="top-btn" style="font-size:11px; padding:4px 10px; cursor:pointer; margin:0;" onclick="this.nextElementSibling.click()" title="저장해 둔 디자인 파일을 불러옵니다"><svg class="dz-i" aria-hidden="true"><use href="#dzi-up"/></svg>디자인 불러오기</button><input type="file" id="pt-import-input" accept=".json" style="display:none;" onchange="ptLoadSettings(event)">
       </div>
       <span class="pt-hdr-no" title="5단계 · 출력">⑤</span>
       <select id="pt-print-layout" class="mini-select" onchange="ptRender()">
@@ -5010,46 +5165,46 @@
         <option value="6">📄 A4 (2x3)</option>
         <option value="mobile">📱 모바일 배경화면</option>
       </select>
-      <button class="top-btn accent" id="pt-print-btn" style="font-size:11px; padding:4px 10px;" onclick="ptPrint()">🖨️ 인쇄</button>
-      <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="ptExportImage()">🖼️ 이미지</button>
-      <button class="top-btn" style="font-size:11px; padding:4px 10px;" id="pt-pdf-btn" onclick="ptExportPDF()">📄 PDF</button>
+      <button class="top-btn accent" id="pt-print-btn" style="font-size:11px; padding:4px 10px;" onclick="ptPrint()"><svg class="dz-i" aria-hidden="true"><use href="#dzi-print"/></svg>인쇄</button>
+      <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="ptExportImage()"><svg class="dz-i" aria-hidden="true"><use href="#dzi-image"/></svg>이미지</button>
+      <button class="top-btn" style="font-size:11px; padding:4px 10px;" id="pt-pdf-btn" onclick="ptExportPDF()"><svg class="dz-i" aria-hidden="true"><use href="#dzi-doc"/></svg>PDF</button>
     </div>
   </div>
 
   <div id="pt-body">
     <div id="pt-panel">
      <div id="pt-next"></div>
-      <div id="pt-student-controls" class="pt-card-box" style="display:none; flex-direction:column; gap:10px;">
-        <div class="pt-box-title pt-step"><span class="pt-no">①</span> 👨‍🎓 학생 고르기<span class="pt-st" id="pt-st-1"></span></div>
+      <div id="pt-student-controls" class="pt-card-box dz-p" style="display:none; flex-direction:column; gap:10px;">
+        <div class="pt-box-title pt-step dz-pt"><span class="dz-tt"><span class="pt-no">①</span> <svg class="dz-i" aria-hidden="true"><use href="#dzi-user"/></svg>학생 고르기</span><span class="pt-st" id="pt-st-1"></span></div>
         <div style="display:flex; gap:6px;">
           <select id="pt-student-grade" class="mini-select" style="flex:1;" onchange="ptOnGradeChange()"><option value="">학년</option></select>
           <select id="pt-student-class" class="mini-select" style="flex:1;" onchange="ptOnClassChange()"><option value="">반</option></select>
         </div>
         <div class="tab-switch" style="align-self:stretch; display:flex;">
-          <button class="tab-btn active" id="pt-scope-one-btn" style="flex:1;" onclick="ptSetScope('one')">👤 이 학생만</button>
-          <button class="tab-btn" id="pt-scope-class-btn" style="flex:1;" onclick="ptSetScope('class')">🏫 반 전체</button>
+          <button class="tab-btn active" id="pt-scope-one-btn" style="flex:1;" onclick="ptSetScope('one')"><svg class="dz-i" aria-hidden="true"><use href="#dzi-user"/></svg>이 학생만</button>
+          <button class="tab-btn" id="pt-scope-class-btn" style="flex:1;" onclick="ptSetScope('class')"><svg class="dz-i" aria-hidden="true"><use href="#dzi-school"/></svg>반 전체</button>
         </div>
         <div style="display:flex; align-items:center; gap:6px;">
-          <button class="top-btn" style="padding:2px 8px;" onclick="ptNavStudent(-1)">◀</button>
+          <button class="top-btn dz-nav" style="padding:2px 8px;" onclick="ptNavStudent(-1)" aria-label="이전"><svg class="dz-i dz-i0" aria-hidden="true"><use href="#dzi-left"/></svg></button>
           <select id="pt-student-select" class="mini-select" style="flex:1;" onchange="ptOnStudentPick()"><option value="">학생</option></select>
-          <button class="top-btn" style="padding:2px 8px;" onclick="ptNavStudent(1)">▶</button>
+          <button class="top-btn dz-nav" style="padding:2px 8px;" onclick="ptNavStudent(1)" aria-label="다음"><svg class="dz-i dz-i0" aria-hidden="true"><use href="#dzi-right"/></svg></button>
         </div>
       </div>
 
-      <div class="pt-card-box" id="pt-box-school">
-        <div class="pt-box-title pt-step"><span class="pt-no">②</span> 🏫 학교 / 학기 표시<span class="pt-st" id="pt-st-2"></span></div>
+      <div class="pt-card-box dz-p" id="pt-box-school">
+        <div class="pt-box-title pt-step dz-pt"><span class="dz-tt"><span class="pt-no">②</span> <svg class="dz-i" aria-hidden="true"><use href="#dzi-school"/></svg>학교 / 학기 표시</span><span class="pt-st" id="pt-st-2"></span></div>
         <input type="text" id="pt-cfg-school" class="mini-select" placeholder="학교명" oninput="ptRender(); ptAutoSave();">
         <input type="text" id="pt-cfg-term" class="mini-select" placeholder="학기명 (예: 2026학년도 1학기)" oninput="ptRender(); ptAutoSave();">
       </div>
 
-      <div class="pt-card-box" id="pt-box-design">
-        <div class="pt-box-title pt-step"><span class="pt-no">③</span> 🌈 과목별 색상 테마 (4종 12색)<span class="pt-st" id="pt-st-3"></span></div>
+      <div class="pt-card-box dz-p" id="pt-box-design">
+        <div class="pt-box-title pt-step dz-pt"><span class="dz-tt"><span class="pt-no">③</span> <svg class="dz-i" aria-hidden="true"><use href="#dzi-set"/></svg>과목별 색상 테마 (4종 12색)</span><span class="pt-st" id="pt-st-3"></span></div>
         <div class="pt-theme-grid" id="pt-theme-grid"></div>
         <div class="pt-box-title">표 스타일 (총 6종)</div>
         <div class="pt-style-grid" id="pt-style-grid"></div>
         <div class="pt-box-title">글꼴 (폰트)</div>
         <div class="pt-font-row">
-          <button type="button" class="pt-font-nav" onclick="ptChangeFont(-1)">◀</button>
+          <button type="button" class="pt-font-nav" onclick="ptChangeFont(-1)" aria-label="이전"><svg class="dz-i dz-i0" aria-hidden="true"><use href="#dzi-left"/></svg></button>
           <select id="pt-cfg-font" class="pt-font-select" onchange="ptUpdateVars()">
             <optgroup label="단정/깔끔 (공식용)">
               <option value="'Pretendard', sans-serif" selected>프리텐다드 (기본)</option>
@@ -5085,16 +5240,16 @@
               <option value="'Gugi', cursive">구기체</option>
             </optgroup>
           </select>
-          <button type="button" class="pt-font-nav" onclick="ptChangeFont(1)">▶</button>
+          <button type="button" class="pt-font-nav" onclick="ptChangeFont(1)" aria-label="다음"><svg class="dz-i dz-i0" aria-hidden="true"><use href="#dzi-right"/></svg></button>
         </div>
       </div>
-      <div class="pt-card-box" id="pt-box-size">
-        <div class="pt-box-title pt-step"><span class="pt-no">④</span> 📐 시간표 크기 조절 (가로/세로 비율)<span class="pt-st" id="pt-st-4"></span></div>
+      <div class="pt-card-box dz-p" id="pt-box-size">
+        <div class="pt-box-title pt-step dz-pt"><span class="dz-tt"><span class="pt-no">④</span> <svg class="dz-i" aria-hidden="true"><use href="#dzi-table"/></svg>시간표 크기 조절 (가로/세로 비율)</span><span class="pt-st" id="pt-st-4"></span></div>
           <div class="pt-slider-row"><label for="pt-sl-width">전체 너비 ↔️</label><input type="range" id="pt-sl-width" min="250" max="500" value="360" oninput="ptUpdateVars()"></div>
           <div class="pt-slider-row"><label for="pt-sl-height">전체 높이 ↕️</label><input type="range" id="pt-sl-height" min="400" max="700" value="520" oninput="ptUpdateVars()"></div>
       </div>
-      <div class="pt-card-box" id="pt-box-fsize">
-        <div class="pt-box-title pt-step">🔠 세부 글자 크기 조절 <span class="pt-opt">(④)</span></div>
+      <div class="pt-card-box dz-p" id="pt-box-fsize">
+        <div class="pt-box-title pt-step dz-pt"><span class="dz-tt"><svg class="dz-i" aria-hidden="true"><use href="#dzi-type"/></svg>세부 글자 크기 조절 </span><span class="pt-opt">(④)</span></div>
           <div class="pt-slider-row"><label for="pt-sl-title">제목 크기</label><input type="range" id="pt-sl-title" min="12" max="28" value="18" oninput="ptUpdateVars()"></div>
           <div class="pt-slider-row"><label for="pt-sl-name">이름 크기</label><input type="range" id="pt-sl-name" min="12" max="24" value="16" oninput="ptUpdateVars()"></div>
           <div class="pt-slider-row"><label for="pt-sl-sub">과목명 크기</label><input type="range" id="pt-sl-sub" min="10" max="24" value="16" oninput="ptUpdateVars()"></div>
@@ -5140,7 +5295,7 @@
 
 <div id="mobile-shell">
   <div id="m-header">
-    <div class="m-title">🏫 부광고 스마트보드</div>
+    <div class="m-title"><svg class="dz-i" aria-hidden="true"><use href="#dzi-school"/></svg>부광고 스마트보드</div>
     <div id="m-duty-alert-slot"></div>
     <div id="m-menu-wrap">
       <button id="m-menu-btn" onclick="mToggleMenu()" aria-label="메뉴">☰</button>
@@ -5652,7 +5807,7 @@
     const msSchool = document.getElementById('ms-cfg-school'); if (msSchool) msSchool.value = school;
     const msPrint = document.getElementById('ms-print-school'); if (msPrint) msPrint.innerText = school;
     const bsTitle = document.getElementById('bs-title'); if (bsTitle) bsTitle.placeholder = (school || '○○학교') + ' 시정표';
-    const sgbTab = document.querySelector('#se-page .tab-btn[data-tab="check"]'); if (sgbTab) { sgbTab.textContent = '✍️ 문장 점검'; sgbTab.title = '바이트·기재 불가 표현 점검'; }
+    const sgbTab = document.querySelector('#se-page .tab-btn[data-tab="check"]'); if (sgbTab) { dzSet(sgbTab, '✍️ 문장 점검'); sgbTab.title = '바이트·기재 불가 표현 점검'; }
     // 공용판 말투(계정·관리자) → 개인판: 마우스를 올리면 보이는 글(눈에 보이는 글은 HTML의 school-only/lite-only)
     document.querySelectorAll('[title*="내 계정에 기억"]').forEach(function(el) { el.title = el.title.replace('내 계정에 기억', '이 브라우저에 기억'); });
     const paBk = document.getElementById('pa-backup'); if (paBk) paBk.title = '자료는 칸을 벗어날 때마다 이 브라우저에 저장돼요(💾 백업 파일에도 들어가요). 수행평가만 엑셀로 받아 두거나 다시 넣을 때 써요.';
@@ -6256,7 +6411,7 @@
   // 잠시 캐시에 쥐고 있을 수 있어서, 화면에 박아 둔 BUILD_ID와 저장소의 version.txt를
   // 주기적으로 견줘서 다르면 맨 위에 새로고침 띠를 띄운다.
   // 새 판을 올릴 때는 이 값과 version.txt를 함께 tools/판올리기.py로 맞춘다.
-  var BUILD_ID = '2026-12-28.9';
+  var BUILD_ID = '2026-12-28.10';
   var UPDATE_SHOWN = false;
   var SERVER_VERSION = null;
 
@@ -8850,10 +9005,10 @@
   function updateRosterEditToggleBtn() {
     const btn = document.getElementById('roster-edit-toggle');
     if (rosterEditMode) {
-      btn.innerText = '👁 보기';
+      dzSet(btn, '👁 보기');
       btn.classList.add('accent');
     } else {
-      btn.innerText = '✏️ 수정';
+      dzSet(btn, '✏️ 수정');
       btn.classList.remove('accent');
     }
   }
@@ -9566,7 +9721,7 @@
     const done = function(msg) {
       btn.textContent = msg;
       clearTimeout(copySgb._t);
-      copySgb._t = setTimeout(function() { btn.textContent = '📋 복사'; }, 1800);
+      copySgb._t = setTimeout(function() { dzSet(btn, '📋 복사'); }, 1800);
     };
     if (!text) { done('복사할 문장이 없어요'); return; }
     let ok = false;
@@ -10285,6 +10440,14 @@
     }
   }
 
+  // 선 아이콘: dzIc('이름') = 아이콘 한 개, dzSet(단추, '✏️ 수정') = 글 앞의 그림 문자를 선 아이콘으로 바꿔 넣기
+  var DZ_EMO = { '✏️': 'edit', '👁': 'eye', '💾': 'down', '📋': 'doc', '✅': 'check', '🖨️': 'print', '📤': 'down', '📥': 'up', '📊': 'chart', '✍️': 'pen', '📂': 'up', '🗑': 'trash', '🔍': 'search' };
+  function dzIc(name) { return '<svg class="dz-i" aria-hidden="true"><use href="#dzi-' + name + '"/></svg>'; }
+  function dzSet(el, label) {
+    if (!el) return;
+    var t = String(label), sp = t.indexOf(' '), e = sp > 0 ? t.slice(0, sp) : '';
+    if (e && DZ_EMO[e]) el.innerHTML = dzIc(DZ_EMO[e]) + escapeHtmlAttr(t.slice(sp + 1)); else el.textContent = t;
+  }
   function escapeHtmlAttr(str) {
     return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
@@ -13078,9 +13241,9 @@
     btnFix.innerText = '고정석 지정 📌'; btnExc.innerText = '제외석 지정 🚫';
     document.body.classList.remove('sc-mode-exclude');
     if (mode === 'fix') {
-      btnFix.innerText = '✅ 고정 완료하기'; btnFix.classList.add('sc-active-fix');
+      dzSet(btnFix, '✅ 고정 완료하기'); btnFix.classList.add('sc-active-fix');
     } else if (mode === 'exclude') {
-      btnExc.innerText = '✅ 제외 완료하기'; btnExc.classList.add('sc-active-exc');
+      dzSet(btnExc, '✅ 제외 완료하기'); btnExc.classList.add('sc-active-exc');
       document.body.classList.add('sc-mode-exclude');
     }
     scUpdateHelpText(mode);
@@ -18498,7 +18661,7 @@
   }
   async function seObsCopy(num, btn) {
     const text = seObsText(num);
-    const done = function(msg) { btn.textContent = msg; clearTimeout(seObsCopy._t); seObsCopy._t = setTimeout(function() { const b2 = document.getElementById('se-obs-copy'); if (b2) b2.textContent = '📋 관찰 기록 복사'; }, 1800); };
+    const done = function(msg) { btn.textContent = msg; clearTimeout(seObsCopy._t); seObsCopy._t = setTimeout(function() { const b2 = document.getElementById('se-obs-copy'); if (b2) dzSet(b2, '📋 관찰 기록 복사'); }, 1800); };
     if (!text) { done('복사할 기록이 없어요'); return; }
     let ok = false;
     try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {}
@@ -18780,7 +18943,7 @@
     seRefreshStudentRow(num);
     seRenderFinCount();
     seStepsSoon();
-    if (btn) { btn.textContent = v ? '✅ 최종에 넣었어요' : '✅ 최종에서 지웠어요'; clearTimeout(sePutFinal._t); sePutFinal._t = setTimeout(function() { const b2 = document.getElementById('se-put-btn'); if (b2) b2.textContent = '📊 최종에 넣기'; }, 1800); }
+    if (btn) { dzSet(btn, v ? '✅ 최종에 넣었어요' : '✅ 최종에서 지웠어요'); clearTimeout(sePutFinal._t); sePutFinal._t = setTimeout(function() { const b2 = document.getElementById('se-put-btn'); if (b2) dzSet(b2, '📊 최종에 넣기'); }, 1800); }
   }
   function seRenderPutState() {
     const ta = document.getElementById('se-draft'), el = document.getElementById('se-put-state');
@@ -18813,7 +18976,7 @@
     const ta = document.getElementById('se-draft'), btn = document.getElementById('se-copy-btn');
     if (!ta || !btn) return;
     const text = ta.value;
-    const done = function(msg) { btn.textContent = msg; clearTimeout(seCopyDraft._t); seCopyDraft._t = setTimeout(function() { const b2 = document.getElementById('se-copy-btn'); if (b2) b2.textContent = '📋 복사'; }, 1800); };
+    const done = function(msg) { btn.textContent = msg; clearTimeout(seCopyDraft._t); seCopyDraft._t = setTimeout(function() { const b2 = document.getElementById('se-copy-btn'); if (b2) dzSet(b2, '📋 복사'); }, 1800); };
     if (!text) { done('복사할 문장이 없어요'); return; }
     let ok = false;
     try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {}
