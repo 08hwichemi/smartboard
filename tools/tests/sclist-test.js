@@ -247,7 +247,7 @@ async function build(P, groups, rows, seats) {
   await build(P, 3, 2, 1); await wait(300);
   nb = await nextBox(); seen.push(stepOf(nb));
   check('구조 그리면 ③ 특수 좌석(건너뛰기 단추)·② ✓', /③ 지금 할 일/.test(nb.t) && /건너뛰기: ④/.test(nb.t) && nb.glow.includes('sc-special-seat-row') && nb.st[1] === '✓' && nb.st[2] === '지금', nb);
-  check('③ 설명: 고정석·제외석이 뭔지와 누르는 순서', /고정석 지정 📌/.test(nb.t) && /✅ 고정 완료하기/.test(nb.t) && /제외석 지정 🚫/.test(nb.t) && /✅ 제외 완료하기/.test(nb.t) && /랜덤을 돌려도/.test(nb.t), nb.t);
+  check('③ 설명: 고정석·제외석이 뭔지(누르는 순서는 지정 단추를 누르면 안내)', /고정석/.test(nb.t) && /제외석/.test(nb.t) && /랜덤을 돌려도/.test(nb.t) && /단추를 누르면/.test(nb.t), nb.t);
   await P.click('#sc-btn-fix'); await wait(300);
   nb = await nextBox();
   check('고정석 지정 중: 상자가 방법 안내·완료 단추 반짝·다음 단추 없음', /고정석 지정 중/.test(nb.t) && nb.glow.includes('sc-btn-fix') && !/건너뛰기|다음:/.test(nb.t), nb);
