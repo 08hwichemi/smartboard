@@ -2689,6 +2689,58 @@
       html[data-design] :is(#roster-overlay, #hwpkeys-overlay) > .modal-box { height: calc(100% - 24px) !important; max-height: calc(100% - 24px) !important; margin: 12px 0 12px 12px !important; border-radius: 14px !important; box-shadow: 0 1px 2px rgba(0, 0, 0, .1), 0 18px 40px -12px rgba(0, 0, 0, .4) !important; }
     }
     /* ==dz-pages 끝== */
+    /* ==dz-pop 시작== */
+    /* 팝업 창(제목 + × · 아래 단추 줄) · 알림/확인/입력 창 · 설명서 카드. 구조·동작은 그대로, 겉모습만. */
+    @media screen {
+      .overlay { background: rgba(20, 24, 32, .45); }
+      :is(.overlay, .pa-modal) > .modal-box { border-radius: 14px; box-shadow: 0 20px 50px rgba(20, 24, 32, .25); }
+      #notice-input { background: var(--card-bg); color: var(--text-main); }
+      .modal-box :is(input, textarea):focus-visible { outline: 2px solid var(--accent-color); outline-offset: -1px; }
+
+      .dz-mh { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+      .dz-mh > .dz-mt { flex: 1; min-width: 0; }
+      .dz-mt { display: flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 700; line-height: 1.3; text-align: left; }
+      .dz-mt > .dz-i { margin-right: 0; }
+      .dz-x, .pa-modal-head .pa-x { display: none; flex: none; align-items: center; justify-content: center; width: 26px; height: 26px; padding: 0; border: 1px solid var(--border-color); border-radius: 50%; background: var(--card-bg); color: var(--text-main); font-family: inherit; font-size: 15px; line-height: 1; cursor: pointer; transition: border-color .12s, background .12s; }
+      .overlay > .modal-box .dz-x, .pa-modal-head .pa-x { display: inline-flex; }
+      .dz-x:hover, .pa-modal-head .pa-x:hover { border-color: var(--accent-color); background: var(--accent-soft); color: var(--text-main); }
+      .dz-x:focus-visible, .pa-modal-head .pa-x:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+      .pa-modal-head, .ws-icp-head { gap: 8px; }
+
+      .dz-mf { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+      .overlay > .modal-box > .dz-mf { margin: 14px -25px 0; padding: 12px 25px 0; border-top: 1px solid var(--border-color); }
+      .dz-mf > .top-btn { height: 38px; padding: 0 18px; border-radius: 10px; font-size: 13px; font-weight: 700; }
+      .dz-mf > .dz-grow { flex: 1; }
+
+      .modal-box.dz-say { width: min(380px, 90vw); box-sizing: border-box; padding: 22px 22px 18px; }
+      .dz-say-m { font-size: 14px; font-weight: 600; line-height: 1.6; color: var(--text-main); white-space: pre-wrap; text-align: left; }
+      .dz-say > input { height: 38px; margin-top: 12px; padding: 0 10px; font-size: 13px; }
+      .dz-say-a { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
+      .dz-say-a.one { grid-template-columns: minmax(0, 1fr); }
+      .dz-say-a > .top-btn { height: 44px; border-radius: 10px; font-size: 14px; font-weight: 700; }
+
+      .trip-pop { border-radius: 12px; box-shadow: 0 10px 28px rgba(20, 24, 32, .22); }
+
+      #tour-spotlight { border-radius: 10px; box-shadow: 0 0 0 2px var(--accent-color), 0 0 0 4px color-mix(in srgb, var(--card-bg) 75%, transparent), 0 0 0 9999px rgba(12, 18, 32, .55); }
+      #tour-card { right: 20px; bottom: 20px; box-sizing: border-box; width: 360px; max-width: calc(100vw - 24px); padding: 14px 16px 16px; border: 1px solid var(--border-color); border-radius: 14px; box-shadow: 0 20px 50px rgba(20, 24, 32, .3); }
+      .dz-tr-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      #tour-card-progress { font-size: 11px; font-weight: 700; color: var(--text-sub); font-variant-numeric: tabular-nums; }
+      #tour-card .dz-tr-skip { height: 22px; padding: 0 8px; border-radius: 8px; font-size: 11px; font-weight: 600; }
+      .dz-tr-bar { height: 3px; margin: 8px 0 10px; border-radius: 2px; background: var(--border-color); overflow: hidden; }
+      .dz-tr-bar > i { display: block; width: 0; height: 100%; border-radius: 2px; background: var(--accent-color); transition: width .25s; }
+      #tour-card-title { font-size: 16px; font-weight: 800; line-height: 1.35; }
+      #tour-card-title .dz-em { display: inline-block; width: 0; height: 0; overflow: hidden; font-size: 0; }
+      #tour-card-desc { max-height: 38vh; margin: 6px 0 14px; overflow: auto; font-size: 13px; line-height: 1.6; color: var(--text-main); white-space: pre-wrap; }
+      .dz-tr-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .dz-tr-acts > .top-btn { height: 38px; border-radius: 10px; font-size: 13px; font-weight: 700; }
+
+      @keyframes dz-pop { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+      @media (prefers-reduced-motion: no-preference) {
+        :is(.overlay:not(#roster-overlay):not(#hwpkeys-overlay), .pa-modal) > .modal-box { animation: dz-pop .2s cubic-bezier(.2, .8, .2, 1); }
+      }
+      @media (prefers-reduced-motion: reduce) { .dz-tr-bar > i { transition: none; } }
+    }
+    /* ==dz-pop 끝== */
 
     /* ---------- 휴대폰: 제목 줄이 두 줄로 접히는 카드 ---------- */
     html[data-design="tab"] :is(#main-dashboard, #m-content) .m-pane .widget-title { height: auto !important; align-items: flex-start; row-gap: 10px; }
@@ -2817,7 +2869,7 @@
 <symbol id="dzi-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
 <symbol id="dzi-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></symbol>
 <symbol id="dzi-print" viewBox="0 0 24 24"><path d="M7 8V4h10v4M7 17H5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M7 14h10v6H7z"/></symbol>
-<symbol id="dzi-up" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"/></symbol>
+<symbol id="dzi-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="dzi-up" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"/></symbol>
 <symbol id="dzi-more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></symbol>
 <symbol id="dzi-left" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></symbol>
 <symbol id="dzi-right" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></symbol>
@@ -3030,15 +3082,16 @@
 
 <div class="overlay" id="duty-overlay">
   <div class="modal-box" id="duty-modal-box" style="width: 420px; max-width: 92vw; max-height: 80vh; display: none; flex-direction: column;">
-    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: 15px;">
-      <div id="duty-modal-title" style="font-weight: 800; font-size: 16px;">🌙 야자 감독표</div>
-      <button class="top-btn" id="duty-edit-toggle" style="font-size:11px; padding:4px 8px;" onclick="toggleDutyEditMode()">✏️ 수정 모드</button>
+    <div class="dz-mh" style="margin-bottom: 15px;">
+      <div id="duty-modal-title" class="dz-mt"><svg class="dz-i" aria-hidden="true"><use href="#dzi-moon"/></svg>야자 감독표</div>
+      <button class="top-btn" id="duty-edit-toggle" style="font-size:11px; padding:4px 8px;" onclick="toggleDutyEditMode()"><svg class="dz-i" aria-hidden="true"><use href="#dzi-edit"/></svg>수정 모드</button>
+      <button type="button" class="dz-x" title="닫기" aria-label="닫기" onclick="closeDutyModal()">×</button>
     </div>
     <div style="flex: 1; overflow-y: auto; padding-right: 5px;" id="duty-list-container">
       <div style="text-align:center; color:var(--text-sub); font-size: 12px; padding: 20px;">데이터를 불러오는 중입니다...</div>
     </div>
-    <div style="display: flex; margin-top: 15px;" id="duty-close-row">
-      <button class="top-btn accent" style="flex: 1; padding:8px;" onclick="closeDutyModal()">닫기</button>
+    <div class="dz-mf" id="duty-close-row">
+      <button class="top-btn accent dz-grow" onclick="closeDutyModal()">닫기</button>
     </div>
   </div>
 </div>
@@ -3108,7 +3161,7 @@
   <div class="modal-box" id="schedule-modal-box" style="width: 900px; max-width: 92vw; max-height: 88vh; display: none; flex-direction: column;">
     <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: 12px; gap:10px; flex-wrap:wrap;">
       <div style="display:flex; align-items:center; gap:10px;">
-        <div id="schedule-modal-title" style="font-weight: 800; font-size: 16px;">🗓️ 시간표 관리</div>
+        <div id="schedule-modal-title" class="dz-mt"><svg class="dz-i" aria-hidden="true"><use href="#dzi-cal"/></svg>시간표 관리</div>
         <div class="tab-switch" id="schedule-semester-switch">
           <button class="tab-btn" id="sched-sem-1" onclick="switchScheduleModalSemester('1학기')">1학기</button>
           <button class="tab-btn" id="sched-sem-2" onclick="switchScheduleModalSemester('2학기')">2학기</button>
@@ -3117,17 +3170,18 @@
       <div style="display:flex; gap:8px; align-items:center;">
         <span id="schedule-admin-only-tools" style="display:none; gap:8px; align-items:center;">
           <input type="file" id="tt-excel-input" accept=".xlsx,.xls" style="display:none;" onchange="handleTimetableExcelFile(event)">
-          <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="document.getElementById('tt-excel-input').click()" title="전체 선생님 시간표 엑셀 파일을 올리면 한 번에 불러오고, 없는 선생님은 로그인 계정도 같이 만듭니다 (위에서 고른 학기로 저장됩니다)">📥 엑셀로 가져오기</button>
+          <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="document.getElementById('tt-excel-input').click()" title="전체 선생님 시간표 엑셀 파일을 올리면 한 번에 불러오고, 없는 선생님은 로그인 계정도 같이 만듭니다 (위에서 고른 학기로 저장됩니다)"><svg class="dz-i" aria-hidden="true"><use href="#dzi-up"/></svg>엑셀로 가져오기</button>
         </span>
         <button class="top-btn accent" id="schedule-new-teacher-btn" style="font-size:11px; padding:4px 10px;" onclick="startNewTeacherSchedule()">+ 새 선생님 추가</button>
+        <button type="button" class="dz-x" title="닫기" aria-label="닫기" onclick="closeScheduleModal()">×</button>
       </div>
     </div>
 
     <div id="schedule-select-row" style="display:flex; align-items:center; gap:8px; margin-bottom: 12px;">
       <select id="schedule-teacher-select" class="mini-select" style="flex:1;" onchange="selectTeacherForSchedule(this.value)"></select>
       <span id="schedule-my-name-label" style="display:none; flex:1; font-weight:700; font-size:13px;"></span>
-      <button class="top-btn" id="schedule-edit-toggle" style="font-size:11px; padding:4px 10px;" onclick="toggleScheduleEditMode()">✏️ 수정</button>
-      <button class="top-btn" id="schedule-delete-btn" style="font-size:11px; padding:4px 10px;" onclick="deleteScheduleTeacher()" title="이 선생님 시간표 삭제">🗑 삭제</button>
+      <button class="top-btn" id="schedule-edit-toggle" style="font-size:11px; padding:4px 10px;" onclick="toggleScheduleEditMode()"><svg class="dz-i" aria-hidden="true"><use href="#dzi-edit"/></svg>수정</button>
+      <button class="top-btn" id="schedule-delete-btn" style="font-size:11px; padding:4px 10px;" onclick="deleteScheduleTeacher()" title="이 선생님 시간표 삭제"><svg class="dz-i" aria-hidden="true"><use href="#dzi-trash"/></svg>삭제</button>
     </div>
 
     <div id="schedule-newname-row" style="display:none; align-items:center; gap:8px; margin-bottom: 12px;">
@@ -3137,16 +3191,16 @@
 
     <div class="timetable-grid" id="schedule-edit-grid" style="flex:1; min-height: 420px;"></div>
 
-    <div style="display:flex; gap:10px; margin-top: 15px;" id="schedule-close-row">
-      <button class="top-btn accent" id="schedule-save-btn" style="flex:1; padding:8px; display:none;" onclick="saveScheduleGrid()">💾 저장</button>
-      <button class="top-btn" id="schedule-close-btn" style="flex:1; padding:8px;" onclick="closeScheduleModal()">닫기</button>
+    <div class="dz-mf" id="schedule-close-row">
+      <button class="top-btn accent dz-grow" id="schedule-save-btn" style="display:none;" onclick="saveScheduleGrid()"><svg class="dz-i" aria-hidden="true"><use href="#dzi-down"/></svg>저장</button>
+      <button class="top-btn dz-grow" id="schedule-close-btn" onclick="closeScheduleModal()">닫기</button>
     </div>
   </div>
 </div>
 
 <div class="overlay" id="neis-check-overlay">
   <div class="modal-box" style="width: 760px; max-width: 92vw; max-height: 88vh; display: flex; flex-direction: column;">
-    <div style="font-weight: 800; font-size: 16px; margin-bottom: 6px;">🛰️ 나이스 학급 시간표 확인 (시험 조회)</div>
+    <div class="dz-mt" style="margin-bottom: 6px;"><svg class="dz-i" aria-hidden="true"><use href="#dzi-search"/></svg>나이스 학급 시간표 확인 (시험 조회)</div>
     <div style="font-size:12px; color:var(--text-sub); margin-bottom:12px; line-height:1.5;">
       나이스 개방포털에서 이 학교의 학급 시간표를 실제로 가져올 수 있는지 확인하는 화면입니다.
       교사 이름은 나이스에 없어서 여기서는 <b>학년·반 기준 시간표</b>만 보여줍니다.
@@ -3173,7 +3227,7 @@
     <div id="neis-check-status" style="font-size:12px; color:var(--text-sub); margin-bottom:8px;"></div>
     <div id="neis-check-result" style="flex:1; overflow-y:auto; font-size:12px; border:1px solid var(--border-color); border-radius:8px; padding:10px; background:var(--tt-bg);"></div>
     <div style="display:flex; gap:10px; margin-top: 15px;">
-      <button class="top-btn accent" id="neis-check-save-btn" style="flex:1; padding:8px; display:none;" onclick="saveNeisSnapshot()">💾 스냅샷으로 저장</button>
+      <button class="top-btn accent" id="neis-check-save-btn" style="flex:1; padding:8px; display:none;" onclick="saveNeisSnapshot()"><svg class="dz-i" aria-hidden="true"><use href="#dzi-down"/></svg>스냅샷으로 저장</button>
       <button class="top-btn" style="flex:1; padding:8px;" onclick="closeNeisCheckModal()">닫기</button>
     </div>
   </div>
@@ -3181,18 +3235,18 @@
 
 <div class="overlay" id="notice-overlay">
   <div class="modal-box" style="width: 300px;">
-    <div style="font-weight: 800; font-size: 16px;">📢 전체 교사 공지 전송</div>
+    <div class="dz-mh"><div class="dz-mt"><svg class="dz-i" aria-hidden="true"><use href="#dzi-mega"/></svg>전체 교사 공지 전송</div><button type="button" class="dz-x" title="닫기" aria-label="닫기" onclick="closeNoticeModal()">×</button></div>
     <textarea id="notice-input" placeholder="팝업으로 띄울 내용을 적어주세요."></textarea>
-    <div style="display: flex; gap: 10px; margin-top: 15px;">
-      <button class="top-btn" style="flex: 1; padding:8px;" onclick="closeNoticeModal()">취소</button>
-      <button class="top-btn accent" style="flex: 1; padding:8px;" onclick="sendNotice()">전송하기</button>
+    <div class="dz-mf">
+      <button class="top-btn" onclick="closeNoticeModal()">취소</button>
+      <button class="top-btn accent" onclick="sendNotice()">전송하기</button>
     </div>
   </div>
 </div>
 
 <div class="overlay" id="bookmark-overlay">
   <div class="modal-box" style="width: 350px;">
-    <div style="font-weight: 800; font-size: 16px; margin-bottom: 15px;">🔗 즐겨찾기 설정 (나만의 링크)</div>
+    <div class="dz-mh" style="margin-bottom: 15px;"><div class="dz-mt"><svg class="dz-i" aria-hidden="true"><use href="#dzi-link"/></svg>즐겨찾기 설정 (나만의 링크)</div><button type="button" class="dz-x" title="닫기" aria-label="닫기" onclick="closeBookmarkSettings()">×</button></div>
     <div style="display:grid; grid-template-columns: 1fr 2fr; gap:8px; margin-bottom:10px;">
       <input type="text" id="bm-name-0" placeholder="버튼 이름">
       <input type="text" id="bm-url-0" placeholder="접속할 주소 (URL)">
@@ -3212,9 +3266,9 @@
       <input type="text" class="lite-only" id="bm-name-7" placeholder="버튼 이름">
       <input type="text" class="lite-only" id="bm-url-7" placeholder="접속할 주소 (URL)">
     </div>
-    <div style="display: flex; gap: 10px; margin-top: 15px;">
-      <button class="top-btn" style="flex: 1; padding:8px;" onclick="closeBookmarkSettings()">취소</button>
-      <button class="top-btn accent" style="flex: 1; padding:8px;" onclick="saveBookmarks()">저장하기</button>
+    <div class="dz-mf">
+      <button class="top-btn" onclick="closeBookmarkSettings()">취소</button>
+      <button class="top-btn accent" onclick="saveBookmarks()">저장하기</button>
     </div>
   </div>
 </div>
@@ -3223,7 +3277,7 @@
 <div class="overlay" id="lite-setup-overlay" style="z-index: 1000;"><!-- 알림창(1100)보다 아래, 다른 창(999)보다 위 -->
   <div class="modal-box">
     <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
-      <div style="font-weight: 800; font-size: 17px;">🧳 <span id="lite-setup-title">처음 설정</span></div>
+      <div style="font-weight: 800; font-size: 17px;"><svg class="dz-i" aria-hidden="true"><use href="#dzi-bag"/></svg><span id="lite-setup-title">처음 설정</span></div>
       <button class="top-btn" id="lite-setup-close" style="font-size:11px; padding:4px 10px;" onclick="liteCloseSettings()">닫기</button>
     </div>
     <div class="lite-hint" id="lite-setup-intro" style="margin-bottom:10px; font-size:12px;">이 보드는 <b>서버·로그인 없이</b> 이 컴퓨터의 브라우저에만 자료를 저장해요. 먼저 백업 폴더를 정하고, 이름과 학교만 적으면 바로 쓸 수 있어요(나중에 왼쪽 메뉴 ⚙️ 설정에서 바꿀 수 있어요).</div>
@@ -3232,8 +3286,8 @@
       <div class="lite-sec-title">① 백업 폴더 <span style="font-weight:600; font-size:11px; color:var(--text-sub);">서버가 없어서 이 폴더가 유일한 안전장치예요</span></div>
       <div id="lite-setup-backup-status" class="lite-hint" style="margin-bottom:6px;"></div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <button class="top-btn accent" style="font-size:11px; padding:5px 10px;" onclick="liteBackupPickFolder()">📁 백업 폴더 정하기</button>
-        <button class="top-btn" style="font-size:11px; padding:5px 10px;" onclick="document.getElementById('backup-overlay').style.display='flex'">💾 백업·복원 창</button>
+        <button class="top-btn accent" style="font-size:11px; padding:5px 10px;" onclick="liteBackupPickFolder()"><svg class="dz-i" aria-hidden="true"><use href="#dzi-folder"/></svg>백업 폴더 정하기</button>
+        <button class="top-btn" style="font-size:11px; padding:5px 10px;" onclick="document.getElementById('backup-overlay').style.display='flex'"><svg class="dz-i" aria-hidden="true"><use href="#dzi-down"/></svg>백업·복원 창</button>
       </div>
       <div class="lite-hint">자료가 바뀌면 몇 분 안에 이 폴더에 자동 저장돼요(최신 파일 1개 + 지난주 파일 1개, 파일 이름 <span id="lite-backup-filename"></span>). 바탕화면 자체는 브라우저가 막으니 창에서 "새 폴더"를 만들어 고르세요.</div>
     </div>
@@ -3248,10 +3302,10 @@
 
     <div class="lite-sec">
       <div class="lite-sec-title">③ 학교 <span style="font-weight:600; font-size:11px; color:var(--text-sub);">급식 · 학사일정 · 날씨</span></div>
-      <div class="lite-row"><label class="lite-lb" for="lite-school-q">학교 찾기</label><input type="search" id="lite-school-q" placeholder="학교 이름(예: 한빛고)" onkeydown="if(event.key==='Enter'){event.preventDefault(); liteSchoolSearch();}"><button class="top-btn accent" style="font-size:11.5px; padding:6px 12px;" onclick="liteSchoolSearch()">🔍 찾기</button></div>
+      <div class="lite-row"><label class="lite-lb" for="lite-school-q">학교 찾기</label><input type="search" id="lite-school-q" placeholder="학교 이름(예: 한빛고)" onkeydown="if(event.key==='Enter'){event.preventDefault(); liteSchoolSearch();}"><button class="top-btn accent" style="font-size:11.5px; padding:6px 12px;" onclick="liteSchoolSearch()"><svg class="dz-i" aria-hidden="true"><use href="#dzi-search"/></svg>찾기</button></div>
       <div id="lite-school-results"></div>
       <div class="lite-row" style="margin-top:6px;"><label class="lite-lb">고른 학교</label><span id="lite-school-picked" style="font-weight:700;">(없음 — 급식·학사일정 없이 쓸 수도 있어요)</span></div>
-      <div class="lite-row"><label class="lite-lb">날씨 위치</label><span id="lite-weather-label" style="font-size:12px;">학교를 고르면 그 시·도 기준</span><button class="top-btn" style="font-size:11px; padding:4px 9px;" onclick="liteUseMyLocation()" title="브라우저 위치 권한으로 지금 있는 곳의 날씨를 보여줘요">📍 내 위치로</button></div>
+      <div class="lite-row"><label class="lite-lb">날씨 위치</label><span id="lite-weather-label" style="font-size:12px;">학교를 고르면 그 시·도 기준</span><button class="top-btn" style="font-size:11px; padding:4px 9px;" onclick="liteUseMyLocation()" title="브라우저 위치 권한으로 지금 있는 곳의 날씨를 보여줘요"><svg class="dz-i" aria-hidden="true"><use href="#dzi-mark"/></svg>내 위치로</button></div>
       <div class="lite-hint">급식·학사일정은 나이스 교육정보 개방포털(공개 자료)에서 바로 받아요. 학교마다 나이스에 올린 만큼만 나와요.</div>
     </div>
 
@@ -3290,10 +3344,10 @@
 
 <div class="overlay" id="backup-overlay">
   <div class="modal-box" style="width: 380px; max-width: calc(100vw - 32px); text-align: center;">
-    <div style="font-weight: 800; font-size: 16px; margin-bottom: 12px;">💾 데이터 백업 / 복원</div>
+    <div class="dz-mh"><div class="dz-mt"><svg class="dz-i" aria-hidden="true"><use href="#dzi-down"/></svg>데이터 백업 / 복원</div><button type="button" class="dz-x" title="닫기" aria-label="닫기" onclick="document.getElementById('backup-overlay').style.display='none'">×</button></div>
 
     <div style="background: var(--tt-bg); border-radius: 12px; padding: 14px; margin-bottom: 15px; text-align: left;">
-      <div class="school-only" style="font-weight:700; font-size:13px; margin-bottom:6px;">📥 파일로 백업 (선택)</div>
+      <div class="school-only" style="font-weight:700; font-size:13px; margin-bottom:6px;"><svg class="dz-i" aria-hidden="true"><use href="#dzi-down"/></svg>파일로 백업 (선택)</div>
       <div class="school-only" style="font-size:11px; color:var(--text-sub); margin-bottom:10px; line-height:1.5; display:flex; flex-direction:column; gap:5px;" id="backup-scope">
         <div>내 자료는 로그인한 계정으로 서버에 자동 저장돼서 다른 기기에서도 그대로 이어져요. 그것과 별개로 내 컴퓨터에 파일로 보관하고 싶을 때 받으세요.</div>
         <div><b style="color:var(--text-main);">담기는 것</b> — 내 개인 자료 <b>전부</b>: 캘린더·할 일·상담 기록·즐겨찾기 + 수행평가·자율·진로·행발·결석계·좌석배치·월간일정표·조퇴증·양식 설정 등 모든 기능</div>
@@ -3302,35 +3356,35 @@
         <div><b style="color:var(--text-main);">복원</b>하면 내 자료 전부가 파일 내용으로 바뀌어요(파일에 없는 것은 지워짐). 수행평가·자율·진로만 옮기거나 학기 끝에 보관할 땐 그 화면의 <b>엑셀 내려받기·가져오기</b>가 편해요.</div>
       </div>
       <div class="lite-only" style="margin-bottom:10px; padding:10px; border:1px solid var(--border-color); border-radius:10px; text-align:left;">
-        <div style="font-weight:800; font-size:13px; margin-bottom:4px;">📁 백업 폴더</div>
+        <div style="font-weight:800; font-size:13px; margin-bottom:4px;"><svg class="dz-i" aria-hidden="true"><use href="#dzi-folder"/></svg>백업 폴더</div>
         <div id="lite-backup-folder-status" style="font-size:11px; color:var(--text-sub); line-height:1.5; margin-bottom:6px;">아직 폴더를 정하지 않았어요.</div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button class="top-btn accent" style="font-size:11px; padding:5px 10px;" onclick="liteBackupPickFolder()">📁 폴더 정하기</button>
+          <button class="top-btn accent" style="font-size:11px; padding:5px 10px;" onclick="liteBackupPickFolder()"><svg class="dz-i" aria-hidden="true"><use href="#dzi-folder"/></svg>폴더 정하기</button>
           <button class="top-btn" style="font-size:11px; padding:5px 10px;" onclick="liteBackupWriteNow({ manual: true })">지금 저장</button>
           <button class="top-btn" style="font-size:11px; padding:5px 10px;" onclick="liteBackupRestoreFromFolder()">폴더에서 복원</button>
           <button class="top-btn" style="font-size:11px; padding:5px 10px;" onclick="liteBackupClearFolder()">해제</button>
         </div>
         <div style="font-size:11px; color:var(--text-sub); line-height:1.5; margin-top:6px;">자료가 바뀌면 몇 분 안에 자동으로 저장돼요(최신 파일 1개 + 지난주 파일 1개).</div>
       </div>
-      <div class="lite-only" style="font-weight:800; font-size:13px; margin-bottom:6px; text-align:left;">📄 파일로 직접</div>
+      <div class="lite-only" style="font-weight:800; font-size:13px; margin-bottom:6px; text-align:left;"><svg class="dz-i" aria-hidden="true"><use href="#dzi-doc"/></svg>파일로 직접</div>
       <div style="display:flex; flex-direction:column; gap:6px;">
-        <button class="top-btn accent" style="padding:8px;" onclick="manualBackupNow()">💾 지금 바로 백업 다운로드</button>
+        <button class="top-btn accent" style="padding:8px;" onclick="manualBackupNow()"><svg class="dz-i" aria-hidden="true"><use href="#dzi-down"/></svg>지금 바로 백업 다운로드</button>
         <input type="file" id="json-backup-input" accept=".json" style="display: none;" onchange="restoreFromBackupFile(event)">
-        <button class="top-btn" style="padding:8px;" onclick="document.getElementById('json-backup-input').click()">📤 백업 파일로 복원하기</button>
+        <button class="top-btn" style="padding:8px;" onclick="document.getElementById('json-backup-input').click()"><svg class="dz-i" aria-hidden="true"><use href="#dzi-up"/></svg>백업 파일로 복원하기</button>
       </div>
       <div class="lite-only" style="font-size:11px; color:var(--text-sub); line-height:1.5; margin-top:10px; text-align:left;">⚠️ 학생 이름·전화·결석 기록이 들어 있어요 — 공용 PC·메신저에 두지 마세요. 복원하면 지금 자료가 파일 내용으로 바뀌어요.</div>
     </div>
 
     <div class="school-only" style="border-top: 1px dashed var(--border-color); padding-top: 12px;">
-      <div style="font-weight:700; font-size:13px; margin-bottom:8px; text-align:left;">📊 캘린더만 CSV로 (선택)</div>
+      <div style="font-weight:700; font-size:13px; margin-bottom:8px; text-align:left;"><svg class="dz-i" aria-hidden="true"><use href="#dzi-chart"/></svg>캘린더만 CSV로 (선택)</div>
       <div style="display: flex; flex-direction: column; gap: 8px;">
-        <button class="top-btn" style="padding:8px; background:var(--tt-bg);" onclick="exportCalendarToCSV()">📥 캘린더 CSV 다운로드</button>
+        <button class="top-btn" style="padding:8px; background:var(--tt-bg);" onclick="exportCalendarToCSV()"><svg class="dz-i" aria-hidden="true"><use href="#dzi-down"/></svg>캘린더 CSV 다운로드</button>
         <input type="file" id="csv-file-input" accept=".csv" style="display: none;" onchange="importCalendarFromCSV(event)">
-        <button class="top-btn" style="padding:8px; background:var(--tt-bg);" onclick="document.getElementById('csv-file-input').click()">📤 CSV 파일 불러오기</button>
+        <button class="top-btn" style="padding:8px; background:var(--tt-bg);" onclick="document.getElementById('csv-file-input').click()"><svg class="dz-i" aria-hidden="true"><use href="#dzi-up"/></svg>CSV 파일 불러오기</button>
       </div>
     </div>
 
-    <button class="top-btn" style="margin-top: 15px; width: 100%; padding:8px;" onclick="document.getElementById('backup-overlay').style.display='none'">닫기</button>
+    <div class="dz-mf"><button class="top-btn dz-grow" onclick="document.getElementById('backup-overlay').style.display='none'">닫기</button></div>
   </div>
 </div>
 
@@ -3345,29 +3399,29 @@
 </div>
 
 <div class="overlay" id="custom-alert-overlay">
-  <div class="modal-box" style="width: 300px; max-width: 90vw; box-sizing: border-box; text-align: center;">
-    <div id="custom-alert-msg" style="font-size: 14px; line-height: 1.5; white-space: pre-wrap; margin-bottom: 18px;"></div>
-    <button class="top-btn accent" id="custom-alert-ok-btn" style="width: 100%; padding: 8px;">확인</button>
+  <div class="modal-box dz-say">
+    <div class="dz-say-m" id="custom-alert-msg"></div>
+    <div class="dz-say-a one"><button class="top-btn accent" id="custom-alert-ok-btn">확인</button></div>
   </div>
 </div>
 
 <div class="overlay" id="custom-confirm-overlay">
-  <div class="modal-box" style="width: 300px; max-width: 90vw; box-sizing: border-box; text-align: center;">
-    <div id="custom-confirm-msg" style="font-size: 14px; line-height: 1.5; white-space: pre-wrap; margin-bottom: 18px;"></div>
-    <div style="display: flex; gap: 10px;">
-      <button class="top-btn" id="custom-confirm-cancel-btn" style="flex: 1; padding: 8px;">취소</button>
-      <button class="top-btn accent" id="custom-confirm-ok-btn" style="flex: 1; padding: 8px;">확인</button>
+  <div class="modal-box dz-say">
+    <div class="dz-say-m" id="custom-confirm-msg"></div>
+    <div class="dz-say-a">
+      <button class="top-btn" id="custom-confirm-cancel-btn">취소</button>
+      <button class="top-btn accent" id="custom-confirm-ok-btn">확인</button>
     </div>
   </div>
 </div>
 
 <div class="overlay" id="custom-prompt-overlay">
-  <div class="modal-box" style="width: 300px; max-width: 90vw; box-sizing: border-box;">
-    <div id="custom-prompt-msg" style="font-size: 14px; line-height: 1.5; margin-bottom: 10px;"></div>
-    <input type="text" id="custom-prompt-input" style="margin-bottom: 4px;">
-    <div style="display: flex; gap: 10px; margin-top: 15px;">
-      <button class="top-btn" id="custom-prompt-cancel-btn" style="flex: 1; padding: 8px;">취소</button>
-      <button class="top-btn accent" id="custom-prompt-ok-btn" style="flex: 1; padding: 8px;">확인</button>
+  <div class="modal-box dz-say">
+    <div class="dz-say-m" id="custom-prompt-msg"></div>
+    <input type="text" id="custom-prompt-input">
+    <div class="dz-say-a">
+      <button class="top-btn" id="custom-prompt-cancel-btn">취소</button>
+      <button class="top-btn accent" id="custom-prompt-ok-btn">확인</button>
     </div>
   </div>
 </div>
@@ -3376,15 +3430,16 @@
   <div id="tour-backdrop" onclick="closeTour()"></div>
   <div id="tour-spotlight"></div>
   <div id="tour-card">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-      <span id="tour-card-progress" style="font-size:11px; color:var(--text-sub); font-weight:700;"></span>
-      <button class="top-btn" style="padding:2px 8px; font-size:11px;" onclick="closeTour()">건너뛰기 ✕</button>
+    <div class="dz-tr-top">
+      <span id="tour-card-progress"></span>
+      <button class="top-btn dz-tr-skip" onclick="closeTour()">건너뛰기 ×</button>
     </div>
-    <div id="tour-card-title" style="font-weight:800; font-size:16px; margin-bottom:6px;"></div>
-    <div id="tour-card-desc" style="font-size:13px; line-height:1.6; color:var(--text-main); margin-bottom:14px; white-space:pre-wrap;"></div>
-    <div style="display:flex; gap:8px;">
-      <button class="top-btn" id="tour-prev-btn" style="flex:1; padding:8px;" onclick="tourPrev()">◀ 이전</button>
-      <button class="top-btn accent" id="tour-next-btn" style="flex:1; padding:8px;" onclick="tourNext()">다음 ▶</button>
+    <div class="dz-tr-bar" aria-hidden="true"><i id="tour-card-bar"></i></div>
+    <div id="tour-card-title"></div>
+    <div id="tour-card-desc"></div>
+    <div class="dz-tr-acts">
+      <button class="top-btn" id="tour-prev-btn" onclick="tourPrev()">◀ 이전</button>
+      <button class="top-btn accent" id="tour-next-btn" onclick="tourNext()">다음 ▶</button>
     </div>
   </div>
 </div>
@@ -5271,9 +5326,9 @@
 
 <div class="overlay" id="sc-student-modal">
   <div class="modal-box" style="width: 320px;">
-    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
-      <div style="font-weight:800; font-size:15px;">학생 선택</div>
-      <button class="top-btn" style="font-size:11px; padding:2px 8px;" onclick="scCloseModal()">✕</button>
+    <div class="dz-mh" style="margin-bottom:10px;">
+      <div class="dz-mt">학생 선택</div>
+      <button type="button" class="dz-x" title="닫기" aria-label="닫기" onclick="scCloseModal()">×</button>
     </div>
     <div id="sc-modal-student-list" style="display:grid; grid-template-columns:1fr 1fr; gap:8px; max-height:50vh; overflow-y:auto;"></div>
     <button class="top-btn" style="width:100%; margin-top:10px; color:var(--alert); box-sizing:border-box;" onclick="scClearSpecificSeat()">이 자리 비우기</button>
@@ -5337,7 +5392,7 @@
 <div class="overlay" id="m-notice-overlay">
   <div class="modal-box" style="width: 420px; max-width: 90vw; max-height: 82vh; overflow: hidden; box-sizing: border-box; display: flex; flex-direction: column;">
     <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; flex:0 0 auto;">
-      <div style="font-weight:800; font-size:15px;">📢 공지사항</div>
+      <div style="font-weight:800; font-size:15px;"><svg class="dz-i" aria-hidden="true"><use href="#dzi-mega"/></svg>공지사항</div>
       <button class="top-btn" style="font-size:11px; padding:3px 8px;" onclick="mCloseNotice()">✕ 닫기</button>
     </div>
     <div id="m-notice-slot" style="flex:1; min-height:0; display:flex; flex-direction:column;"></div>
@@ -6410,7 +6465,7 @@
   // 잠시 캐시에 쥐고 있을 수 있어서, 화면에 박아 둔 BUILD_ID와 저장소의 version.txt를
   // 주기적으로 견줘서 다르면 맨 위에 새로고침 띠를 띄운다.
   // 새 판을 올릴 때는 이 값과 version.txt를 함께 tools/판올리기.py로 맞춘다.
-  var BUILD_ID = '2026-12-28.11';
+  var BUILD_ID = '2026-12-28.12';
   var UPDATE_SHOWN = false;
   var SERVER_VERSION = null;
 
@@ -8279,6 +8334,15 @@
   // 문제가 있었다. 그래서 새 단계로 넘어갈 때마다 이전 타이머를 반드시 먼저 취소한다.
   let tourSpotlightSafetyTimer = null;
 
+  // 설명서 카드 제목: 맨 앞 그림 문자는 화면에서만 감추고(글은 그대로 둠), 진행 막대를 채움
+  function dzTourHead(title, i, n) {
+    var t = String(title), sp = t.indexOf(' '), e = sp > 0 ? t.slice(0, sp) : '';
+    var emo = e && !/[0-9A-Za-z가-힣]/.test(e);
+    document.getElementById('tour-card-title').innerHTML = emo ? '<span class="dz-em" aria-hidden="true">' + escapeHtmlAttr(e) + ' </span>' + escapeHtmlAttr(t.slice(sp + 1)) : escapeHtmlAttr(t);
+    document.getElementById('tour-card-desc').scrollTop = 0;
+    document.getElementById('tour-card-bar').style.width = ((i + 1) / n * 100) + '%';
+  }
+
   function positionTourSpotlight(el) {
     const r = el.getBoundingClientRect();
     const pad = 8;
@@ -8306,7 +8370,7 @@
       return;
     }
     el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    document.getElementById('tour-card-title').innerText = step.title;
+    dzTourHead(step.title, tourIndex, tourSteps.length);
     document.getElementById('tour-card-desc').innerText = step.desc;
     document.getElementById('tour-card-progress').innerText = (tourIndex + 1) + ' / ' + tourSteps.length;
     document.getElementById('tour-prev-btn').style.visibility = tourIndex === 0 ? 'hidden' : 'visible';
@@ -8357,7 +8421,7 @@
       return;
     }
     el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    document.getElementById('tour-card-title').innerText = step.title;
+    dzTourHead(step.title, t.index, t.steps.length);
     document.getElementById('tour-card-desc').innerText = liteWords(step.desc);
     document.getElementById('tour-card-progress').innerText = (t.index + 1) + ' / ' + t.steps.length;
     document.getElementById('tour-prev-btn').style.visibility = t.index === 0 ? 'hidden' : 'visible';
@@ -8951,7 +9015,7 @@
   }
 
   async function initDutyModalBody(sheetName, icon) {
-    document.getElementById('duty-modal-title').innerText = icon + ' ' + sheetName + '표';
+    dzSet(document.getElementById('duty-modal-title'), icon + ' ' + sheetName + '표');
     // 같은 감독표를 저장 안 한 채 다시 열면(설정 → 홈 → 다시 설정 등) 입력하던 것을 그대로 이어서 보여 준다.
     const keepEdits = sheetName === currentDutySheetName && dutyHasUnsaved();
     currentDutySheetName = sheetName;
@@ -10016,10 +10080,10 @@
   function updateDutyEditToggleBtn() {
     const btn = document.getElementById('duty-edit-toggle');
     if (dutyEditMode) {
-      btn.innerText = '👁 보기 모드로';
+      dzSet(btn, '👁 보기 모드로');
       btn.classList.add('accent');
     } else {
-      btn.innerText = '✏️ 수정 모드';
+      dzSet(btn, '✏️ 수정 모드');
       btn.classList.remove('accent');
     }
   }
@@ -10440,7 +10504,7 @@
   }
 
   // 선 아이콘: dzIc('이름') = 아이콘 한 개, dzSet(단추, '✏️ 수정') = 글 앞의 그림 문자를 선 아이콘으로 바꿔 넣기
-  var DZ_EMO = { '✏️': 'edit', '👁': 'eye', '💾': 'down', '📋': 'doc', '✅': 'check', '🖨️': 'print', '📤': 'down', '📥': 'up', '📊': 'chart', '✍️': 'pen', '📂': 'up', '🗑': 'trash', '🔍': 'search' };
+  var DZ_EMO = { '🌙': 'moon', '🍱': 'meal', '☀️': 'sun', '✏️': 'edit', '👁': 'eye', '💾': 'down', '📋': 'doc', '✅': 'check', '🖨️': 'print', '📤': 'down', '📥': 'up', '📊': 'chart', '✍️': 'pen', '📂': 'up', '🗑': 'trash', '🔍': 'search' };
   function dzIc(name) { return '<svg class="dz-i" aria-hidden="true"><use href="#dzi-' + name + '"/></svg>'; }
   function dzSet(el, label) {
     if (!el) return;
@@ -11583,8 +11647,8 @@
   function updateScheduleEditToggleBtn() {
     const btn = document.getElementById('schedule-edit-toggle');
     if (!btn) return;
-    if (scheduleEditMode) { btn.innerText = '👁 보기'; btn.classList.add('accent'); }
-    else { btn.innerText = '✏️ 수정'; btn.classList.remove('accent'); }
+    if (scheduleEditMode) { dzSet(btn, '👁 보기'); btn.classList.add('accent'); }
+    else { dzSet(btn, '✏️ 수정'); btn.classList.remove('accent'); }
   }
 
   function setScheduleGridEditable(editable) {
@@ -19849,7 +19913,7 @@
     const have = paTermSubs(paCfg()).map(function(x) { return paNorm(x.name); });
     const tt = paTtSubjects();
     window.__paTt = tt;
-    ov.innerHTML = '<div class="modal-box pa-modal-box"><div class="pa-modal-head"><b>📚 과목 더하기</b><button class="pa-x" onclick="paCloseModal()">✕</button></div>' +
+    ov.innerHTML = '<div class="modal-box pa-modal-box"><div class="pa-modal-head"><b class="dz-mt">' + dzIc('doc') + '과목 더하기</b><button class="pa-x" title="닫기" aria-label="닫기" onclick="paCloseModal()">×</button></div>' +
       '<div class="pa-sub-title">내 시간표에서 고르기 <span class="se-muted">과목 이름·시수·반이 한 번에 들어가요</span></div>' +
       (tt.length ? '<div class="pa-tt-list">' + tt.map(function(x, i) {
         const dup = have.indexOf(paNorm(x.name)) !== -1;
@@ -20606,7 +20670,7 @@
             paEsc(x.name) + '<span class="pa-cnt">' + n + '</span></label>';
         }).join('') + '</div></div>';
     }).join('');
-    ov.innerHTML = '<div class="modal-box pa-modal-box"><div class="pa-modal-head"><b>💾 백업 — 엑셀 내려받기</b><button class="pa-x" onclick="paCloseModal()">✕</button></div>' +
+    ov.innerHTML = '<div class="modal-box pa-modal-box"><div class="pa-modal-head"><b class="dz-mt">' + dzIc('down') + '백업 — 엑셀 내려받기</b><button class="pa-x" title="닫기" aria-label="닫기" onclick="paCloseModal()">×</button></div>' +
       '<div class="pa-sub-title">과목·수업반 <span class="se-muted">반 하나 = 엑셀 파일 하나 · 여러 반이면 파일이 반마다 하나씩 내려받아져요</span>' +
         '<span style="margin-left:auto; display:flex; gap:6px;"><button class="top-btn" style="font-size:11px; padding:3px 9px;" onclick="paXlPick(\'cur\')">지금 반만</button><button class="top-btn" style="font-size:11px; padding:3px 9px;" onclick="paXlPick(\'all\')">모든 과목·반</button></span></div>' +
       '<div class="pa-xl-subjs">' + subsHtml + '</div>' +
@@ -22243,7 +22307,7 @@
     }
     const cur = wsCfg().icon;
     const btn = function(k) { const ic = WS_ICONS.find(function(x) { return x[0] === k; }); return ic ? '<button class="ws-icp' + (cur === k ? ' on' : '') + '" data-ic="' + k + '" onclick="wsSet({ icon: \'' + k + '\' }, true); wsIconPicker(false);">' + wsIconSvg(k) + '<span>' + ic[1] + '</span></button>' : ''; };
-    ov.innerHTML = '<div class="modal-box ws-icp-box"><div class="ws-icp-head"><b>과목 아이콘 고르기</b><button class="nt-chip" onclick="wsIconPicker(false)">닫기 ✕</button></div>' +
+    ov.innerHTML = '<div class="modal-box ws-icp-box"><div class="ws-icp-head"><b class="dz-mt">과목 아이콘 고르기</b><button class="nt-chip" onclick="wsIconPicker(false)">닫기 ✕</button></div>' +
       WS_ICON_GROUPS.map(function(g) { return '<div class="ws-icp-g">' + g[0] + '</div><div class="ws-icp-row">' + g[1].map(btn).join('') + '</div>'; }).join('') + '</div>';
     ov.style.display = 'flex';
   }
