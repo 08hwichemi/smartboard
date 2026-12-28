@@ -2268,6 +2268,8 @@
     html.lite #news-widget .lite-only { display: flex !important; }
     html.lite .school-only { display: none !important; }
     .lite-only { display: none; }
+    /* 휴대폰 ☰ 메뉴: 위 한 줄은 #m-menu-dropdown button.m-menu-item(display:flex)에 밀리므로, 공용판에서는 개인판 전용 항목(설정·백업)을 여기서 다시 숨김 */
+    html:not(.lite) #m-menu-dropdown .m-menu-item.lite-only { display: none; }
     html.lite #rail-settings-btn { display: flex !important; }
     #lite-setup-overlay .modal-box { width: 560px; max-width: calc(100vw - 24px); max-height: calc(100vh - 24px); overflow-y: auto; text-align: left; }
     .lite-sec { border: 1px solid var(--border-color); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; background: var(--card-bg); }
@@ -5847,7 +5849,7 @@
   // 잠시 캐시에 쥐고 있을 수 있어서, 화면에 박아 둔 BUILD_ID와 저장소의 version.txt를
   // 주기적으로 견줘서 다르면 맨 위에 새로고침 띠를 띄운다.
   // 새 판을 올릴 때는 이 값과 version.txt를 함께 tools/판올리기.py로 맞춘다.
-  var BUILD_ID = '2026-12-01.4';
+  var BUILD_ID = '2026-12-28.1';
   var UPDATE_SHOWN = false;
   var SERVER_VERSION = null;
 
