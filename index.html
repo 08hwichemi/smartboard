@@ -2719,6 +2719,16 @@
       .dz-say-a.one { grid-template-columns: minmax(0, 1fr); }
       .dz-say-a > .top-btn { height: 44px; border-radius: 10px; font-size: 14px; font-weight: 700; }
 
+      /* 테마 안내 창: 가운데 그림은 진짜 테마 단추·메뉴를 본뜬 것(눌리지 않음) */
+      .modal-box.dz-tg { width: min(470px, 94vw); }
+      .dz-tg-p { margin: 0 0 12px; font-size: 13px; line-height: 1.6; color: var(--text-sub); text-align: left; }
+      .dz-tg-p b { color: var(--text-main); }
+      .dz-tg-shot { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; padding: 10px; overflow: hidden; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-color); pointer-events: none; user-select: none; }
+      /* 낮은 화면(노트북)에서는 그림만 줄여 창이 한 화면에 다 들어오게 */
+      @media (max-height: 760px) { .dz-tg-shot { zoom: .8; } }
+      @media (max-height: 600px) { .dz-tg-shot { zoom: .62; } }
+      .dz-tg-menu { width: 392px; max-width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--card-bg); box-shadow: 0 10px 30px rgba(0, 0, 0, .15); text-align: left; }
+
       .trip-pop { border-radius: 12px; box-shadow: 0 10px 28px rgba(20, 24, 32, .22); }
 
       #tour-spotlight { border-radius: 10px; box-shadow: 0 0 0 2px var(--accent-color), 0 0 0 4px color-mix(in srgb, var(--card-bg) 75%, transparent), 0 0 0 9999px rgba(12, 18, 32, .55); }
@@ -3396,6 +3406,19 @@
     <button type="button" class="np-more" id="notice-more" hidden onclick="toggleNoticeMore()">더 보기</button>
   </div>
   <button class="top-btn accent np-ok" onclick="dismissNotice()">확인</button>
+</div>
+
+<!-- 🎨 테마 안내: 계정마다 한 번(themeGuideMaybe). 가운데 그림은 진짜 테마 단추·메뉴를 그대로 본뜬 것(눌리지 않음) -->
+<div class="overlay" id="theme-guide-overlay" onclick="if (event.target === this) themeGuideClose()">
+  <div class="modal-box dz-say dz-tg" role="dialog" aria-modal="true" aria-labelledby="theme-guide-title">
+    <div class="dz-mh"><div class="dz-mt" id="theme-guide-title"><svg class="dz-i" aria-hidden="true"><use href="#dzi-set"/></svg>색과 디자인을 바꿀 수 있어요</div></div>
+    <p class="dz-tg-p">오른쪽 위 <b>테마</b> 단추를 누르면 아래처럼 나와요. <b>색 12가지</b>와 <b>디자인 6가지</b>를 따로 고를 수 있고, "오늘의 랜덤"을 고르면 매일 바뀌어요.</p>
+    <div class="dz-tg-shot" id="theme-guide-shot" aria-hidden="true" inert></div>
+    <div class="dz-say-a">
+      <button class="top-btn" id="theme-guide-open" onclick="themeGuideClose(true)">테마 열어 보기</button>
+      <button class="top-btn accent" id="theme-guide-ok" onclick="themeGuideClose()">확인</button>
+    </div>
+  </div>
 </div>
 
 <div class="overlay" id="custom-alert-overlay">
@@ -5870,6 +5893,7 @@
     if (currentMainTab === 'tt') switchMainTab('halfcal');
     syncAppStarted = true;
     liteBackupInit();
+    setTimeout(themeGuideMaybe, 1200); // 개인판: 이 브라우저에서 한 번(처음 설정 창이 떠 있으면 다음에)
     if (!s.setupDone) liteOpenSettings(true);
   }
 
@@ -6465,7 +6489,7 @@
   // 잠시 캐시에 쥐고 있을 수 있어서, 화면에 박아 둔 BUILD_ID와 저장소의 version.txt를
   // 주기적으로 견줘서 다르면 맨 위에 새로고침 띠를 띄운다.
   // 새 판을 올릴 때는 이 값과 version.txt를 함께 tools/판올리기.py로 맞춘다.
-  var BUILD_ID = '2026-12-28.12';
+  var BUILD_ID = '2026-12-28.13';
   var UPDATE_SHOWN = false;
   var SERVER_VERSION = null;
 
@@ -6758,6 +6782,7 @@
     localStorage.setItem('my-n', teacher.name);
     await init();
     syncAppStarted = true;
+    setTimeout(themeGuideMaybe, 1200);
     syncChangedKeys = {}; // 화면을 처음 그리기 전에 받은 항목은 방금 다 그렸음
     subscribeToOwnDataChanges(teacher.id);
   }
@@ -12976,6 +13001,38 @@
     if (!body.firstChild) body.innerHTML = document.getElementById('theme-menu-dropdown').innerHTML.replace(/ id="[^"]*"/g, '');
     changeThemeMark();
     document.getElementById('m-theme-sheet').classList.add('open');
+  }
+  // 🎨 테마 안내 창: 계정마다 한 번. 본 기록('theme-guide-seen')은 기기 전용 값이 아니라서 계정 자료로 올라가 다른 컴퓨터에서 다시 안 뜬다.
+  // 휴대폰 화면이거나 다른 창(로그인·처음 설정·설명서 등)이 떠 있으면 띄우지 않고 기록도 안 남긴다 → 다음에 PC에서 열 때 뜬다.
+  function themeGuideMaybe() {
+    try {
+      if (localStorage.getItem('theme-guide-seen')) return;
+      if (navigator.webdriver && !window.__themeGuideTest) return; // 자동 검사 브라우저에서는 안 띄움(검사 화면을 가리지 않게). 이 창 검사는 __themeGuideTest로 켠다
+      if (typeof SB_NEIS_HELPER !== 'undefined' && SB_NEIS_HELPER) return;
+      const shell = document.getElementById('app-shell');
+      if (!shell || getComputedStyle(shell).display === 'none') return; // 휴대폰 화면
+      if (document.getElementById('tour-overlay').style.display === 'block') return;
+      if ([].some.call(document.querySelectorAll('.overlay'), function(o) { return getComputedStyle(o).display !== 'none'; })) return;
+      themeGuideOpen();
+    } catch (e) {}
+  }
+  function themeGuideOpen() {
+    const btn = document.querySelector('#theme-picker > button');
+    const html = (btn ? btn.outerHTML : '') + '<div class="dz-tg-menu">' + document.getElementById('theme-menu-dropdown').innerHTML + '</div>';
+    document.getElementById('theme-guide-shot').innerHTML = html.replace(/ (?:id|onclick|title)="[^"]*"/g, '');
+    changeThemeMark();
+    document.getElementById('theme-guide-overlay').style.display = 'flex';
+    localStorage.setItem('theme-guide-seen', '1');
+    document.addEventListener('keydown', themeGuideKey);
+    setTimeout(function() { const b = document.getElementById('theme-guide-ok'); if (b) b.focus({ preventScroll: true }); }, 50);
+  }
+  function themeGuideKey(e) { if (e.key === 'Escape') themeGuideClose(); }
+  function themeGuideClose(openMenu) {
+    document.removeEventListener('keydown', themeGuideKey);
+    document.getElementById('theme-guide-overlay').style.display = 'none';
+    document.getElementById('theme-guide-shot').innerHTML = '';
+    // 이 단추를 누른 클릭이 문서까지 올라가 메뉴를 바로 닫지 않게 한 박자 뒤에 연다
+    if (openMenu) setTimeout(function() { document.getElementById('theme-menu-dropdown').style.display = 'block'; }, 0);
   }
   function closeThemeSheet() { document.getElementById('m-theme-sheet').classList.remove('open'); }
   function changeThemeMark() {
