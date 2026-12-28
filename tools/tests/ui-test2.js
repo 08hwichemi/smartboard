@@ -206,6 +206,20 @@ function check(label, cond, detail) {
   await pc.page.evaluate(() => switchMainTab('halfcal')); await wait(300);
   const halfPos = await calBtns('#search-tt-widget');
   check('캘린더/1/2 캘린더 버튼 위치·크기 같음', calPos.length === 8 && JSON.stringify(calPos) === JSON.stringify(halfPos), { calPos, halfPos });
+  // 글씨 크기 A-/A+: 캘린더와 1/2 캘린더가 같은 값을 써서 어느 쪽에서 눌러도 둘 다 바뀜
+  const fz = () => pc.page.evaluate(() => {
+    const px = (sel) => { const e = document.createElement('div'); e.className = sel; document.body.appendChild(e); const v = parseFloat(getComputedStyle(e).fontSize); e.remove(); return v; };
+    return [px('big-cal-memo'), px('half-cal-memo')];
+  });
+  const fz0 = await fz();
+  await pc.page.click('#half-cal-nav button[onclick*="changeFontSize"]:nth-of-type(2)'); await wait(100);
+  const fz1 = await fz();
+  await pc.page.evaluate(() => switchMainTab('cal')); await wait(300);
+  await pc.page.click('#left-bottom-cal .m-cal-fz-desktop[onclick*=", 1)"]'); await wait(100);
+  const fz2 = await fz();
+  check('1/2 캘린더 A+ → 캘린더 글씨도 같이 커짐', fz1[0] === fz0[0] + 1 && fz1[1] === fz0[1] + 1, { fz0, fz1 });
+  check('캘린더 A+ → 1/2 캘린더 글씨도 같이 커짐', fz2[0] === fz1[0] + 1 && fz2[1] === fz1[1] + 1, { fz1, fz2 });
+  await pc.page.evaluate(() => { changeFontSize('cal', -1); changeFontSize('cal', -1); });
   await pc.page.evaluate(() => switchMainTab('tt')); await wait(200);
 
   const allErrors = pages.flatMap(p => (p.errors || []).map(e => p.name + ': ' + e));
