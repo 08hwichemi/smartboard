@@ -205,7 +205,7 @@ function check(label, cond, detail) {
   const calPos = await calBtns('#left-bottom-cal');
   await pc.page.evaluate(() => switchMainTab('halfcal')); await wait(300);
   const halfPos = await calBtns('#search-tt-widget');
-  check('캘린더/1/2 캘린더 버튼 위치·크기 같음', calPos.length === 8 && JSON.stringify(calPos) === JSON.stringify(halfPos), { calPos, halfPos });
+  check('캘린더/1/2 캘린더 버튼 위치·크기 같음', calPos.length === 9 && JSON.stringify(calPos) === JSON.stringify(halfPos), { calPos, halfPos });
   await pc.page.evaluate(() => switchMainTab('tt')); await wait(200);
 
   const allErrors = pages.flatMap(p => (p.errors || []).map(e => p.name + ': ' + e));

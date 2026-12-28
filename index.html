@@ -2326,7 +2326,7 @@
     html[data-design] #search-tt-widget .widget-title { gap: 6px; }
     html[data-design] #search-tt-widget .widget-title > :not(.tab-switch) { min-width: 0; flex: 0 1 auto; }
     html[data-design] #search-teacher-picker .tc-wrap, html[data-design] #search-teacher-picker > select { flex: 1 1 64px; min-width: 64px; max-width: 96px; width: auto !important; }
-    html[data-design] :is(#main-dashboard, #m-content) #search-tt-widget .tab-btn { padding-left: 7px !important; padding-right: 7px !important; }
+    html[data-design] :is(#main-dashboard, #m-content) :is(#search-tt-widget, #left-bottom-cal) .tab-btn { padding-left: 7px !important; padding-right: 7px !important; }
     html[data-design] :is(#main-dashboard, #m-content) .widget { --k: var(--d-band-a); --k-text: var(--accent-color); --k-soft: var(--accent-soft); }
     html[data-design] :is(#main-dashboard, #m-content) .widget.w-accent-b { --k: var(--d-band-b); --k-text: var(--accent-secondary-text); --k-soft: var(--accent-secondary-soft); }
 
@@ -2344,19 +2344,28 @@
     html[data-design="tab"] :is(#main-dashboard, #m-content) #active-semester-label, html[data-design="band"] :is(#main-dashboard, #m-content) #active-semester-label { background: color-mix(in srgb, var(--d-on-band) 16%, transparent) !important; color: inherit !important; }
     html[data-design="tab"] :is(#main-dashboard, #m-content) .tab-switch { align-self: stretch; gap: 3px; padding: 0; background: none; border: 0; border-radius: 0; overflow: visible; }
     html[data-design="tab"] :is(#main-dashboard, #m-content) .tab-btn { padding: 0 12px !important; border-radius: 10px 10px 0 0; background: color-mix(in srgb, var(--k) 32%, var(--card-bg)); color: var(--text-main); box-shadow: none; }
-    html[data-design="tab"] :is(#main-dashboard, #m-content) #search-tt-widget .tab-btn { padding: 0 9px !important; }
-    @media (max-width: 1500px) { /* 노트북: 탭 세 개와 선생님 고르기가 한 줄에 들어가도록 더 좁힘 */
-      html[data-design] :is(#main-dashboard, #m-content) #search-tt-widget .tab-btn { padding-left: 5px !important; padding-right: 5px !important; font-size: 11.5px; letter-spacing: -0.3px; }
-      html[data-design] :is(#main-dashboard, #m-content) #search-tt-widget .tab-switch { gap: 2px; }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) :is(#search-tt-widget, #left-bottom-cal) .tab-btn { padding: 0 9px !important; }
+    @media (max-width: 1700px) { /* 노트북: 탭 세 개와 선생님 고르기(또는 글자 크기·달 이동)가 한 줄에 들어가도록 더 좁힘 */
+      html[data-design] :is(#main-dashboard, #m-content) :is(#search-tt-widget, #left-bottom-cal) .tab-btn { padding-left: 5px !important; padding-right: 5px !important; font-size: 11.5px; letter-spacing: -0.3px; }
+      html[data-design] :is(#main-dashboard, #m-content) :is(#search-tt-widget, #left-bottom-cal) .tab-switch { gap: 2px; }
       html[data-design] #search-teacher-picker .tc-wrap, html[data-design] #search-teacher-picker > select { min-width: 50px; }
       html[data-design] #search-teacher-picker > .top-btn { padding: 2px 4px !important; }
       html[data-design] #search-tt-widget .widget-title { gap: 4px; }
+      /* 캘린더·1/2 캘린더의 글자 크기·달 이동 줄: '가' 글자와 가운데 금을 빼서 자리를 만듦 */
+      html[data-design] :is(#half-cal-nav, #left-bottom-cal .widget-title) .fz-mid, html[data-design] :is(#half-cal-nav, #left-bottom-cal .widget-title) div[style*="width: 1px"] { display: none !important; }
+    }
+    @media (max-width: 1450px) { /* 더 좁은 노트북(1366): 탭의 작은 그림을 빼고 달 글자를 조금 줄임 */
+      html[data-design] :is(#search-tt-widget, #left-bottom-cal) .tab-btn svg { display: none; }
+      html[data-design] :is(#search-tt-widget, #left-bottom-cal) .tab-btn { padding-left: 4px !important; padding-right: 4px !important; }
+      html[data-design] :is(#half-cal-month-label, #big-cal-month-label) { min-width: 52px !important; font-size: 13px !important; }
+      html[data-design] :is(#half-cal-nav, #left-bottom-cal .widget-title > div) { gap: 2px !important; }
     }
     html[data-design="tab"] :is(#main-dashboard, #m-content) .tab-btn.active { background: var(--k); color: var(--d-on-band); }
     /* 할 일: 첫 줄(업무·상담 탭)이 색인 줄, 둘째 줄(도구)은 카드 안 */
     /* 색인 탭·걸친 제목은 카드 바탕이 내용 뒤에 깔리는 구조라, 낮은 화면에서 시간표가 카드 아래로 넘치면 아래 카드 위에 겹쳐 보임 → 카드에서 잘라 냄 */
     html[data-design="tab"] :is(#main-dashboard, #m-content) .timetable-widget, html[data-design="legend"] :is(#main-dashboard, #m-content) .timetable-widget, html[data-design="tab"] #staff-grid .widget, html[data-design="legend"] #staff-grid .widget { overflow: hidden; overflow: clip; }
     html[data-design="tab"] :is(#main-dashboard, #m-content) #left-bottom-cal::before { border-radius: 12px; }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) #staff-grid .widget { --tabh: 28px; } /* 칸이 작아서 색인도 낮게 */
     html[data-design="tab"] :is(#main-dashboard, #m-content) #staff-grid .staff-tt-title { height: var(--tabh); margin: 0 -14px 8px; padding-right: 2px; align-items: stretch; }
     html[data-design="tab"] :is(#main-dashboard, #m-content) #staff-grid .staff-tt-title > :first-child { padding: 0 14px 0 12px; border-radius: 10px 10px 0 0; background: var(--k); color: var(--d-on-band); }
     html[data-design="tab"] :is(#main-dashboard, #m-content) #staff-grid .staff-tt-title > :not(:first-child) { align-self: center; }
