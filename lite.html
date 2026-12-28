@@ -1,6 +1,6 @@
 <!-- 이 파일은 tools/개인판만들기.py가 index.html에서 만든 것입니다. 직접 고치지 말고 index.html을 고친 뒤 다시 만드세요. -->
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-design="tab">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,17 +19,20 @@
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <style>
     :root {
-      --bg-color: #F4F5F7; --card-bg: #FFFFFF; --text-main: #191C24; --text-sub: #767C8C; --border-color: #E3E5EA; --accent-color: #1F3A5F; --tt-bg: #EDEFF3;
-      --accent-soft: #E7ECF3; --on-accent: #FFFFFF; --alert: #A03A22; --alert-bg: #FBEAE5; --alert-border: #E9BCAE;
-      --accent-secondary: #E07A3D; --accent-secondary-soft: #FDECE0; --accent-secondary-text: #B85A22; --on-accent-secondary: #FFFFFF;
+      /* 처음 색 = 파스텔 하늘(2026-12 디자인 개편). 예전 기본색(남색)은 아래 [data-theme="navy"] */
+      --bg-color: #EEF4FB; --card-bg: #FFFFFF; --text-main: #1F2D40; --text-sub: #6B7C93; --border-color: #D9E5F2; --accent-color: #3F6FA8; --tt-bg: #E6EFF9;
+      --accent-soft: #DDEAF8; --on-accent: #FFFFFF; --alert: #A8442B; --alert-bg: #FBEAE5; --alert-border: #E9BCAE;
+      --accent-secondary: #E89A7B; --accent-secondary-soft: #FCE9E0; --accent-secondary-text: #B25A38; --on-accent-secondary: #3A1D10;
       --fz-tt: 13px; --fz-noti: 16px; --fz-todo: 13px; --fz-cal: 11px; --fz-halfcal: 9px; --fz-roster: 11px; --fz-hwp: 12px; --fz-sgb: 13px;
       --fz-tt-mobile: 14px; --fz-cal-mobile: 14px; --fz-staff-tt: 12px;
     }
+    [data-theme="navy"] { --bg-color: #F4F5F7; --card-bg: #FFFFFF; --text-main: #191C24; --text-sub: #767C8C; --border-color: #E3E5EA; --accent-color: #1F3A5F; --tt-bg: #EDEFF3; --accent-soft: #E7ECF3; --alert: #A03A22; --alert-bg: #FBEAE5; --alert-border: #E9BCAE;
+      --accent-secondary: #E07A3D; --accent-secondary-soft: #FDECE0; --accent-secondary-text: #B85A22; --on-accent-secondary: #FFFFFF; }
     [data-theme="milky"] { --bg-color: #FAF6EF; --card-bg: #FFFDF8; --text-main: #3B342A; --text-sub: #8A7B62; --border-color: #EAE1D2; --accent-color: #9A5B2E; --tt-bg: #F3ECDF; --accent-soft: #F3E7D8; --alert: #9A4A1C; --alert-bg: #FBEDE3; --alert-border: #E7B996;
       --accent-secondary: #2E8F8F; --accent-secondary-soft: #E3F3F3; --accent-secondary-text: #1F6B6B; --on-accent-secondary: #FFFFFF; }
     [data-theme="mint"] { --bg-color: #F2F7F6; --card-bg: #FFFFFF; --text-main: #1B3B36; --text-sub: #6E8B85; --border-color: #DCEAE7; --accent-color: #1F6E5C; --tt-bg: #E9F2F0; --accent-soft: #E3F1ED; --alert: #A5471F; --alert-bg: #FBEDE5; --alert-border: #E9BBA0;
       --accent-secondary: #E2725B; --accent-secondary-soft: #FBE7E1; --accent-secondary-text: #B84B34; --on-accent-secondary: #FFFFFF; }
-    [data-theme="dark"] { --bg-color: #14161B; --card-bg: #1B1E24; --text-main: #E7E9ED; --text-sub: #8A8F9C; --border-color: #2A2D35; --accent-color: #4C8DC2; --tt-bg: #1E212A; --accent-soft: #1E2A38; --alert: #E08469; --alert-bg: #2B1B17; --alert-border: #5C2E22;
+    [data-theme="dark"] { --bg-color: #0E1014; --card-bg: #20242C; --text-main: #ECEEF2; --text-sub: #9AA1AE; --border-color: #363C48; --accent-color: #5B9BD1; --tt-bg: #2B303A; --accent-soft: #22344A; --on-accent: #0E1620; --alert: #E08469; --alert-bg: #2B1B17; --alert-border: #5C2E22;
       --accent-secondary: #E8B34C; --accent-secondary-soft: #3A2F1A; --accent-secondary-text: #F0C468; --on-accent-secondary: #2B2107; }
     [data-theme="wine"] { --bg-color: #FAF3F4; --card-bg: #FFFFFF; --text-main: #3A2226; --text-sub: #8C6870; --border-color: #ECD9DC; --accent-color: #7A2E3A; --tt-bg: #F5E9EA; --accent-soft: #F3E1E4; --alert: #A23B2E; --alert-bg: #FBEAE6; --alert-border: #E9BEB3;
       --accent-secondary: #D4A24C; --accent-secondary-soft: #FBF0DC; --accent-secondary-text: #96731F; --on-accent-secondary: #4A3510; }
@@ -2293,6 +2296,275 @@
     #lite-roster-tools { display: none; flex-direction: column; gap: 6px; padding: 8px 0 10px; border-bottom: 1px dashed var(--border-color); margin-bottom: 6px; }
     html.lite #lite-roster-tools { display: flex; }
     #lite-roster-tools textarea { width: 100%; box-sizing: border-box; min-height: 90px; font: inherit; font-size: 12px; padding: 6px 8px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-color); color: var(--text-main); resize: vertical; }
+    /* ================= 카드 디자인 6가지 (html[data-design]) =================
+       색 테마(data-theme)와 따로 고른다. 자리와 크기는 그대로 두고 카드의 겉모습만 바꾼다.
+       tab 색인 탭(기본) · band 머리띠 · tint 색면 · frame 어두운 틀 · legend 걸친 제목 · float 뜬 카드
+       색은 모두 테마 색에서 섞어 만들므로(--d-*) 어느 테마·오늘의 랜덤에서도 그대로 쓴다. */
+    :root {
+      --d-band-a: #BCD6F2; --d-band-b: #F6CDB8; --d-on-band: #1F2D40; --d-frame: #34557F; /* 처음 색(파스텔 하늘) */
+      --d-deep: color-mix(in srgb, var(--bg-color) 93%, var(--text-main)); --d-page: var(--card-bg);
+      --d-edge: color-mix(in srgb, var(--text-main) 20%, var(--card-bg));
+      --d-tint-1: color-mix(in srgb, var(--accent-color) 12%, var(--card-bg)); --d-tint-2: color-mix(in srgb, #2E9C6E 13%, var(--card-bg));
+      --d-tint-3: color-mix(in srgb, #E2AE2C 15%, var(--card-bg)); --d-tint-4: color-mix(in srgb, var(--accent-secondary) 15%, var(--card-bg));
+    }
+    /* 파스텔: 바탕과 카드 머리는 옅게, 글자와 버튼은 같은 계열의 진한 색 */
+    [data-theme="p-pink"] { --bg-color: #FBF1F3; --card-bg: #FFFFFF; --text-main: #3A2530; --text-sub: #8A6E79; --border-color: #F0DCE2; --accent-color: #B4566F; --tt-bg: #F8E8EC; --accent-soft: #F8E1E8; --alert: #A8442B; --alert-bg: #FBEAE5; --alert-border: #E9BCAE;
+      --accent-secondary: #6E9CC4; --accent-secondary-soft: #E2EEF8; --accent-secondary-text: #3F6F9C; --on-accent-secondary: #14283A;
+      --d-band-a: #F5C6D3; --d-band-b: #C5DCF0; --d-on-band: #3A2530; --d-frame: #7E3F52; }
+    [data-theme="p-sage"] { --bg-color: #F1F6F0; --card-bg: #FFFFFF; --text-main: #22332A; --text-sub: #6C8073; --border-color: #DCE8DC; --accent-color: #4E7D5B; --tt-bg: #E7F0E6; --accent-soft: #DEEDDD; --alert: #A8442B; --alert-bg: #FBEAE5; --alert-border: #E9BCAE;
+      --accent-secondary: #E0A458; --accent-secondary-soft: #FBEFD9; --accent-secondary-text: #96651A; --on-accent-secondary: #3A2A0C;
+      --d-band-a: #C4E0C6; --d-band-b: #F3DDAE; --d-on-band: #22332A; --d-frame: #37563F; }
+    [data-theme="p-lav"] { --bg-color: #F4F1FA; --card-bg: #FFFFFF; --text-main: #2C2640; --text-sub: #776F8F; --border-color: #E2DDF0; --accent-color: #6F5FA8; --tt-bg: #ECE8F6; --accent-soft: #E6E0F5; --alert: #A8442B; --alert-bg: #FBEAE5; --alert-border: #E9BCAE;
+      --accent-secondary: #E596A8; --accent-secondary-soft: #FBE4EA; --accent-secondary-text: #AD4D66; --on-accent-secondary: #3D1620;
+      --d-band-a: #D3C9EF; --d-band-b: #F6C9D4; --d-on-band: #2C2640; --d-frame: #4B3F78; }
+    /* 진한 테마들은 머리 색을 테마 색에서 그대로 만든다(위 :root의 파스텔 값을 되돌림) */
+    [data-theme="navy"], [data-theme="milky"], [data-theme="mint"], [data-theme="wine"], [data-theme="lavender"], [data-theme="slate"], [data-theme="forest"], [data-theme="amber"], [data-theme="coral"], [data-theme="sky"], [data-theme="random"], [data-theme="dark"] {
+      --d-band-a: var(--accent-color); --d-band-b: color-mix(in srgb, var(--accent-secondary-text) 86%, #000); --d-on-band: #FFFFFF; --d-frame: color-mix(in srgb, var(--accent-color) 58%, #000); }
+    [data-theme="dark"] { --d-band-a: #2F6695; --d-band-b: #8A6414; --d-frame: #06080B; --d-deep: #0B0D11; --d-page: var(--bg-color); }
+
+    .d-cap { display: none; }
+    /* 시간표 찾기 제목 줄: 칸이 좁은 화면(노트북)에서 선생님 고르기가 카드 밖으로 밀려 나가지 않게 줄어들도록 */
+    html[data-design] #search-tt-widget .widget-title { gap: 6px; }
+    html[data-design] #search-tt-widget .widget-title > :not(.tab-switch) { min-width: 0; flex: 0 1 auto; }
+    html[data-design] #search-teacher-picker .tc-wrap, html[data-design] #search-teacher-picker > select { flex: 1 1 64px; min-width: 64px; max-width: 96px; width: auto !important; }
+    html[data-design] :is(#main-dashboard, #m-content) #search-tt-widget .tab-btn { padding-left: 7px !important; padding-right: 7px !important; }
+    html[data-design] :is(#main-dashboard, #m-content) .widget { --k: var(--d-band-a); --k-text: var(--accent-color); --k-soft: var(--accent-soft); }
+    html[data-design] :is(#main-dashboard, #m-content) .widget.w-accent-b { --k: var(--d-band-b); --k-text: var(--accent-secondary-text); --k-soft: var(--accent-secondary-soft); }
+
+    /* ---------- 색인 탭 ---------- */
+    /* 카드 바탕(::before, z-index:-1)이 대시보드 바탕 위·내용 아래에 깔리도록 대시보드를 쌓임 기준으로 둔다.
+       카드 자체는 기준으로 만들지 않는다 — D-day 설정처럼 카드 밖으로 나오는 작은 창이 옆 카드에 가려지지 않게. */
+    html[data-design="tab"] #main-dashboard, html[data-design="tab"] #m-content { background: var(--d-deep); isolation: isolate; }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) .widget { --tabh: 32px; padding: 0 14px 12px !important; background: none; border: 0; border-radius: 0; }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) .widget::before { content: ""; position: absolute; inset: calc(var(--tabh) - 1px) 0 0 0; z-index: -1; background: var(--card-bg); border: 1px solid var(--d-edge); border-top: 2px solid var(--k); border-radius: 0 12px 12px 12px; pointer-events: none; }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) .widget-title { height: var(--tabh) !important; margin: 0 -14px 10px !important; padding: 0 2px 0 0 !important; border-bottom: 0 !important; align-items: stretch; }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) .widget-title > :first-child:not(.tab-switch) { display: flex; align-items: center; padding: 0 14px 0 12px; border-radius: 10px 10px 0 0; background: var(--k); color: var(--d-on-band); font-weight: 700; white-space: nowrap; min-width: 0; }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) .widget-title > :first-child .w-chip { color: inherit; opacity: .85; }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) .widget-title > :not(:first-child) { align-self: center; }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) #my-tt-name, html[data-design="band"] :is(#main-dashboard, #m-content) #my-tt-name { color: inherit !important; }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) #active-semester-label, html[data-design="band"] :is(#main-dashboard, #m-content) #active-semester-label { background: color-mix(in srgb, var(--d-on-band) 16%, transparent) !important; color: inherit !important; }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) .tab-switch { align-self: stretch; gap: 3px; padding: 0; background: none; border: 0; border-radius: 0; overflow: visible; }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) .tab-btn { padding: 0 12px !important; border-radius: 10px 10px 0 0; background: color-mix(in srgb, var(--k) 32%, var(--card-bg)); color: var(--text-main); box-shadow: none; }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) #search-tt-widget .tab-btn { padding: 0 9px !important; }
+    @media (max-width: 1500px) { /* 노트북: 탭 세 개와 선생님 고르기가 한 줄에 들어가도록 더 좁힘 */
+      html[data-design] :is(#main-dashboard, #m-content) #search-tt-widget .tab-btn { padding-left: 5px !important; padding-right: 5px !important; font-size: 11.5px; letter-spacing: -0.3px; }
+      html[data-design] :is(#main-dashboard, #m-content) #search-tt-widget .tab-switch { gap: 2px; }
+      html[data-design] #search-teacher-picker .tc-wrap, html[data-design] #search-teacher-picker > select { min-width: 50px; }
+      html[data-design] #search-teacher-picker > .top-btn { padding: 2px 4px !important; }
+      html[data-design] #search-tt-widget .widget-title { gap: 4px; }
+    }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) .tab-btn.active { background: var(--k); color: var(--d-on-band); }
+    /* 할 일: 첫 줄(업무·상담 탭)이 색인 줄, 둘째 줄(도구)은 카드 안 */
+    /* 색인 탭·걸친 제목은 카드 바탕이 내용 뒤에 깔리는 구조라, 낮은 화면에서 시간표가 카드 아래로 넘치면 아래 카드 위에 겹쳐 보임 → 카드에서 잘라 냄 */
+    html[data-design="tab"] :is(#main-dashboard, #m-content) .timetable-widget, html[data-design="legend"] :is(#main-dashboard, #m-content) .timetable-widget, html[data-design="tab"] #staff-grid .widget, html[data-design="legend"] #staff-grid .widget { overflow: hidden; overflow: clip; }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) #left-bottom-cal::before { border-radius: 12px; }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) #staff-grid .staff-tt-title { height: var(--tabh); margin: 0 -14px 8px; padding-right: 2px; align-items: stretch; }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) #staff-grid .staff-tt-title > :first-child { padding: 0 14px 0 12px; border-radius: 10px 10px 0 0; background: var(--k); color: var(--d-on-band); }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) #staff-grid .staff-tt-title > :not(:first-child) { align-self: center; }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) #staff-grid .staff-tt-name, html[data-design="band"] :is(#main-dashboard, #m-content) #staff-grid .staff-tt-name { color: inherit; }
+    html[data-design="band"] :is(#main-dashboard, #m-content) #staff-grid .staff-tt-title { height: auto; min-height: 36px; margin: -12px -14px 8px; padding: 4px 8px 4px 14px; border-radius: 9px 9px 0 0; background: var(--k); color: var(--d-on-band); }
+    html[data-design="legend"] :is(#main-dashboard, #m-content) #staff-grid .staff-tt-title { height: var(--hh); margin: 0 -6px 6px; }
+    html[data-design="legend"] :is(#main-dashboard, #m-content) #staff-grid .staff-tt-title > * { padding: 0 6px; background: var(--d-page); }
+    html[data-design="legend"] :is(#main-dashboard, #m-content) #staff-grid .staff-tt-name { color: var(--k-text); }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) #todo-work-widget > div:first-child { height: var(--tabh); margin: 0 -14px 8px !important; padding-right: 2px; align-items: stretch !important; }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) #todo-work-widget > div:first-child > .top-btn { align-self: center; }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) #todo-work-widget > .widget-title { height: auto !important; margin: 0 0 6px !important; padding: 0 0 6px !important; align-items: center; }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) #todo-work-widget > .widget-title > :first-child { padding: 0; border-radius: 0; background: none; color: inherit; }
+    /* 큰 캘린더: 오른쪽 반에 탭이 오도록 둔 2단 틀이 색인 줄 */
+    html[data-design="tab"] :is(#main-dashboard, #m-content) #left-bottom-cal > div:first-child { height: var(--tabh); margin: 0 -14px 10px !important; }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) #left-bottom-cal > div:first-child > .widget-title { margin: 0 !important; padding-left: 0 !important; }
+    /* 뉴스: 분류 버튼은 색인 아래 줄로 */
+    html[data-design="tab"] :is(#main-dashboard, #m-content) #news-widget > .widget-title { height: auto !important; flex-wrap: wrap; row-gap: 8px !important; margin-bottom: 6px !important; }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) #news-widget > .widget-title > :first-child { height: var(--tabh); }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) #news-tab-switch { flex: 0 0 100%; justify-content: flex-start !important; padding: 0 14px; box-sizing: border-box; }
+    /* 즐겨찾기 + D-day는 한 상자, 시계는 "오늘" 색인 */
+    html[data-design="tab"] :is(#main-dashboard, #m-content) #fav-widget { --tabh: 28px; padding: 0 12px 10px !important; }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) #fav-widget::before { border-bottom: 0; border-radius: 0 12px 0 0; }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) #fav-widget .widget-title { margin: 0 -12px 8px !important; }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) #dday-panel { flex-basis: 54px !important; margin-top: -8px; padding: 0 12px !important; }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) #dday-panel::before { top: 0; border-top: 0; border-radius: 0 0 12px 12px; }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) #dday-panel::after { content: ""; position: absolute; top: 0; left: 12px; right: 12px; height: 1px; background: var(--border-color); }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) #dday-panel .dday-row { flex-basis: 52px; }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) .top-bar-widget { --tabh: 28px; padding: var(--tabh) 16px 0 !important; }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) .top-bar-widget > .d-cap { display: flex; position: absolute; top: 0; left: 0; height: var(--tabh); align-items: center; gap: 6px; padding: 0 14px 0 12px; border-radius: 10px 10px 0 0; background: var(--k); color: var(--d-on-band); font-size: 14px; font-weight: 700; }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) .top-bar-widget > div[style*="140px"] { height: 116px !important; }
+
+    /* ---------- 머리띠 ---------- */
+    html[data-design="band"] #main-dashboard, html[data-design="band"] #m-content { background: var(--d-deep); }
+    html[data-design="band"] :is(#main-dashboard, #m-content) .widget { padding: 12px 14px !important; border: 1px solid var(--d-edge); }
+    html[data-design="band"] :is(#main-dashboard, #m-content) .widget-title, html[data-design="band"] :is(#main-dashboard, #m-content) #todo-work-widget > div:first-child, html[data-design="band"] :is(#main-dashboard, #m-content) #left-bottom-cal > div:first-child { height: auto !important; min-height: 40px; box-sizing: border-box; margin: -12px -14px 10px !important; padding: 5px 10px 5px 14px !important; border-bottom: 0 !important; border-radius: 9px 9px 0 0; background: var(--k); color: var(--d-on-band); }
+    html[data-design="band"] :is(#main-dashboard, #m-content) .widget-title .w-chip { color: inherit; opacity: .85; }
+    html[data-design="band"] :is(#main-dashboard, #m-content) .widget-title .top-btn, html[data-design="band"] :is(#main-dashboard, #m-content) #todo-work-widget > div:first-child > .top-btn { background: color-mix(in srgb, var(--d-on-band) 16%, transparent); border-color: transparent; color: inherit; }
+    html[data-design="band"] :is(#main-dashboard, #m-content) .tab-switch { gap: 12px; padding: 0; background: none; border: 0; border-radius: 0; }
+    html[data-design="band"] :is(#main-dashboard, #m-content) .tab-btn { padding: 4px 2px !important; border-radius: 0; border-bottom: 2px solid transparent; background: none; color: color-mix(in srgb, var(--d-on-band) 78%, transparent); box-shadow: none; }
+    html[data-design="band"] :is(#main-dashboard, #m-content) .tab-btn.active { color: var(--d-on-band); border-bottom-color: var(--d-on-band); }
+    html[data-design="band"] :is(#main-dashboard, #m-content) .widget-title .mini-select { border-color: transparent; }
+    html[data-design="band"] :is(#main-dashboard, #m-content) #meal-kcal { color: inherit !important; opacity: .85; }
+    html[data-design="band"] :is(#main-dashboard, #m-content) #news-tab-switch .news-tab-btn { border-color: transparent; background: color-mix(in srgb, var(--d-on-band) 16%, transparent); color: inherit; }
+    html[data-design="band"] :is(#main-dashboard, #m-content) #news-tab-switch .news-tab-btn.active { background: var(--d-on-band); color: var(--k); }
+    html[data-design="band"] :is(#main-dashboard, #m-content) #todo-work-widget > .widget-title, html[data-design="band"] :is(#main-dashboard, #m-content) #left-bottom-cal > div:first-child > .widget-title { min-height: 0; margin: 0 0 6px !important; padding: 0 0 6px !important; border-radius: 0; background: none; color: inherit; }
+    html[data-design="band"] :is(#main-dashboard, #m-content) .m-pane #todo-work-widget > div:first-child { display: none !important; } /* 휴대폰: 탭도 이름 바꾸기도 없는 빈 줄 */
+    html[data-design="band"] :is(#main-dashboard, #m-content) #todo-work-widget > div:first-child .todo-bdg { background: var(--d-on-band); color: var(--k); }
+    html[data-design="band"] :is(#main-dashboard, #m-content) #todo-work-widget > .widget-title .top-btn { background: var(--card-bg); border-color: var(--border-color); color: var(--text-main); }
+    html[data-design="band"] :is(#main-dashboard, #m-content) #left-bottom-cal > div:first-child > .widget-title { margin: 0 !important; padding: 0 0 0 15px !important; }
+    html[data-design="band"] :is(#main-dashboard, #m-content) #left-bottom-cal > div:first-child { align-items: center; }
+    html[data-design="band"] :is(#main-dashboard, #m-content) #fav-widget, html[data-design="band"] :is(#main-dashboard, #m-content) #dday-panel, html[data-design="band"] :is(#main-dashboard, #m-content) .top-bar-widget { padding-top: 0 !important; padding-bottom: 0 !important; }
+    html[data-design="band"] :is(#main-dashboard, #m-content) #fav-widget { padding-bottom: 9px !important; }
+    html[data-design="band"] :is(#main-dashboard, #m-content) #fav-widget .widget-title { min-height: 30px; margin: 0 -14px 6px !important; padding: 2px 8px 2px 14px !important; }
+    html[data-design="band"] :is(#main-dashboard, #m-content) #dday-panel, html[data-design="band"] :is(#main-dashboard, #m-content) .top-bar-widget { border-top: 4px solid var(--k); }
+
+    /* ---------- 색면: 세로 줄마다 한 색 ---------- */
+    html[data-design="tint"] #main-dashboard, html[data-design="tint"] #m-content { background: var(--d-page); }
+    html[data-design="tint"] :is(#main-dashboard, #m-content) .widget { border: 0; border-radius: 18px; background: var(--tint, var(--d-tint-3)); }
+    html[data-design="tint"] :is(#main-dashboard, #m-content) #fav-widget, html[data-design="tint"] :is(#main-dashboard, #m-content) #dday-panel, html[data-design="tint"] :is(#main-dashboard, #m-content) #my-tt-widget, html[data-design="tint"] :is(#main-dashboard, #m-content) #staff-grid .widget:nth-child(4n+1) { --tint: var(--d-tint-1); }
+    html[data-design="tint"] :is(#main-dashboard, #m-content) .top-bar-widget, html[data-design="tint"] :is(#main-dashboard, #m-content) #search-tt-widget, html[data-design="tint"] :is(#main-dashboard, #m-content) #left-bottom-cal, html[data-design="tint"] :is(#main-dashboard, #m-content) #staff-grid .widget:nth-child(4n+2) { --tint: var(--d-tint-2); }
+    html[data-design="tint"] :is(#main-dashboard, #m-content) #todo-work-widget, html[data-design="tint"] :is(#main-dashboard, #m-content) #staff-grid .widget:nth-child(4n) { --tint: var(--d-tint-4); }
+    html[data-design="tint"] :is(#main-dashboard, #m-content) .widget-title { border-bottom-color: color-mix(in srgb, var(--text-main) 12%, transparent); }
+    html[data-design="tint"] :is(#main-dashboard, #m-content) .top-btn, html[data-design="tint"] :is(#main-dashboard, #m-content) .mini-select, html[data-design="tint"] :is(#main-dashboard, #m-content) .tab-switch, html[data-design="tint"] :is(#main-dashboard, #m-content) .tab-btn, html[data-design="float"] :is(#main-dashboard, #m-content) .top-btn, html[data-design="float"] :is(#main-dashboard, #m-content) .mini-select, html[data-design="float"] :is(#main-dashboard, #m-content) .tab-switch, html[data-design="float"] :is(#main-dashboard, #m-content) .tab-btn { border-radius: 999px; }
+    html[data-design="tint"] :is(#main-dashboard, #m-content) .tab-switch { background: color-mix(in srgb, var(--card-bg) 55%, transparent); border-color: transparent; }
+    html[data-design="tint"] :is(#main-dashboard, #m-content) .fav-cell:not(.fav-fixed):not(.empty) { background: var(--card-bg); }
+
+    /* ---------- 어두운 틀: 메뉴와 위쪽 바만 진하게 ---------- */
+    html[data-design="frame"] #main-dashboard, html[data-design="frame"] #m-content { background: var(--d-deep); }
+    html[data-design="frame"] :is(#main-dashboard, #m-content) .widget { border: 1px solid var(--d-edge); border-radius: 12px; }
+    html[data-design="frame"] #app-rail, html[data-design="frame"] .top-bar-row, html[data-design="frame"] #m-header { --f-ink: #F1F3F7; --f-sub: color-mix(in srgb, #FFFFFF 72%, var(--d-frame)); --f-btn: rgba(255, 255, 255, .12); --f-hot: color-mix(in srgb, var(--accent-secondary) 50%, #FFFFFF); background: var(--d-frame); border-color: transparent; color: var(--f-ink); }
+    html[data-design="frame"] #app-rail .rail-item, html[data-design="frame"] #app-rail .rail-sep { color: var(--f-sub); }
+    html[data-design="frame"] #app-rail .rail-item:hover { background: var(--f-btn); color: var(--f-ink); }
+    html[data-design="frame"] #app-rail .rail-item.active { background: var(--f-ink); color: var(--d-frame); }
+    html[data-design="frame"] .top-bar-row .main-title, html[data-design="frame"] .top-bar-row .tc-time, html[data-design="frame"] #m-header .m-title, html[data-design="frame"] #m-menu-btn { color: var(--f-ink); }
+    html[data-design="frame"] #m-header #m-duty-alert-slot, html[data-design="frame"] #m-header #m-duty-alert-slot * { color: var(--f-sub) !important; }
+    html[data-design="frame"] .top-bar-row .ver-badge, html[data-design="frame"] .top-bar-row .tc-label { color: var(--f-sub); }
+    html[data-design="frame"] .top-bar-row .credit-badge { background: rgba(255, 255, 255, .2); color: var(--f-ink); }
+    html[data-design="frame"] .top-bar-row .tc-main { color: var(--f-hot); }
+    html[data-design="frame"] .top-bar-row .top-center-progress-track { background: rgba(255, 255, 255, .2); border-color: transparent; }
+    html[data-design="frame"] .top-bar-row .top-center-progress { background: linear-gradient(90deg, transparent, var(--f-hot)); }
+    html[data-design="frame"] .top-bar-row .top-center-progress-dot { background: var(--f-hot); border-color: var(--d-frame); }
+    html[data-design="frame"] .top-bar-row > div > .qbtn, html[data-design="frame"] .top-bar-row > div > div > .qbtn, html[data-design="frame"] #theme-picker > .top-btn, html[data-design="frame"] .top-bar-row .user-chip { background: var(--f-btn); border-color: transparent; color: var(--f-ink); }
+    html[data-design="frame"] #theme-picker-swatch { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .75); }
+    html[data-design="frame"] .top-bar-row .tour-btn { border-color: var(--f-hot) !important; color: var(--f-hot) !important; }
+    html[data-design="frame"] .top-bar-row .user-chip > svg { stroke: var(--f-sub) !important; }
+    html[data-design="frame"] .top-bar-row > div > div[style*="width:1px"] { background: rgba(255, 255, 255, .22) !important; }
+
+    /* ---------- 걸친 제목: 제목이 테두리 선 위에 앉음 ---------- */
+    html[data-design="legend"] #main-dashboard, html[data-design="legend"] #m-content { background: var(--d-page); isolation: isolate; }
+    html[data-design="legend"] :is(#main-dashboard, #m-content) .widget { --hh: 28px; padding: 0 16px 12px !important; background: none; border: 0; }
+    html[data-design="legend"] :is(#main-dashboard, #m-content) .widget::before { content: ""; position: absolute; inset: calc(var(--hh) / 2) 0 0 0; z-index: -1; border: 1.5px solid color-mix(in srgb, var(--k) 62%, var(--card-bg)); border-radius: 12px; pointer-events: none; }
+    html[data-design="legend"] :is(#main-dashboard, #m-content) .widget-title, html[data-design="legend"] :is(#main-dashboard, #m-content) #todo-work-widget > div:first-child, html[data-design="legend"] :is(#main-dashboard, #m-content) #left-bottom-cal > div:first-child { height: var(--hh) !important; margin: 0 -6px 8px !important; padding: 0 !important; border-bottom: 0 !important; }
+    html[data-design="legend"] :is(#main-dashboard, #m-content) .widget-title > *, html[data-design="legend"] :is(#main-dashboard, #m-content) #todo-work-widget > div:first-child > * { padding-left: 6px; padding-right: 6px; background: var(--d-page); }
+    html[data-design="legend"] :is(#main-dashboard, #m-content) .widget-title > :first-child:not(.tab-switch) { color: var(--k-text); font-weight: 800; white-space: nowrap; }
+    html[data-design="legend"] :is(#main-dashboard, #m-content) .widget-title > :first-child .w-chip { color: inherit; }
+    html[data-design="legend"] :is(#main-dashboard, #m-content) .tab-switch { gap: 12px; padding: 0 6px; border: 0; border-radius: 0; background: var(--d-page); }
+    html[data-design="legend"] :is(#main-dashboard, #m-content) .tab-btn { padding: 4px 2px !important; border-radius: 0; border-bottom: 2px solid transparent; background: none; box-shadow: none; }
+    html[data-design="legend"] :is(#main-dashboard, #m-content) .tab-btn.active { color: var(--k-text); border-bottom-color: var(--k-text); }
+    html[data-design="legend"] :is(#main-dashboard, #m-content) #todo-work-widget > .widget-title { height: auto !important; margin: 0 0 6px !important; padding: 0 0 6px !important; }
+    html[data-design="legend"] :is(#main-dashboard, #m-content) #todo-work-widget > .widget-title > * { padding: 0; background: none; color: inherit; font-weight: inherit; }
+    html[data-design="legend"] :is(#main-dashboard, #m-content) #left-bottom-cal > div:first-child > .widget-title { margin: 0 !important; padding: 0 0 0 10px !important; }
+    html[data-design="legend"] :is(#main-dashboard, #m-content) #left-bottom-cal > div:first-child > * { background: none; }
+    html[data-design="legend"] :is(#main-dashboard, #m-content) #news-widget > .widget-title { height: auto !important; flex-wrap: wrap; row-gap: 6px !important; margin-bottom: 6px !important; }
+    html[data-design="legend"] :is(#main-dashboard, #m-content) #news-widget > .widget-title > :first-child { height: var(--hh); }
+    html[data-design="legend"] :is(#main-dashboard, #m-content) #news-tab-switch { flex: 0 0 calc(100% - 12px); margin: 0 6px; padding: 0; box-sizing: border-box; justify-content: flex-start !important; background: none; }
+    html[data-design="legend"] :is(#main-dashboard, #m-content) #fav-widget { --hh: 26px; padding: 0 12px 9px !important; }
+    html[data-design="legend"] :is(#main-dashboard, #m-content) #fav-widget .widget-title { margin: 0 -6px 6px !important; }
+    html[data-design="legend"] :is(#main-dashboard, #m-content) #dday-panel { --hh: 26px; flex-basis: 66px !important; padding: 20px 12px 0 !important; }
+    html[data-design="legend"] :is(#main-dashboard, #m-content) #dday-panel .dday-row { flex-basis: 44px; }
+    html[data-design="legend"] :is(#main-dashboard, #m-content) .top-bar-widget { padding: calc(var(--hh) / 2) 16px 0 !important; }
+    html[data-design="legend"] #main-dashboard .d-cap { display: flex; position: absolute; top: 0; left: 10px; height: var(--hh); align-items: center; gap: 6px; padding: 0 6px; background: var(--d-page); color: var(--k-text); font-size: 14px; font-weight: 800; }
+
+    /* ---------- 뜬 카드: 테두리 없이 그림자로 띄움 ---------- */
+    html[data-design="float"] #main-dashboard, html[data-design="float"] #m-content { background: var(--d-deep); }
+    html[data-design="float"] :is(#main-dashboard, #m-content) .widget { border: 0; border-radius: 22px; padding-left: 18px !important; padding-right: 18px !important; box-shadow: 0 1px 2px rgba(0, 0, 0, .07), 0 14px 30px -10px rgba(0, 0, 0, .24), inset 0 0 0 1px color-mix(in srgb, var(--text-main) 9%, transparent); }
+    html[data-design="float"] :is(#main-dashboard, #m-content) #fav-widget { padding-left: 14px !important; padding-right: 14px !important; }
+    html[data-design="float"] :is(#main-dashboard, #m-content) .widget-title { border-bottom: 0 !important; padding-bottom: 0 !important; }
+    html[data-design="float"] :is(#main-dashboard, #m-content) .widget-title .w-chip { width: 24px !important; height: 24px !important; border-radius: 50% !important; background: var(--k-soft); color: var(--k-text); }
+    html[data-design="float"] .top-bar-row { position: relative; z-index: 2; border-bottom-color: transparent; box-shadow: 0 1px 0 var(--border-color), 0 8px 18px -10px rgba(0, 0, 0, .2); }
+
+    /* ---------- 휴대폰: 제목 줄이 두 줄로 접히는 카드 ---------- */
+    html[data-design="tab"] :is(#main-dashboard, #m-content) .m-pane .widget-title { height: auto !important; align-items: flex-start; row-gap: 10px; }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) .m-pane .widget-title > :first-child:not(.tab-switch) { height: var(--tabh); }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) .m-pane .widget-title > :not(:first-child) { flex: 1 0 100%; justify-content: flex-end; padding: 0 14px; box-sizing: border-box; }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) .m-pane #left-bottom-cal, html[data-design="tab"] :is(#main-dashboard, #m-content) .m-pane #todo-work-widget { --tabh: 1px; padding-top: 12px !important; }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) .m-pane #left-bottom-cal::before, html[data-design="tab"] :is(#main-dashboard, #m-content) .m-pane #todo-work-widget::before { border-radius: 12px; }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) .m-pane #todo-work-widget > div:first-child, html[data-design="tab"] :is(#main-dashboard, #m-content) .m-pane #left-bottom-cal > div:first-child { height: auto; margin: 0 0 6px !important; }
+    html[data-design="tab"] :is(#main-dashboard, #m-content) .m-pane #left-bottom-cal .widget-title > * { flex: 0 1 auto; padding: 0; }
+    html[data-design="legend"] :is(#main-dashboard, #m-content) .m-pane .widget-title { height: auto !important; align-items: flex-start; row-gap: 8px; }
+    html[data-design="legend"] :is(#main-dashboard, #m-content) .m-pane .widget-title > :first-child:not(.tab-switch) { height: var(--hh); display: flex; align-items: center; }
+    html[data-design="legend"] :is(#main-dashboard, #m-content) .m-pane .widget-title > :not(:first-child) { flex: 1 0 100%; justify-content: flex-end; background: none; padding: 0 8px; box-sizing: border-box; }
+    html[data-design="legend"] :is(#main-dashboard, #m-content) .m-pane #left-bottom-cal, html[data-design="legend"] :is(#main-dashboard, #m-content) .m-pane #todo-work-widget { --hh: 0px; padding-top: 12px !important; }
+    html[data-design="legend"] :is(#main-dashboard, #m-content) .m-pane #todo-work-widget > div:first-child, html[data-design="legend"] :is(#main-dashboard, #m-content) .m-pane #left-bottom-cal > div:first-child { height: auto !important; margin: 0 0 6px !important; }
+    html[data-design="legend"] :is(#main-dashboard, #m-content) .m-pane #todo-work-widget > div:first-child > *, html[data-design="legend"] :is(#main-dashboard, #m-content) .m-pane #left-bottom-cal .widget-title > * { background: none; }
+
+    /* ---------- 첫 화면 버튼·효과 ---------- */
+    .fz-mid { display: inline-flex; align-items: center; padding: 0 1px; font-size: 11px; font-weight: 700; color: var(--text-sub); white-space: nowrap; }
+    .fz-b { min-width: 24px; font-weight: 800 !important; }
+    .fz-step { display: inline-flex; align-items: center; gap: 4px; }
+    #main-dashboard .fz-in-more, #main-dashboard .dz-rename { display: none !important; } /* PC: ⋯ 더 보기 안으로. 휴대폰(#m-content)에서는 그대로 보임 */
+    #m-content .dz-more { display: none !important; }
+    #dz-pop { position: fixed; z-index: 100000; display: grid; gap: 10px; padding: 12px; background: var(--card-bg); color: var(--text-main); border: 1px solid var(--border-color); border-radius: 12px; box-shadow: 0 10px 28px rgba(0, 0, 0, .18); font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .dz-pop-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    #dz-pop .fz-b { min-width: 30px; height: 28px; }
+    .dz-pop-wide { height: 34px; padding: 0 12px; border: 0; border-radius: 8px; background: var(--bg-color); color: inherit; font: inherit; cursor: pointer; }
+    .dz-pop-wide:hover { filter: brightness(0.96); }
+    .todo-prog { flex: none; display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 12px; font-weight: 600; color: var(--text-sub); white-space: nowrap; }
+    .todo-prog i { flex: 1; height: 6px; border-radius: 3px; background: var(--tt-bg); overflow: hidden; }
+    .todo-prog i::before { content: ""; display: block; height: 100%; background: var(--accent-color); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform .3s ease-out; }
+    .todo-bdg { display: inline-block; min-width: 16px; height: 16px; margin-left: 5px; padding: 0 4px; box-sizing: border-box; border-radius: 8px; background: var(--accent-color); color: var(--on-accent); font-size: 11px; font-weight: 700; font-style: normal; line-height: 16px; text-align: center; vertical-align: 1px; }
+    #dz-snack { position: fixed; left: 50%; bottom: 24px; z-index: 100001; max-width: calc(100vw - 24px); box-sizing: border-box; transform: translate(-50%, 12px); display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 10px; background: var(--text-main); color: var(--card-bg); font-size: 14px; font-weight: 600; white-space: nowrap; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; }
+    #dz-snack.show { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+    #dz-snack button { height: 32px; padding: 0 10px; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    /* 시간표 찾기: 아직 아무도 고르지 않았을 때 빈 칸 위에 안내 글 */
+    html:not(.lite) #search-tt-widget.dz-empty #search-timetable-grid { position: relative; }
+    html:not(.lite) #search-tt-widget.dz-empty #search-timetable-grid::after { content: "선생님을 고르면 시간표가 보여요"; position: absolute; inset: 24px 0 0 69px; display: flex; align-items: center; justify-content: center; padding: 0 12px; border-radius: 8px; background: color-mix(in srgb, var(--card-bg) 84%, transparent); color: var(--text-sub); font-size: 13px; font-weight: 600; text-align: center; word-break: keep-all; pointer-events: none; }
+    .tc-steps { display: none; }
+    @media (min-width: 1800px) { /* 그보다 좁으면 오른쪽 단추들과 부딪힘 */
+      .tc-steps { display: flex; align-self: center; gap: 3px; margin: 0 0 0 6px; padding: 0; list-style: none; }
+      .tc-steps li { width: 14px; height: 8px; border-radius: 2px; background: var(--border-color); }
+      .tc-steps .done { background: var(--accent-color); }
+      .tc-steps .cur { background: var(--accent-secondary); }
+      html[data-design="frame"] .tc-steps li { background: rgba(255, 255, 255, .22); }
+      html[data-design="frame"] .tc-steps .done { background: rgba(255, 255, 255, .7); }
+      html[data-design="frame"] .tc-steps .cur { background: var(--f-hot, var(--accent-secondary)); }
+    }
+    .dz-sk { color: transparent !important; background: var(--tt-bg) !important; border-color: transparent !important; border-radius: 8px; box-shadow: none !important; user-select: none; animation: dz-pulse .9s ease-in-out infinite alternate; }
+    .recent-notices li.dz-sk-row { gap: 8px; padding: 12px 0; border-bottom: none; }
+    .dz-sk-row .dz-sk { display: block; height: 14px; width: 72%; }
+    .dz-sk-row .dz-sk + .dz-sk { width: 46%; }
+    @keyframes dz-pulse { from { opacity: 1; } to { opacity: .45; } }
+    @media (prefers-reduced-motion: reduce) { .dz-sk { animation: none; } .todo-prog i::before, #dz-snack { transition: none; } }
+
+    /* ---------- 테마 고르기 창(색 + 디자인) ---------- */
+    .tp-h { margin: 2px 2px 8px; font-size: 11.5px; font-weight: 800; color: var(--text-sub); }
+    .tp-h + .theme-swatch-row + .tp-h, .tp-colors + .tp-h { margin-top: 14px; }
+    .tp-colors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .tp-colors .theme-chip { padding: 6px 8px; gap: 6px; min-width: 0; }
+    .tp-colors .theme-chip-random { grid-column: span 4; justify-content: center; }
+    .tp-designs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .tp-design { display: grid; justify-items: center; gap: 6px; padding: 9px 4px 7px; border: 1.5px solid var(--border-color); border-radius: 8px; background: var(--card-bg); color: var(--text-main); font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .tp-design:hover { background: var(--bg-color); }
+    .tp-design.theme-active { border-color: var(--accent-color); background: var(--accent-soft); }
+    .tp-pv { position: relative; width: 46px; height: 32px; overflow: hidden; border-radius: 4px; background: var(--bg-color); box-shadow: inset 0 0 0 1px var(--border-color); }
+    .tp-pv::before, .tp-pv::after { content: ""; position: absolute; }
+    .tp-pv::before { inset: 6px 7px; border-radius: 3px; background: var(--card-bg); }
+    .tp-pv-tab::before { inset: 12px 7px 5px; border-top: 2px solid var(--d-band-a); border-radius: 0 3px 3px 3px; }
+    .tp-pv-tab::after { left: 7px; top: 6px; width: 16px; height: 7px; border-radius: 3px 3px 0 0; background: var(--d-band-a); }
+    .tp-pv-band::before { box-shadow: inset 0 7px 0 var(--d-band-a), 0 0 0 1px var(--border-color); }
+    .tp-pv-tint::before { border-radius: 6px; background: var(--d-tint-1); box-shadow: 0 0 0 5px var(--card-bg); }
+    .tp-pv-frame { box-shadow: inset 8px 0 0 var(--d-frame), inset 0 8px 0 var(--d-frame); }
+    .tp-pv-frame::before { inset: 12px 5px 5px 13px; }
+    .tp-pv-legend { background: var(--card-bg); }
+    .tp-pv-legend::before { inset: 9px 7px 5px; border: 1.5px solid var(--accent-color); background: none; }
+    .tp-pv-legend::after { left: 12px; top: 7px; width: 14px; height: 4px; background: var(--accent-color); box-shadow: 0 0 0 2px var(--card-bg); }
+    .tp-pv-float::before { border-radius: 8px; box-shadow: 0 4px 7px rgba(0, 0, 0, .28); }
+    #theme-menu-dropdown { width: 392px; box-sizing: border-box; }
+    #m-theme-sheet { display: none; position: fixed; inset: 0; z-index: 9000; align-items: flex-end; justify-content: center; background: rgba(20, 24, 32, .45); }
+    #m-theme-sheet.open { display: flex; }
+    #m-theme-sheet > div { width: min(430px, 100%); max-height: 86vh; overflow-y: auto; box-sizing: border-box; padding: 10px 18px 22px; border-radius: 18px 18px 0 0; background: var(--card-bg); color: var(--text-main); }
+    #m-theme-sheet .tp-grip { width: 36px; height: 4px; margin: 0 auto 12px; border-radius: 2px; background: var(--border-color); }
+    #m-theme-sheet .tp-title { margin: 0 0 12px; font-size: 17px; font-weight: 800; }
+    #m-theme-sheet .tp-colors { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    #m-theme-sheet .tp-colors .theme-chip-random { grid-column: span 3; }
+    #m-theme-sheet .tp-colors .theme-chip, #m-theme-sheet .tp-design { min-height: 44px; font-size: 13px; }
+    #m-theme-sheet .tp-designs { gap: 8px; }
+    #m-theme-sheet .tp-close { width: 100%; height: 46px; margin-top: 16px; border: 1px solid var(--border-color); border-radius: 10px; background: var(--card-bg); color: var(--text-main); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
   </style>
 </head>
 <body onload="bootAuth()">
@@ -2402,6 +2674,7 @@
           <div class="top-center-progress" id="tc-period-progress"></div>
           <div class="top-center-progress-dot" id="tc-period-dot"></div>
         </div>
+        <ol class="tc-steps" id="tc-steps" aria-hidden="true"></ol>
       </div>
 
       <div style="display:flex; align-items:center; gap:9px; flex-shrink:0;">
@@ -2412,21 +2685,35 @@
         </div>
         <div style="width:1px; height:20px; background:var(--border-color); margin:0 2px;"></div>
         <div style="position:relative;" id="theme-picker">
-          <button class="top-btn" style="font-size:11px; padding:5px 10px; display:flex; align-items:center; gap:5px;" onclick="toggleThemeMenu()" title="테마 선택"><span id="theme-picker-swatch" style="display:inline-block; width:12px; height:12px; border-radius:50%; background:var(--accent-color); flex-shrink:0;"></span>테마</button>
+          <button class="top-btn" style="font-size:11px; padding:5px 10px; display:flex; align-items:center; gap:5px;" onclick="toggleThemeMenu()" title="색과 디자인 고르기"><span id="theme-picker-swatch" style="display:inline-block; width:12px; height:12px; border-radius:50%; background:var(--accent-color); flex-shrink:0;"></span>테마</button>
           <div id="theme-menu-dropdown" style="display:none; position:absolute; top:34px; right:0; background:var(--card-bg); border:1px solid var(--border-color); border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.15); padding:10px; z-index:200;">
-            <div class="theme-swatch-row" id="theme-btn-group" title="테마 선택">
-              <button class="theme-select-btn theme-chip" id="theme-btn-default" onclick="changeTheme('default')" title="기본"><span class="theme-chip-dot" style="background:#1F3A5F;"></span>기본</button>
-              <button class="theme-select-btn theme-chip" id="theme-btn-milky" onclick="changeTheme('milky')" title="베이지"><span class="theme-chip-dot" style="background:#9A5B2E;"></span>베이지</button>
-              <button class="theme-select-btn theme-chip" id="theme-btn-mint" onclick="changeTheme('mint')" title="민트"><span class="theme-chip-dot" style="background:#1F6E5C;"></span>민트</button>
-              <button class="theme-select-btn theme-chip" id="theme-btn-dark" onclick="changeTheme('dark')" title="다크"><span class="theme-chip-dot" style="background:#14161B;"></span>다크</button>
-              <button class="theme-select-btn theme-chip" id="theme-btn-wine" onclick="changeTheme('wine')" title="버건디"><span class="theme-chip-dot" style="background:#7A2E3A;"></span>버건디</button>
-              <button class="theme-select-btn theme-chip" id="theme-btn-lavender" onclick="changeTheme('lavender')" title="라벤더"><span class="theme-chip-dot" style="background:#5B4B8A;"></span>라벤더</button>
-              <button class="theme-select-btn theme-chip" id="theme-btn-slate" onclick="changeTheme('slate')" title="슬레이트"><span class="theme-chip-dot" style="background:#445068;"></span>슬레이트</button>
-              <button class="theme-select-btn theme-chip" id="theme-btn-forest" onclick="changeTheme('forest')" title="포레스트"><span class="theme-chip-dot" style="background:#3F5B3A;"></span>포레스트</button>
-              <button class="theme-select-btn theme-chip" id="theme-btn-amber" onclick="changeTheme('amber')" title="앰버(골드)"><span class="theme-chip-dot" style="background:#7A6E00;"></span>앰버</button>
-              <button class="theme-select-btn theme-chip" id="theme-btn-coral" onclick="changeTheme('coral')" title="코랄"><span class="theme-chip-dot" style="background:#B8452B;"></span>코랄</button>
-              <button class="theme-select-btn theme-chip" id="theme-btn-sky" onclick="changeTheme('sky')" title="스카이"><span class="theme-chip-dot" style="background:#1B7A96;"></span>스카이</button>
-              <button class="theme-select-btn theme-chip theme-chip-random" id="theme-btn-random" onclick="changeTheme('random')" title="오늘의 랜덤 테마 (매일 바뀜)"><span class="theme-chip-dot">?</span>오늘의 랜덤</button>
+            <div class="tp-h">색</div>
+            <div class="tp-colors" id="theme-btn-group" title="색 고르기">
+              <button class="theme-select-btn theme-chip" id="theme-btn-default" data-tp-theme="default" onclick="changeTheme('default')" title="파스텔 하늘"><span class="theme-chip-dot" style="background:#BCD6F2;"></span>하늘</button>
+              <button class="theme-select-btn theme-chip" id="theme-btn-p-pink" data-tp-theme="p-pink" onclick="changeTheme('p-pink')" title="파스텔 분홍"><span class="theme-chip-dot" style="background:#F5C6D3;"></span>분홍</button>
+              <button class="theme-select-btn theme-chip" id="theme-btn-p-sage" data-tp-theme="p-sage" onclick="changeTheme('p-sage')" title="파스텔 연두"><span class="theme-chip-dot" style="background:#C4E0C6;"></span>연두</button>
+              <button class="theme-select-btn theme-chip" id="theme-btn-p-lav" data-tp-theme="p-lav" onclick="changeTheme('p-lav')" title="파스텔 연보라"><span class="theme-chip-dot" style="background:#D3C9EF;"></span>연보라</button>
+              <button class="theme-select-btn theme-chip" id="theme-btn-navy" data-tp-theme="navy" onclick="changeTheme('navy')" title="남색(예전 기본)"><span class="theme-chip-dot" style="background:#1F3A5F;"></span>남색</button>
+              <button class="theme-select-btn theme-chip" id="theme-btn-milky" data-tp-theme="milky" onclick="changeTheme('milky')" title="베이지"><span class="theme-chip-dot" style="background:#9A5B2E;"></span>베이지</button>
+              <button class="theme-select-btn theme-chip" id="theme-btn-mint" data-tp-theme="mint" onclick="changeTheme('mint')" title="민트"><span class="theme-chip-dot" style="background:#1F6E5C;"></span>민트</button>
+              <button class="theme-select-btn theme-chip" id="theme-btn-dark" data-tp-theme="dark" onclick="changeTheme('dark')" title="다크"><span class="theme-chip-dot" style="background:#14161B;"></span>다크</button>
+              <button class="theme-select-btn theme-chip" id="theme-btn-wine" data-tp-theme="wine" onclick="changeTheme('wine')" title="버건디"><span class="theme-chip-dot" style="background:#7A2E3A;"></span>버건디</button>
+              <button class="theme-select-btn theme-chip" id="theme-btn-lavender" data-tp-theme="lavender" onclick="changeTheme('lavender')" title="라벤더"><span class="theme-chip-dot" style="background:#5B4B8A;"></span>라벤더</button>
+              <button class="theme-select-btn theme-chip" id="theme-btn-slate" data-tp-theme="slate" onclick="changeTheme('slate')" title="슬레이트"><span class="theme-chip-dot" style="background:#445068;"></span>슬레이트</button>
+              <button class="theme-select-btn theme-chip" id="theme-btn-forest" data-tp-theme="forest" onclick="changeTheme('forest')" title="포레스트"><span class="theme-chip-dot" style="background:#3F5B3A;"></span>포레스트</button>
+              <button class="theme-select-btn theme-chip" id="theme-btn-amber" data-tp-theme="amber" onclick="changeTheme('amber')" title="앰버(골드)"><span class="theme-chip-dot" style="background:#7A6E00;"></span>앰버</button>
+              <button class="theme-select-btn theme-chip" id="theme-btn-coral" data-tp-theme="coral" onclick="changeTheme('coral')" title="코랄"><span class="theme-chip-dot" style="background:#B8452B;"></span>코랄</button>
+              <button class="theme-select-btn theme-chip" id="theme-btn-sky" data-tp-theme="sky" onclick="changeTheme('sky')" title="스카이"><span class="theme-chip-dot" style="background:#1B7A96;"></span>스카이</button>
+              <button class="theme-select-btn theme-chip theme-chip-random" id="theme-btn-random" data-tp-theme="random" onclick="changeTheme('random')" title="오늘의 랜덤 색 (매일 바뀜)"><span class="theme-chip-dot">?</span>오늘의 랜덤</button>
+            </div>
+            <div class="tp-h">디자인</div>
+            <div class="tp-designs" id="design-btn-group" title="카드 모양 고르기">
+              <button class="tp-design" id="design-btn-tab" data-tp-design="tab" onclick="changeDesign('tab')"><span class="tp-pv tp-pv-tab"></span>색인 탭</button>
+              <button class="tp-design" id="design-btn-band" data-tp-design="band" onclick="changeDesign('band')"><span class="tp-pv tp-pv-band"></span>머리띠</button>
+              <button class="tp-design" id="design-btn-tint" data-tp-design="tint" onclick="changeDesign('tint')"><span class="tp-pv tp-pv-tint"></span>색면</button>
+              <button class="tp-design" id="design-btn-frame" data-tp-design="frame" onclick="changeDesign('frame')"><span class="tp-pv tp-pv-frame"></span>어두운 틀</button>
+              <button class="tp-design" id="design-btn-legend" data-tp-design="legend" onclick="changeDesign('legend')"><span class="tp-pv tp-pv-legend"></span>걸친 제목</button>
+              <button class="tp-design" id="design-btn-float" data-tp-design="float" onclick="changeDesign('float')"><span class="tp-pv tp-pv-float"></span>뜬 카드</button>
             </div>
           </div>
         </div>
@@ -2836,7 +3123,7 @@
   <div class="dash-col" style="grid-column: span 2;">
     <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: 0 0 172px;">
       <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0;">
-        <div class="widget w-accent-a" style="flex: 1; min-height: 0; padding: 9px 10px;">
+        <div class="widget w-accent-a" id="fav-widget" style="flex: 1; min-height: 0; padding: 9px 10px;">
           <div id="favorites-panel" style="display: flex; flex-direction: column; height: 100%;">
             <div class="widget-title" style="margin-bottom: 5px; padding-bottom: 0; border-bottom: none;">
               <div style="display:flex; align-items:center; gap:5px;">
@@ -2849,6 +3136,7 @@
           </div>
         </div>
         <div class="widget w-accent-a" id="dday-panel" style="flex: 0 0 60px; padding: 0 12px; position: relative;">
+          <span class="d-cap"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>D-day</span>
           <div class="dday-row">
             <div class="dday-half" onclick="toggleDdaySettings(1)">
               <span class="dday-text" id="dday1-num">D-0</span>
@@ -2870,6 +3158,7 @@
       </div>
 
       <div class="widget top-bar-widget w-accent-b" style="padding: 0 16px; position: relative; min-width: 0;">
+        <span class="d-cap"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>오늘</span><!-- 색인 탭·걸친 제목 디자인에서만 보이는 제목 -->
         <div class="time-group" style="flex: 4; align-items: center; text-align: center;">
           <div class="time-display" id="clock" style="font-size: 48px;">00:00<span class="clock-sec" id="clock-sec">00</span></div>
           <div class="date-display" style="justify-content: center; font-size:15px; margin-top:4px;"><span id="date-text">...</span> <span class="badge-today" id="day-text" style="font-size:13px; padding:4px 10px;">...</span></div>
@@ -2915,21 +3204,21 @@
               <option value="">내 시간표</option>
             </select>
             <button class="top-btn m-tt-nav" style="display:none; padding:2px 6px; font-size:11px;" onclick="mMoveTimetableTeacher(1)">▶</button>
-            <button class="top-btn m-tt-fz-desktop" style="padding:2px 6px; font-size:11px;" onclick="changeFontSize('tt', -1)">A-</button>
-            <button class="top-btn m-tt-fz-desktop" style="padding:2px 6px; font-size:11px;" onclick="changeFontSize('tt', 1)">A+</button>
-            <button class="top-btn m-tt-fz-mobile" style="display:none; padding:2px 6px; font-size:11px;" onclick="changeFontSize('tt-mobile', -1)">A-</button>
-            <button class="top-btn m-tt-fz-mobile" style="display:none; padding:2px 6px; font-size:11px;" onclick="changeFontSize('tt-mobile', 1)">A+</button>
+            <button class="top-btn m-tt-fz-desktop fz-b fz-in-more" style="padding:2px 6px; font-size:11px;" title="글씨 작게" aria-label="글씨 작게" onclick="changeFontSize('tt', -1)">−</button><span class="fz-mid m-tt-fz-desktop fz-in-more" style="" aria-hidden="true">가</span>
+            <button class="top-btn m-tt-fz-desktop fz-b fz-in-more" style="padding:2px 6px; font-size:11px;" title="글씨 크게" aria-label="글씨 크게" onclick="changeFontSize('tt', 1)">+</button><button class="top-btn dz-more" style="padding:2px 6px; font-size:11px;" title="더 보기" aria-label="더 보기" aria-haspopup="true" onclick="dzMore(this, 'tt')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" style="vertical-align:-2px;" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button>
+            <button class="top-btn m-tt-fz-mobile fz-b" style="display:none; padding:2px 6px; font-size:11px;" title="글씨 작게" aria-label="글씨 작게" onclick="changeFontSize('tt-mobile', -1)">−</button><span class="fz-mid m-tt-fz-mobile" style="display:none;" aria-hidden="true">가</span>
+            <button class="top-btn m-tt-fz-mobile fz-b" style="display:none; padding:2px 6px; font-size:11px;" title="글씨 크게" aria-label="글씨 크게" onclick="changeFontSize('tt-mobile', 1)">+</button>
           </div>
         </div>
         <div class="timetable-grid" id="my-timetable-grid"></div>
       </div>
 
-      <div id="search-tt-widget" class="widget timetable-widget w-accent-b" style="min-width: 0;">
+      <div id="search-tt-widget" class="widget timetable-widget w-accent-b dz-empty" style="min-width: 0;">
         <div class="widget-title" style="height: 32px; margin-bottom: 8px;">
           <div class="tab-switch">
-            <button class="tab-btn active tab-tt-btn" id="tab-tt" onclick="switchMainTab('tt')">🔍 시간표</button>
-            <button class="tab-btn" id="tab-cal" onclick="switchMainTab('cal')">📅 캘린더</button>
-            <button class="tab-btn" id="tab-halfcal" style="padding:4px 8px;" onclick="switchMainTab('halfcal')">🗓️ 1/2 캘린더</button>
+            <button class="tab-btn active tab-tt-btn" id="tab-tt" onclick="switchMainTab('tt')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-right:3px;" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>시간표</button>
+            <button class="tab-btn" id="tab-cal" onclick="switchMainTab('cal')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-right:3px;" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>캘린더</button>
+            <button class="tab-btn" id="tab-halfcal" style="padding:4px 8px;" onclick="switchMainTab('halfcal')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-right:3px;" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M12 10v10M8 3v4M16 3v4"/></svg>1/2 캘린더</button>
           </div>
           <div id="search-teacher-picker" style="display:flex; align-items:center; gap:2px;">
             <button class="top-btn" style="padding:2px 6px;" onclick="moveTeacher(-1)">◀</button>
@@ -2938,8 +3227,8 @@
           </div>
           <div id="half-cal-nav" style="display:none; align-items:center; gap:3px;">
             <!-- 캘린더 탭(#left-bottom-cal)의 글자 크기·달 이동 버튼과 크기·간격을 똑같이 맞춘다 — 두 탭을 번갈아 누를 때 버튼이 움직이지 않게. -->
-            <button class="top-btn" style="padding:2px 4px; font-size:11px;" onclick="changeFontSize('halfcal', -1)">A-</button>
-            <button class="top-btn" style="padding:2px 4px; font-size:11px;" onclick="changeFontSize('halfcal', 1)">A+</button>
+            <button class="top-btn fz-b" style="padding:2px 4px; font-size:11px;" title="글씨 작게" aria-label="글씨 작게" onclick="changeFontSize('halfcal', -1)">−</button><span class="fz-mid" style="" aria-hidden="true">가</span>
+            <button class="top-btn fz-b" style="padding:2px 4px; font-size:11px;" title="글씨 크게" aria-label="글씨 크게" onclick="changeFontSize('halfcal', 1)">+</button>
             <div style="width: 1px; height: 12px; background: var(--border-color); margin: 0 1px;"></div>
             <button class="top-btn" style="padding:2px 4px;" onclick="moveHalfCal(-1)">◀</button>
             <span id="half-cal-month-label" style="font-size:14px; font-weight:800; min-width:60px; text-align:center;">0000. 00</span>
@@ -2961,15 +3250,15 @@
         <div></div>
         <div class="widget-title" style="height: 32px; margin-bottom: 0; padding-left: 16px;"><!-- 16px = 1/2 캘린더 칸의 테두리 2px + 안쪽 여백 14px → 탭 버튼이 같은 자리에 -->
           <div class="tab-switch">
-            <button class="tab-btn tab-tt-btn" onclick="switchMainTab('tt')">🔍 시간표</button>
-            <button class="tab-btn active" onclick="switchMainTab('cal')">📅 캘린더</button>
-            <button class="tab-btn" style="padding:4px 8px;" onclick="switchMainTab('halfcal')">🗓️ 1/2 캘린더</button>
+            <button class="tab-btn tab-tt-btn" onclick="switchMainTab('tt')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-right:3px;" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>시간표</button>
+            <button class="tab-btn active" onclick="switchMainTab('cal')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-right:3px;" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>캘린더</button>
+            <button class="tab-btn" style="padding:4px 8px;" onclick="switchMainTab('halfcal')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-right:3px;" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M12 10v10M8 3v4M16 3v4"/></svg>1/2 캘린더</button>
           </div>
           <div style="display:flex; align-items:center; gap:3px;">
-            <button class="top-btn m-cal-fz-desktop" style="padding:2px 4px; font-size:11px;" onclick="changeFontSize('cal', -1)">A-</button>
-            <button class="top-btn m-cal-fz-desktop" style="padding:2px 4px; font-size:11px;" onclick="changeFontSize('cal', 1)">A+</button>
-            <button class="top-btn m-cal-fz-mobile" style="display:none; padding:2px 4px; font-size:11px;" onclick="changeFontSize('cal-mobile', -1)">A-</button>
-            <button class="top-btn m-cal-fz-mobile" style="display:none; padding:2px 4px; font-size:11px;" onclick="changeFontSize('cal-mobile', 1)">A+</button>
+            <button class="top-btn m-cal-fz-desktop fz-b" style="padding:2px 4px; font-size:11px;" title="글씨 작게" aria-label="글씨 작게" onclick="changeFontSize('cal', -1)">−</button><span class="fz-mid m-cal-fz-desktop" style="" aria-hidden="true">가</span>
+            <button class="top-btn m-cal-fz-desktop fz-b" style="padding:2px 4px; font-size:11px;" title="글씨 크게" aria-label="글씨 크게" onclick="changeFontSize('cal', 1)">+</button>
+            <button class="top-btn m-cal-fz-mobile fz-b" style="display:none; padding:2px 4px; font-size:11px;" title="글씨 작게" aria-label="글씨 작게" onclick="changeFontSize('cal-mobile', -1)">−</button><span class="fz-mid m-cal-fz-mobile" style="display:none;" aria-hidden="true">가</span>
+            <button class="top-btn m-cal-fz-mobile fz-b" style="display:none; padding:2px 4px; font-size:11px;" title="글씨 크게" aria-label="글씨 크게" onclick="changeFontSize('cal-mobile', 1)">+</button>
             <div style="width: 1px; height: 12px; background: var(--border-color); margin: 0 1px;"></div>
             <button class="top-btn" style="padding:2px 4px;" onclick="moveBigCal(-1)">◀</button>
             <span id="big-cal-month-label" style="font-size:14px; font-weight:800; min-width:60px; text-align:center;">0000. 00</span>
@@ -3002,12 +3291,12 @@
           공지 &amp; 소담소담❤️
         </div>
         <div style="display:flex; gap:2px;">
-          <button class="top-btn" style="padding:2px 6px; font-size:10px;" onclick="changeFontSize('noti', -1)">A-</button>
-          <button class="top-btn" style="padding:2px 6px; font-size:10px;" onclick="changeFontSize('noti', 1)">A+</button>
+          <button class="top-btn fz-b fz-in-more" style="padding:2px 6px; font-size:10px;" title="글씨 작게" aria-label="글씨 작게" onclick="changeFontSize('noti', -1)">−</button><span class="fz-mid fz-in-more" style="" aria-hidden="true">가</span>
+          <button class="top-btn fz-b fz-in-more" style="padding:2px 6px; font-size:10px;" title="글씨 크게" aria-label="글씨 크게" onclick="changeFontSize('noti', 1)">+</button><button class="top-btn dz-more" style="padding:2px 6px; font-size:11px;" title="더 보기" aria-label="더 보기" aria-haspopup="true" onclick="dzMore(this, 'noti')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" style="vertical-align:-2px;" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button>
         </div>
       </div>
       <ul class="recent-notices" id="recent-notice-list">
-        <li style="color:var(--text-sub); text-align:center; padding:10px;">불러오는 중...</li>
+        <li class="dz-sk-row"><span class="dz-sk">불러오는 중...</span><span class="dz-sk" aria-hidden="true"></span></li>
       </ul>
     </div>
 
@@ -3023,7 +3312,7 @@
           <button class="top-btn" style="padding:0 4px; font-size:10px;" onclick="moveMeal(1)">▶</button>
         </div>
       </div>
-      <ul class="meal-tags" id="meal-list"><li>로딩 중...</li></ul>
+      <ul class="meal-tags" id="meal-list"><li class="dz-sk">로딩 중...</li><li class="dz-sk" aria-hidden="true">로딩 중</li><li class="dz-sk" aria-hidden="true">로딩</li><li class="dz-sk" aria-hidden="true">로딩 중...</li></ul>
     </div>
 
     <div class="widget w-accent-a" id="websearch-widget" style="flex: 0 0 auto; min-height: 0;">
@@ -3045,11 +3334,11 @@
           <div class="w-chip" style="width:19px; height:19px; border-radius:6px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 0 1 8-8"/><path d="M4 11a8 8 0 0 0 8 8"/><circle cx="12" cy="11" r="2.2"/><path d="M12 3v1.5M12 17.5V19M20 11h-1.5M5.5 11H4"/></svg></div>
           뉴스
         </div>
-        <div class="lite-only" style="display:none; gap:2px; margin-left:auto;"><button class="top-btn" style="padding:2px 6px; font-size:10px;" onclick="changeFontSize('noti', -1)">A-</button><button class="top-btn" style="padding:2px 6px; font-size:10px;" onclick="changeFontSize('noti', 1)">A+</button></div>
+        <div class="lite-only" style="display:none; gap:2px; margin-left:auto;"><button class="top-btn fz-b" style="padding:2px 6px; font-size:10px;" title="글씨 작게" aria-label="글씨 작게" onclick="changeFontSize('noti', -1)">−</button><span class="fz-mid" style="" aria-hidden="true">가</span><button class="top-btn fz-b" style="padding:2px 6px; font-size:10px;" title="글씨 크게" aria-label="글씨 크게" onclick="changeFontSize('noti', 1)">+</button></div>
         <div id="news-tab-switch" style="display:flex; flex-wrap:wrap; justify-content:flex-end; gap:3px;"></div>
       </div>
       <ul class="recent-notices" id="news-list">
-        <li style="color:var(--text-sub); text-align:center; padding:10px; border-bottom:none;">불러오는 중...</li>
+        <li class="dz-sk-row"><span class="dz-sk">불러오는 중...</span><span class="dz-sk" aria-hidden="true"></span></li>
       </ul>
     </div>
   </div>
@@ -3058,20 +3347,21 @@
     <div id="todo-work-widget" class="widget todo-widget w-accent-b" style="flex: 1; min-height: 0;">
       <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
         <div class="tab-switch">
-          <button class="tab-btn active" id="todo-tab-work" onclick="switchTodoTab('work')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1.5px; margin-right:3px;"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m8 12.2 2.6 2.6 5-5.6"/></svg><span id="title-todo-work">업무</span></button>
-          <button class="tab-btn" id="todo-tab-stu" onclick="switchTodoTab('stu')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1.5px; margin-right:3px;"><circle cx="9" cy="8" r="3"/><path d="M3.5 20c0-3.3 2.5-5.8 5.5-5.8s5.5 2.5 5.5 5.8"/><circle cx="17" cy="9" r="2.3"/><path d="M15 20c.2-2.3 1.7-4.2 3.7-4.7"/></svg><span id="title-todo-stu">상담</span></button>
+          <button class="tab-btn active" id="todo-tab-work" onclick="switchTodoTab('work')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1.5px; margin-right:3px;"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m8 12.2 2.6 2.6 5-5.6"/></svg><span id="title-todo-work">업무</span><i class="todo-bdg" id="todo-bdg-work" style="display:none;"></i></button>
+          <button class="tab-btn" id="todo-tab-stu" onclick="switchTodoTab('stu')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1.5px; margin-right:3px;"><circle cx="9" cy="8" r="3"/><path d="M3.5 20c0-3.3 2.5-5.8 5.5-5.8s5.5 2.5 5.5 5.8"/><circle cx="17" cy="9" r="2.3"/><path d="M15 20c.2-2.3 1.7-4.2 3.7-4.7"/></svg><span id="title-todo-stu">상담</span><i class="todo-bdg" id="todo-bdg-stu" style="display:none;"></i></button>
         </div>
-        <button class="top-btn" style="padding:2px 6px; font-size:11px;" title="제목 바꾸기" onclick="renameTitle(currentTodoTab === 'work' ? 'title-todo-work' : 'title-todo-stu')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2.5 12h3M18.5 12h3M4.9 19.1l2.1-2.1M17 7l2.1-2.1"/></svg></button>
+        <button class="top-btn dz-rename" style="padding:2px 6px; font-size:11px;" title="제목 바꾸기" onclick="renameTitle(currentTodoTab === 'work' ? 'title-todo-work' : 'title-todo-stu')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2.5 12h3M18.5 12h3M4.9 19.1l2.1-2.1M17 7l2.1-2.1"/></svg></button><button class="top-btn dz-more" style="padding:2px 6px; font-size:11px;" title="더 보기" aria-label="더 보기" aria-haspopup="true" onclick="dzMore(this, 'todo')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" style="vertical-align:-2px;" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button>
       </div>
       <div class="widget-title" style="padding-bottom: 8px; justify-content: flex-end;">
         <div style="display:flex; gap:2px;">
           <button class="top-btn" style="padding:2px 6px; font-size:11px;" title="항목 추가" onclick="addTodoItem(currentTodoTab)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-          <button class="top-btn" style="padding:2px 6px; font-size:11px;" title="글씨 작게" onclick="changeFontSize('todo', -1)">A-</button>
-          <button class="top-btn" style="padding:2px 6px; font-size:11px;" title="글씨 크게" onclick="changeFontSize('todo', 1)">A+</button>
-          <button class="top-btn" style="padding:2px 6px; font-size:11px;" title="완료 항목만 지우기" onclick="clearCheckedTodo(currentTodoTab)">✔️ Del</button>
-          <button class="top-btn" style="padding:2px 6px; font-size:11px;" title="전체 지우기" onclick="clearTodo(currentTodoTab)">🗑️ ALL</button>
+          <button class="top-btn fz-b fz-in-more" style="padding:2px 6px; font-size:11px;" title="글씨 작게" aria-label="글씨 작게" onclick="changeFontSize('todo', -1)">−</button><span class="fz-mid fz-in-more" style="" aria-hidden="true">가</span>
+          <button class="top-btn fz-b fz-in-more" style="padding:2px 6px; font-size:11px;" title="글씨 크게" aria-label="글씨 크게" onclick="changeFontSize('todo', 1)">+</button>
+          <button class="top-btn" style="padding:2px 6px; font-size:11px;" title="완료 항목만 지우기" onclick="clearCheckedTodo(currentTodoTab)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-right:3px;" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Del</button>
+          <button class="top-btn" style="padding:2px 6px; font-size:11px;" title="전체 지우기" onclick="clearTodo(currentTodoTab)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-right:3px;" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13"/></svg>ALL</button>
         </div>
       </div>
+      <p class="todo-prog" id="todo-prog"><span id="todo-prog-text">할 일이 없어요</span><i></i></p>
       <div id="todo-work-panel" style="flex: 1; min-height: 0; display: flex; flex-direction: column;">
         <div id="todo-work" style="flex: 1; overflow-y: auto; padding-right: 5px; min-height: 0;"></div>
       </div>
@@ -4718,6 +5008,15 @@
   </div>
 </div>
 
+<div id="m-theme-sheet" onclick="if (event.target === this) closeThemeSheet();">
+  <div role="dialog" aria-label="테마 고르기">
+    <div class="tp-grip"></div>
+    <div class="tp-title">테마</div>
+    <div id="m-theme-sheet-body"></div>
+    <button class="tp-close" onclick="closeThemeSheet()">닫기</button>
+  </div>
+</div>
+
 <div id="mobile-shell">
   <div id="m-header">
     <div class="m-title">🏫 부광고 스마트보드</div>
@@ -4729,21 +5028,7 @@
         <button class="m-menu-item lite-only" onclick="mCloseMenu(); liteOpenSettings();">⚙️ 설정(이름·학교·일과 시간)</button>
         <button class="m-menu-item lite-only" onclick="mCloseMenu(); document.getElementById('backup-overlay').style.display='flex';">💾 백업 / 복원</button>
         <div style="border-top:1px solid var(--border-color); margin:4px 0;"></div>
-        <div style="font-size:11px; font-weight:700; color:var(--text-sub); padding:6px 10px 0;">🎨 테마</div>
-        <div id="m-menu-theme-row">
-          <button style="background:#1F3A5F;" onclick="changeTheme('default')" title="기본"></button>
-          <button style="background:#9A5B2E;" onclick="changeTheme('milky')" title="베이지"></button>
-          <button style="background:#1F6E5C;" onclick="changeTheme('mint')" title="민트"></button>
-          <button style="background:#14161B;" onclick="changeTheme('dark')" title="다크"></button>
-          <button style="background:#7A2E3A;" onclick="changeTheme('wine')" title="버건디"></button>
-          <button style="background:#5B4B8A;" onclick="changeTheme('lavender')" title="라벤더"></button>
-          <button style="background:#445068;" onclick="changeTheme('slate')" title="슬레이트"></button>
-          <button style="background:#3F5B3A;" onclick="changeTheme('forest')" title="포레스트"></button>
-          <button style="background:#7A6E00;" onclick="changeTheme('amber')" title="앰버"></button>
-          <button style="background:#B8452B;" onclick="changeTheme('coral')" title="코랄"></button>
-          <button style="background:#1B7A96;" onclick="changeTheme('sky')" title="스카이"></button>
-          <button style="background:conic-gradient(from 0deg, #E5484D, #F5A623, #F7D336, #4CAF6D, #3D8BFF, #9B6BD6, #E5484D);" onclick="changeTheme('random')" title="오늘의 랜덤"></button>
-        </div>
+        <button class="m-menu-item" onclick="mCloseMenu(); openThemeSheet();">🎨 테마 (색·디자인)</button>
         <div style="border-top:1px solid var(--border-color); margin:6px 0 4px;"></div>
         <button class="m-menu-item school-only" style="color:var(--alert);" onclick="mLogout()">🚪 로그아웃</button>
       </div>
@@ -5828,7 +6113,7 @@
     { selector: '#app-rail', title: '📌 왼쪽 메뉴', desc: '"공통" 아래는 명렬표·단축키·생기부·수행평가·양식·좌석배치표·월간일정표, "학급" 아래는 담임 선생님이 주로 쓰는 결석계·조퇴증이에요. 같은 버튼을 한 번 더 누르면 홈으로 돌아와요.\n\n각 화면 위쪽의 "📖 설명서"를 누르면 그 화면 사용법을 볼 수 있어요.' },
     { selector: '.top-center-bar', title: '⏰ 지금 이 시간', desc: '⚙️ 설정의 일과 시간(교시·조회·점심·청소·종례)으로 지금이 몇 교시인지, 쉬는 시간인지를 계산해 보여 줘요. 아래 얇은 바는 그 시간이 얼마나 지났는지예요.' },
     { selector: '#btn-backup', title: '💾 백업', desc: '서버가 없어서 모든 자료가 이 컴퓨터의 브라우저에만 있어요. 백업 폴더를 정해 두면 자료가 바뀔 때마다 몇 분 안에 그 폴더의 파일 하나에 저절로 저장돼요(지난주 파일도 하나 남아요).\n\n다른 컴퓨터로 옮길 때도 이 파일로 복원해요. 학생 이름·전화·결석 기록이 들어 있으니 공용 PC·메신저에 두지 마세요.' },
-    { selector: '#theme-btn-group', title: '🎨 테마', desc: '"테마" 버튼을 누르면 11가지 색상 테마와 "오늘의 랜덤" 중에서 골라 화면 전체 색을 바꿀 수 있어요. 누르면 바로 바뀌어요.', modal: function() { document.getElementById('theme-menu-dropdown').style.display = 'block'; } },
+    { selector: '#theme-btn-group', title: '🎨 테마', desc: '"테마" 버튼을 누르면 색(15가지와 "오늘의 랜덤")과 카드 디자인(6가지)을 따로 고를 수 있어요. 누르면 바로 바뀌어요.', modal: function() { document.getElementById('theme-menu-dropdown').style.display = 'block'; } },
     { selector: '#upcoming-schedule-pill', title: '📅 다가오는 학사일정', desc: '⚙️ 설정에서 고른 학교의 나이스 학사일정이 앞으로 90일치 옆으로 흘러가요.' },
     { selector: '#favorites-panel', title: '🔗 즐겨찾기', desc: '자주 가는 사이트 8개를 등록해 두는 칸이에요. 빈 칸(+)이나 오른쪽 위 ⚙ 버튼을 눌러 이름과 주소를 적어요.' },
     { selector: '#dday-panel', title: '⏳ D-DAY', desc: '칸을 눌러 날짜와 설명(예: 2차 지필평가)을 적으면 D-day가 저절로 계산돼요. 두 개까지 따로 정할 수 있어요.' },
@@ -5840,7 +6125,7 @@
     { selector: '#meal-widget', title: '🍽 급식', desc: '고른 학교의 나이스 급식이에요. ◀▶ 버튼으로 어제·내일 메뉴도 볼 수 있어요.' },
     { selector: '#websearch-widget', title: '🔍 웹 검색', desc: '여기서 검색하면 구글 검색 결과가 새 탭으로 열려요. 아래 뉴스 안에서 찾는 게 아니라 인터넷 전체를 검색하는 창이에요.' },
     { selector: '#news-widget', title: '📰 뉴스', desc: '탭을 눌러 종합/정치/경제/IT/스포츠/교육 뉴스를 볼 수 있어요. 제목을 누르면 기사가 새 탭으로 열려요.' },
-    { selector: '#todo-work-widget', title: '💼 업무 / 👩‍🎓 상담', desc: '탭을 눌러 업무 할 일과 학생·상담 기록을 한 칸에서 오가요. 체크박스로 완료 표시, "✔️ Del"로 완료된 것만 지우기, "🗑️ ALL"로 전체 지우기예요.' },
+    { selector: '#todo-work-widget', title: '💼 업무 / 👩‍🎓 상담', desc: '탭을 눌러 업무 할 일과 학생·상담 기록을 한 칸에서 오가요. 체크박스로 완료 표시, "Del"로 완료된 것만 지우기, "ALL"로 전체 지우기예요. 지운 직후에는 아래에 뜨는 "실행 취소"로 되돌릴 수 있어요.' },
     { selector: '.qbtn.tour-btn', title: '❓ 설명서', desc: '이 설명은 언제든 오른쪽 위 "설명서"를 눌러 다시 볼 수 있어요. 왼쪽 메뉴의 각 화면에도 그 화면용 "📖 설명서"가 있어요.' }
   ];
   function liteAdjustTour() { tourSteps.length = 0; LITE_TOUR_STEPS.forEach(function(s) { tourSteps.push(s); }); }
@@ -5850,7 +6135,7 @@
   // 잠시 캐시에 쥐고 있을 수 있어서, 화면에 박아 둔 BUILD_ID와 저장소의 version.txt를
   // 주기적으로 견줘서 다르면 맨 위에 새로고침 띠를 띄운다.
   // 새 판을 올릴 때는 이 값과 version.txt를 함께 tools/판올리기.py로 맞춘다.
-  var BUILD_ID = '2026-12-28.1';
+  var BUILD_ID = '2026-12-28.2';
   var UPDATE_SHOWN = false;
   var SERVER_VERSION = null;
 
@@ -6833,6 +7118,7 @@
     document.getElementById('todo-tab-stu').classList.toggle('active', tab === 'stu');
     document.getElementById('todo-work-panel').style.display = tab === 'work' ? 'flex' : 'none';
     document.getElementById('todo-stu-widget').style.display = tab === 'stu' ? 'flex' : 'none';
+    if (typeof updateTodoProgress === 'function') updateTodoProgress();
   }
 
   async function loadUpcomingScheduleTeaser() {
@@ -7655,7 +7941,7 @@
     { selector: '.top-center-bar', title: '지금 이 시간', desc: '지금이 몇 교시인지, 쉬는 시간인지를 설정된 일과 시간표를 기준으로 자동 계산해서 보여줘요. 아래 얇은 바는 그 시간이 얼마나 지났는지 나타내는 진행률이에요.' },
     { selector: '#btn-notice', title: '📢 공지 보내기', desc: '전체 선생님 화면에 팝업으로 뜨는 공지를 보낼 수 있어요. 보낸 공지는 오른쪽 "공지 & 소담소담" 목록에도 계속 남아요.' },
     { selector: '#btn-backup', title: '💾 백업', desc: '화면에 입력한 캘린더·할 일·즐겨찾기 등을 파일로 저장하고, 필요할 때 그 파일로 다시 복원할 수 있어요. 15일마다 다운로드 폴더에 자동으로도 백업 파일이 생겨요.' },
-    { selector: '#theme-btn-group', title: '🎨 테마', desc: '"테마" 버튼을 누르면 11가지 색상 테마와 "오늘의 랜덤" 중 하나로 화면 전체를 바꿀 수 있어요. 동그라미를 누르면 바로 바뀌고, 지금 선택된 테마는 테두리로 표시돼요.', modal: function() { document.getElementById('theme-menu-dropdown').style.display = 'block'; } },
+    { selector: '#theme-btn-group', title: '🎨 테마', desc: '"테마" 버튼을 누르면 색(15가지와 "오늘의 랜덤")과 카드 디자인(6가지)을 따로 고를 수 있어요. 누르면 바로 바뀌고, 지금 고른 것은 테두리로 표시돼요.', modal: function() { document.getElementById('theme-menu-dropdown').style.display = 'block'; } },
     { selector: '#schedule-overlay .modal-box', title: '🗓️ 시간표 관리', desc: '이 버튼을 누르면 이렇게 모달이 열려요. 위에서 선생님을 고른 뒤 "✏️ 수정"을 누르면 그 선생님 시간표를 직접 고칠 수 있고, "+ 새 선생님 추가"로 새 시간표를 만들 수도 있어요.', modal: function() { openScheduleModal(); } },
     { selector: '#duty-overlay .modal-box', title: '🌙 야자 감독표', desc: '이렇게 감독표가 열려요. 기본은 보기 전용이고, "✏️ 수정 모드"를 눌러야 편집·추가·삭제 버튼이 나타나요(실수 방지를 위해서예요).', modal: function() { openDutyModal('야자감독', '🌙'); } },
     { selector: '#duty-overlay .modal-box', title: '🍱 급식 감독표', desc: '같은 방식으로 급식 감독 일정도 확인·수정할 수 있어요.', modal: function() { openDutyModal('급식감독', '🍱'); } },
@@ -7674,7 +7960,7 @@
     { selector: '#meal-widget', title: '🍽 급식', desc: '◀▶ 버튼으로 어제·내일 등 다른 날짜의 급식 메뉴도 확인할 수 있어요.' },
     { selector: '#websearch-widget', title: '🔍 웹 검색', desc: '여기서 검색하면 구글 검색 결과가 새 탭으로 열려요. 아래 "뉴스" 안에서 검색하는 게 아니라 인터넷 전체를 검색하는 창이에요.' },
     { selector: '#news-widget', title: '📰 뉴스', desc: '탭을 눌러 종합/정치·사회/경제/IT·과학/스포츠 뉴스를 볼 수 있어요. 제목을 클릭하면 기사로 이동해요.' },
-    { selector: '#todo-work-widget', title: '💼 업무 / 👩‍🎓 학생·상담', desc: '탭을 눌러 업무 할 일과 학생·상담 기록을 한 칸에서 오갈 수 있어요. 체크박스로 완료 표시, "✔️ Del"로 완료된 항목만 지우기, "🗑️ ALL"로 전체 지우기가 가능해요.' }
+    { selector: '#todo-work-widget', title: '💼 업무 / 👩‍🎓 학생·상담', desc: '탭을 눌러 업무 할 일과 학생·상담 기록을 한 칸에서 오갈 수 있어요. 체크박스로 완료 표시, "Del"로 완료된 항목만 지우기, "ALL"로 전체 지우기가 가능해요. 지운 직후에는 아래에 뜨는 "실행 취소"로 되돌릴 수 있어요.' }
   ];
   let tourIndex = 0;
   let tourOriginalTab = 'tt';
@@ -10636,8 +10922,8 @@
             '<select id="staff-tt-select-' + n + '" class="mini-select" style="width:92px;" onchange="setStaffTeacher(' + n + ', this.value)"><option value="">-- 선택 --</option></select>' +
             '<button class="top-btn" style="padding:2px 6px;" onclick="moveStaffTeacher(' + n + ', 1)">▶</button>' +
             // 글씨 크기는 7칸이 함께 바뀐다(따로 기억됨: fz-staff-tt)
-            '<button class="top-btn" style="padding:2px 5px; font-size:10px; margin-left:3px;" title="시간표 글씨 작게" onclick="changeFontSize(\'staff-tt\', -1)">A-</button>' +
-            '<button class="top-btn" style="padding:2px 5px; font-size:10px;" title="시간표 글씨 크게" onclick="changeFontSize(\'staff-tt\', 1)">A+</button>' +
+            '<button class="top-btn" style="padding:2px 5px; font-size:10px; margin-left:3px;" title="시간표 글씨 작게" onclick="changeFontSize(\'staff-tt\', -1)">−</button><span class="fz-mid" aria-hidden="true">가</span>' +
+            '<button class="top-btn" style="padding:2px 5px; font-size:10px;" title="시간표 글씨 크게" onclick="changeFontSize(\'staff-tt\', 1)">+</button>' +
           '</div>' +
         '</div>' +
         '<div class="timetable-grid" id="staff-tt-grid-' + n + '"></div>' +
@@ -11289,6 +11575,7 @@
 
   function renderSearchTimetable(init = false) {
     const n = document.getElementById('search-select').value;
+    document.getElementById('search-tt-widget').classList.toggle('dz-empty', !n); // 아무도 안 골랐으면 안내 글(CSS .dz-empty)
     if(!n || !window.allSchedules[n]) return;
     if(!init) localStorage.setItem('last-search', n);
     const s = window.allSchedules[n];
@@ -11847,7 +12134,10 @@
   }
 
   async function clearTodo(prefix) {
-    if(await customConfirm('작성한 내용을 모두 지우시겠습니까?')) {
+    const n = todoStats(prefix).total;
+    const name = todoTabName(prefix);
+    if(await customConfirm(n ? name + ' 할 일 ' + n + '개를 모두 지울까요?\n지운 직후에는 되돌릴 수 있어요.' : '작성한 내용을 모두 지우시겠습니까?')) {
+      const keep = todoSnapshot(prefix);
       for(let i=1; i<=(todoCounts[prefix] || 20); i++) {
         const chk = document.getElementById(prefix + '-chk-' + i);
         const txt = document.getElementById(prefix + '-txt-' + i);
@@ -11855,10 +12145,122 @@
         if(txt) txt.innerText = '';
       }
       saveElements('[id^="' + prefix + '-chk-"], [id^="' + prefix + '-txt-"]');
+      updateTodoProgress();
+      if (n) dzSnack(name + ' 할 일 ' + n + '개를 지웠어요', function() { todoRestore(prefix, keep); });
     }
   }
 
+  // ----- 할 일: 진행 막대·탭 배지, 지운 뒤 "실행 취소" -----
+  function todoTabName(prefix) {
+    const el = document.getElementById(prefix === 'work' ? 'title-todo-work' : 'title-todo-stu');
+    return (el && el.innerText.trim()) || (prefix === 'work' ? '업무' : '상담');
+  }
+  function todoSnapshot(prefix) {
+    const rows = [];
+    for (let i = 1; i <= (todoCounts[prefix] || 20); i++) {
+      const chk = document.getElementById(prefix + '-chk-' + i), txt = document.getElementById(prefix + '-txt-' + i);
+      rows.push({ c: !!(chk && chk.checked), h: txt ? txt.innerHTML : '' });
+    }
+    return rows;
+  }
+  function todoRestore(prefix, rows) {
+    rows.forEach(function(r, k) {
+      const chk = document.getElementById(prefix + '-chk-' + (k + 1)), txt = document.getElementById(prefix + '-txt-' + (k + 1));
+      if (chk) chk.checked = r.c;
+      if (txt) txt.innerHTML = r.h;
+    });
+    saveElements('[id^="' + prefix + '-chk-"], [id^="' + prefix + '-txt-"]');
+    updateTodoProgress();
+  }
+  // 글이 적힌 줄만 할 일로 센다(빈 줄은 빼고).
+  function todoStats(prefix) {
+    let total = 0, done = 0;
+    for (let i = 1; i <= ((typeof todoCounts !== 'undefined' && todoCounts[prefix]) || 20); i++) {
+      const chk = document.getElementById(prefix + '-chk-' + i), txt = document.getElementById(prefix + '-txt-' + i);
+      if (!txt || txt.innerText.trim() === '') continue;
+      total++; if (chk && chk.checked) done++;
+    }
+    return { total: total, done: done };
+  }
+  function updateTodoProgress() {
+    ['work', 'stu'].forEach(function(p) {
+      const st = todoStats(p), b = document.getElementById('todo-bdg-' + p);
+      if (!b) return;
+      const left = st.total - st.done;
+      b.textContent = left ? left : ''; b.style.display = left ? '' : 'none';
+      b.title = left ? '남은 할 일 ' + left + '개' : '';
+    });
+    const el = document.getElementById('todo-prog'); if (!el) return;
+    const st = todoStats(typeof currentTodoTab !== 'undefined' && currentTodoTab === 'stu' ? 'stu' : 'work');
+    document.getElementById('todo-prog-text').textContent = st.total ? st.total + '개 중 ' + st.done + '개 완료' : '할 일이 없어요';
+    el.style.setProperty('--p', st.total ? st.done / st.total : 0);
+  }
+  (function() {
+    const w = document.getElementById('todo-work-widget'); if (!w) return;
+    w.addEventListener('input', updateTodoProgress); w.addEventListener('change', updateTodoProgress);
+  })();
+
+  // 아래에서 잠깐 올라오는 알림(스낵바). undo를 주면 "실행 취소" 단추가 붙는다.
+  let dzSnackTimer = null;
+  function dzSnack(msg, undo) {
+    let el = document.getElementById('dz-snack');
+    if (!el) { el = document.createElement('div'); el.id = 'dz-snack'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+    el.innerHTML = '';
+    const t = document.createElement('span'); t.textContent = msg; el.appendChild(t);
+    if (undo) {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = '실행 취소';
+      b.onclick = function() { dzSnackHide(); undo(); };
+      el.appendChild(b);
+    }
+    void el.offsetWidth; el.classList.add('show');
+    clearTimeout(dzSnackTimer); dzSnackTimer = setTimeout(dzSnackHide, 6000);
+  }
+  function dzSnackHide() { const el = document.getElementById('dz-snack'); if (el) el.classList.remove('show'); clearTimeout(dzSnackTimer); }
+
+  // ⋯ 더 보기: 카드 제목 줄의 글자 크기 단추 등을 작은 창에 모음(PC). 휴대폰에서는 단추가 그대로 보인다.
+  function dzMore(btn, key) {
+    const old = document.getElementById('dz-pop');
+    if (old) { const same = old.__btn === btn; dzMoreClose(); if (same) return; }
+    const pop = document.createElement('div');
+    pop.id = 'dz-pop'; pop.__btn = btn; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', '더 보기');
+    let html = '<div class="dz-pop-row"><span>글자 크기</span><span class="fz-step">' +
+      '<button class="top-btn fz-b" title="글씨 작게" aria-label="글씨 작게" onclick="changeFontSize(\'' + key + '\', -1)">−</button><span class="fz-mid" aria-hidden="true">가</span>' +
+      '<button class="top-btn fz-b" title="글씨 크게" aria-label="글씨 크게" onclick="changeFontSize(\'' + key + '\', 1)">+</button></span></div>';
+    if (key === 'todo') html += '<button class="dz-pop-wide" onclick="dzMoreClose(); renameTitle(currentTodoTab === \'work\' ? \'title-todo-work\' : \'title-todo-stu\')">탭 이름 바꾸기</button>';
+    pop.innerHTML = html;
+    document.body.appendChild(pop);
+    const r = btn.getBoundingClientRect();
+    pop.style.top = Math.min(r.bottom + 4, window.innerHeight - pop.offsetHeight - 8) + 'px';
+    pop.style.left = Math.max(8, Math.min(r.right - pop.offsetWidth, window.innerWidth - pop.offsetWidth - 8)) + 'px';
+    btn.setAttribute('aria-expanded', 'true');
+    setTimeout(function() { document.addEventListener('mousedown', dzMoreOutside, true); }, 0);
+    document.addEventListener('keydown', dzMoreKey, true);
+  }
+  function dzMoreClose() {
+    const pop = document.getElementById('dz-pop'); if (!pop) return;
+    if (pop.__btn) pop.__btn.setAttribute('aria-expanded', 'false');
+    pop.remove();
+    document.removeEventListener('mousedown', dzMoreOutside, true);
+    document.removeEventListener('keydown', dzMoreKey, true);
+  }
+  function dzMoreOutside(e) { const pop = document.getElementById('dz-pop'); if (pop && !pop.contains(e.target) && !(pop.__btn && pop.__btn.contains(e.target))) dzMoreClose(); }
+  function dzMoreKey(e) { if (e.key === 'Escape') { const pop = document.getElementById('dz-pop'); const b = pop && pop.__btn; dzMoreClose(); if (b) b.focus(); } }
+
+  // 위쪽 바의 교시 단계 표시: 지난 교시는 채우고 지금 교시는 다른 색(넓은 화면에서만 보임)
+  function dzPeriodSteps(curM) {
+    const el = document.getElementById('tc-steps'); if (!el) return;
+    try {
+      const mm = function(t) { return Number(t.split(':')[0]) * 60 + Number(t.split(':')[1]); };
+      const sig = (Array.isArray(currentTimes) ? currentTimes : []).map(function(x) { return curM >= mm(x.e) ? 'd' : (curM >= mm(x.s) ? 'c' : '-'); }).join('');
+      if (el.__sig === sig) return;
+      el.__sig = sig;
+      el.innerHTML = sig.split('').map(function(c) { return '<li class="' + (c === 'd' ? 'done' : c === 'c' ? 'cur' : '') + '"></li>'; }).join('');
+    } catch (e) { el.innerHTML = ''; }
+  }
+
   function clearCheckedTodo(prefix) {
+    const keep = todoSnapshot(prefix);
+    const nDone = todoStats(prefix).done;
     let remainingTexts = [];
     for(let i=1; i<=(todoCounts[prefix] || 20); i++) {
       const chk = document.getElementById(prefix + '-chk-' + i);
@@ -11880,6 +12282,8 @@
       }
     } // 💡 빠져있던 닫는 괄호 복구!
     saveElements('[id^="' + prefix + '-chk-"], [id^="' + prefix + '-txt-"]');
+    updateTodoProgress();
+    if (nDone) dzSnack('완료한 할 일 ' + nDone + '개를 지웠어요', function() { todoRestore(prefix, keep); });
   }
   
   // 사용자가 직접 입력하거나 체크한 칸만 "고친 칸" 표시를 해 둔다(capture 단계라 각 칸의
@@ -11962,6 +12366,8 @@
       el.onchange = saveAllData;
     });
     changeTheme(localStorage.getItem('theme') || 'default');
+    applyDesign(localStorage.getItem('cardDesign') || 'tab');
+    updateTodoProgress();
     calcDday(); 
     updateCellColors('my-tt'); updateCellColors('search-tt');
   }
@@ -12048,6 +12454,7 @@
     document.getElementById('tc-period-progress').style.width = pct + '%';
     const dotEl = document.getElementById('tc-period-dot');
     if (dotEl) dotEl.style.left = pct + '%';
+    dzPeriodSteps(curM);
   }
 
   // "오늘의 랜덤" 테마가 쓰는 색상 변수들. 고정 테마로 되돌아갈 때 이 값들을 인라인으로
@@ -12109,13 +12516,37 @@
     } else {
       document.documentElement.setAttribute('data-theme', t);
     }
-    document.querySelectorAll('.theme-select-btn').forEach(function(btn) { btn.classList.remove('theme-active'); });
-    const activeBtn = document.getElementById('theme-btn-' + t);
-    if (activeBtn) activeBtn.classList.add('theme-active');
-    const themeDd = document.getElementById('theme-menu-dropdown');
-    if (themeDd) themeDd.style.display = 'none';
+    // 색 단추는 PC 테마 창과 휴대폰 테마 시트 두 곳에 있다(data-tp-theme). 창은 닫지 않는다 — 색과 디자인을 이어서 고르게.
+    document.querySelectorAll('[data-tp-theme]').forEach(function(btn) { btn.classList.toggle('theme-active', btn.getAttribute('data-tp-theme') === t); });
     localStorage.setItem('theme', t);
     scheduleBackupWrite();
+  }
+
+  // 카드 디자인(모양): 색 테마와 따로 고른다. <html data-design="…">으로 걸고 CSS(html[data-design])가 모양을 바꾼다.
+  // 고른 값은 'cardDesign'에 저장(다른 기기로도 따라감). 고른 적 없으면 색인 탭.
+  const CARD_DESIGNS = ['tab', 'band', 'tint', 'frame', 'legend', 'float'];
+  function applyDesign(d) {
+    if (CARD_DESIGNS.indexOf(d) < 0) d = 'tab';
+    document.documentElement.setAttribute('data-design', d);
+    document.querySelectorAll('[data-tp-design]').forEach(function(btn) { btn.classList.toggle('theme-active', btn.getAttribute('data-tp-design') === d); });
+    return d;
+  }
+  function changeDesign(d) {
+    localStorage.setItem('cardDesign', applyDesign(d));
+    scheduleBackupWrite();
+  }
+  // 휴대폰: ☰ 메뉴의 "테마 (색·디자인)" → 아래에서 올라오는 시트. 내용은 PC 테마 창과 같은 단추를 그대로 옮겨 쓴다.
+  function openThemeSheet() {
+    const body = document.getElementById('m-theme-sheet-body');
+    if (!body.firstChild) body.innerHTML = document.getElementById('theme-menu-dropdown').innerHTML.replace(/ id="[^"]*"/g, '');
+    changeThemeMark();
+    document.getElementById('m-theme-sheet').classList.add('open');
+  }
+  function closeThemeSheet() { document.getElementById('m-theme-sheet').classList.remove('open'); }
+  function changeThemeMark() {
+    const t = localStorage.getItem('theme') || 'default';
+    document.querySelectorAll('[data-tp-theme]').forEach(function(btn) { btn.classList.toggle('theme-active', btn.getAttribute('data-tp-theme') === t); });
+    applyDesign(document.documentElement.getAttribute('data-design'));
   }
 
   // ----- 좌석배치표 -----
