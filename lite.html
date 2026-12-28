@@ -356,6 +356,22 @@
     .half-cal-memo { flex: 1; font-size: var(--fz-halfcal); color: var(--text-main); padding: 1px; line-height: 1.2; overflow-y: auto; outline: none; cursor: text; word-break: break-all; white-space: pre-wrap; }
     .half-cal-memo:hover, .half-cal-memo:focus { background: rgba(0,0,0,0.03); border-radius: 3px; }
 
+    /* 큰 모니터(2560×1440 등)에서 캘린더 글자가 칸에 견줘 작아 보이지 않게(12/28 사용자): 컴퓨터 첫 화면에서 캘린더 폭이
+       1920 화면 때(캘린더 약 1015px, 1/2 캘린더 약 490px)보다 넓어진 만큼 날짜·요일·일정·메모 글자를 키운다.
+       1920 이하에서는 지금 크기 그대로이고, − + 로 고른 크기(--fz-cal, --fz-halfcal)는 그 위에 그대로 더해진다. 휴대폰(.m-pane)은 해당 없음. */
+    #main-dashboard #big-calendar-wrapper, #main-dashboard #half-cal-wrapper { container-type: inline-size; }
+    #main-dashboard #big-calendar-wrapper > * { --cg: clamp(0px, 100cqw - 1040px, 900px); }
+    #main-dashboard #half-cal-wrapper > * { --cg: clamp(0px, 100cqw - 500px, 450px); }
+    #main-dashboard #big-calendar-wrapper > div:first-child { font-size: calc(12px + var(--cg) * 0.010) !important; }
+    #main-dashboard #big-calendar-wrapper .big-cal-date { font-size: calc(17px + var(--cg) * 0.018); }
+    #main-dashboard #big-calendar-wrapper .today-cell .big-cal-date > span:first-child { font-size: calc(13px + var(--cg) * 0.014) !important; }
+    #main-dashboard #big-calendar-wrapper .big-cal-neis { font-size: calc(var(--fz-cal) - 1px + var(--cg) * 0.011); }
+    #main-dashboard #big-calendar-wrapper .big-cal-memo { font-size: calc(var(--fz-cal) + var(--cg) * 0.011); }
+    #main-dashboard #half-cal-wrapper > div:first-child { font-size: calc(12px + var(--cg) * 0.020) !important; }
+    #main-dashboard #half-cal-wrapper .half-cal-date { font-size: calc(10px + var(--cg) * 0.022); }
+    #main-dashboard #half-cal-wrapper .half-cal-neis { font-size: calc(var(--fz-halfcal) - 1px + var(--cg) * 0.020); }
+    #main-dashboard #half-cal-wrapper .half-cal-memo { font-size: calc(var(--fz-halfcal) + var(--cg) * 0.020); }
+
     #tour-overlay { display: none; }
     /* 어둡게 가리는 건 #tour-spotlight의 box-shadow 하나로만 처리한다(아래 참고).
        여기서도 배경을 어둡게 칠하면 스포트라이트로 밝게 뚫어준 자리까지 같이 겹쳐
