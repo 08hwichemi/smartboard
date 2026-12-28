@@ -2546,16 +2546,12 @@
     /* 시간표 찾기: 아직 아무도 고르지 않았을 때 빈 칸 위에 안내 글 */
     html:not(.lite) #search-tt-widget.dz-empty #search-timetable-grid { position: relative; }
     html:not(.lite) #search-tt-widget.dz-empty #search-timetable-grid::after { content: "선생님을 고르면 시간표가 보여요"; position: absolute; inset: 24px 0 0 69px; display: flex; align-items: center; justify-content: center; padding: 0 12px; border-radius: 8px; background: color-mix(in srgb, var(--card-bg) 84%, transparent); color: var(--text-sub); font-size: 13px; font-weight: 600; text-align: center; word-break: keep-all; pointer-events: none; }
-    .tc-steps { display: none; }
-    @media (min-width: 1800px) { /* 그보다 좁으면 오른쪽 단추들과 부딪힘 */
-      .tc-steps { display: flex; align-self: center; gap: 3px; margin: 0 0 0 6px; padding: 0; list-style: none; }
-      .tc-steps li { width: 14px; height: 8px; border-radius: 2px; background: var(--border-color); }
-      .tc-steps .done { background: var(--accent-color); }
-      .tc-steps .cur { background: var(--accent-secondary); }
-      html[data-design="frame"] .tc-steps li { background: rgba(255, 255, 255, .22); }
-      html[data-design="frame"] .tc-steps .done { background: rgba(255, 255, 255, .7); }
-      html[data-design="frame"] .tc-steps .cur { background: var(--f-hot, var(--accent-secondary)); }
-    }
+    /* 위쪽 바 진행 막대: 지금 시간(수업·쉬는 시간 등)이 끝나 갈 때 막대와 동그라미 색을 테마의 둘째 색으로 바꿔 알린다(12/28 사용자).
+       어두운 틀 디자인은 막대가 원래 둘째 색이라 흰색으로 바꾼다. */
+    .top-center-bar.tc-near .top-center-progress { background: linear-gradient(90deg, var(--accent-secondary-soft), var(--accent-secondary)); }
+    .top-center-bar.tc-near .top-center-progress-dot { background: var(--accent-secondary); }
+    html[data-design="frame"] .top-bar-row .top-center-bar.tc-near .top-center-progress { background: linear-gradient(90deg, transparent, #FFFFFF); }
+    html[data-design="frame"] .top-bar-row .top-center-bar.tc-near .top-center-progress-dot { background: #FFFFFF; }
     .dz-sk { color: transparent !important; background: var(--tt-bg) !important; border-color: transparent !important; border-radius: 8px; box-shadow: none !important; user-select: none; animation: dz-pulse .9s ease-in-out infinite alternate; }
     .recent-notices li.dz-sk-row { gap: 8px; padding: 12px 0; border-bottom: none; }
     .dz-sk-row .dz-sk { display: block; height: 14px; width: 72%; }
@@ -2706,7 +2702,6 @@
           <div class="top-center-progress" id="tc-period-progress"></div>
           <div class="top-center-progress-dot" id="tc-period-dot"></div>
         </div>
-        <ol class="tc-steps" id="tc-steps" aria-hidden="true"></ol>
       </div>
 
       <div style="display:flex; align-items:center; gap:9px; flex-shrink:0;">
@@ -6167,7 +6162,7 @@
   // 잠시 캐시에 쥐고 있을 수 있어서, 화면에 박아 둔 BUILD_ID와 저장소의 version.txt를
   // 주기적으로 견줘서 다르면 맨 위에 새로고침 띠를 띄운다.
   // 새 판을 올릴 때는 이 값과 version.txt를 함께 tools/판올리기.py로 맞춘다.
-  var BUILD_ID = '2026-12-28.3';
+  var BUILD_ID = '2026-12-28.4';
   var UPDATE_SHOWN = false;
   var SERVER_VERSION = null;
 
@@ -12333,18 +12328,6 @@
   function dzMoreOutside(e) { const pop = document.getElementById('dz-pop'); if (pop && !pop.contains(e.target) && !(pop.__btn && pop.__btn.contains(e.target))) dzMoreClose(); }
   function dzMoreKey(e) { if (e.key === 'Escape') { const pop = document.getElementById('dz-pop'); const b = pop && pop.__btn; dzMoreClose(); if (b) b.focus(); } }
 
-  // 위쪽 바의 교시 단계 표시: 지난 교시는 채우고 지금 교시는 다른 색(넓은 화면에서만 보임)
-  function dzPeriodSteps(curM) {
-    const el = document.getElementById('tc-steps'); if (!el) return;
-    try {
-      const mm = function(t) { return Number(t.split(':')[0]) * 60 + Number(t.split(':')[1]); };
-      const sig = (Array.isArray(currentTimes) ? currentTimes : []).map(function(x) { return curM >= mm(x.e) ? 'd' : (curM >= mm(x.s) ? 'c' : '-'); }).join('');
-      if (el.__sig === sig) return;
-      el.__sig = sig;
-      el.innerHTML = sig.split('').map(function(c) { return '<li class="' + (c === 'd' ? 'done' : c === 'c' ? 'cur' : '') + '"></li>'; }).join('');
-    } catch (e) { el.innerHTML = ''; }
-  }
-
   function clearCheckedTodo(prefix) {
     const keep = todoSnapshot(prefix);
     const nDone = todoStats(prefix).done;
@@ -12547,7 +12530,16 @@
     document.getElementById('tc-period-progress').style.width = pct + '%';
     const dotEl = document.getElementById('tc-period-dot');
     if (dotEl) dotEl.style.left = pct + '%';
-    dzPeriodSteps(curM);
+    // 끝나 갈 때 막대 색을 바꾼다: 남은 시간이 그 시간 길이의 1/5 이하(적어도 2분, 많아야 5분)일 때 — 수업 50분이면 5분 전, 쉬는 시간 10분이면 2분 전.
+    // 일과 전·퇴근 후는 끝을 알릴 일이 없어 뺀다.
+    const tcBar = dotEl && dotEl.closest('.top-center-bar');
+    if (tcBar) {
+      const left = eMin - curM, nearAt = Math.max(2, Math.min(5, (eMin - sMin) / 5));
+      const near = status !== '일과 전' && status !== '퇴근 후 휴식' && left > 0 && left <= nearAt;
+      tcBar.classList.toggle('tc-near', near);
+      const track = dotEl.parentElement;
+      if (track) track.title = near ? '끝나기 ' + left + '분 전' : '';
+    }
   }
 
   // "오늘의 랜덤" 테마가 쓰는 색상 변수들. 고정 테마로 되돌아갈 때 이 값들을 인라인으로
