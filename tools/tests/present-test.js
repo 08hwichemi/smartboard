@@ -221,7 +221,7 @@ function show(name, seen) {
   await wait(450);
   const after = await st();
   check('빈 곳으로 옮긴 직후엔 테두리 그대로(깜빡임 방지), 0.35초 뒤 사라짐', mid.box && !after.box, [mid, after]);
-  await hover('#my-tt-widget', 8, 8);
+  await hover('#my-tt-widget', 8, 60); // 왼쪽 위 모서리는 색인 탭(제목)이라, 그 아래 카드 가장자리를 가리킴
   await wait(450);
   check('내 시간표 칸 모서리(칸 전체) → 테두리 없음', !(await st()).box, await st());
 

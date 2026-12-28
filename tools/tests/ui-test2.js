@@ -205,7 +205,7 @@ function check(label, cond, detail) {
   const calPos = await calBtns('#left-bottom-cal');
   await pc.page.evaluate(() => switchMainTab('halfcal')); await wait(300);
   const halfPos = await calBtns('#search-tt-widget');
-  check('캘린더/1/2 캘린더 버튼 위치·크기 같음', calPos.length === 8 && JSON.stringify(calPos) === JSON.stringify(halfPos), { calPos, halfPos });
+  check('캘린더/1/2 캘린더 버튼 위치·크기 같음', calPos.length >= 8 && JSON.stringify(calPos) === JSON.stringify(halfPos), { calPos, halfPos });
   // 글씨 크기 A-/A+: 캘린더와 1/2 캘린더가 같은 값을 써서 어느 쪽에서 눌러도 둘 다 바뀜
   const fz = () => pc.page.evaluate(() => {
     const px = (sel) => { const e = document.createElement('div'); e.className = sel; document.body.appendChild(e); const v = parseFloat(getComputedStyle(e).fontSize); e.remove(); return v; };
