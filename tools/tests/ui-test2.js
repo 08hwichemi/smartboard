@@ -198,7 +198,7 @@ function check(label, cond, detail) {
   check('시간표 보다가 설정 누르면 시간표 닫힘', !(await vis('persontt-page')) && await vis('settings-page') && !(await act('rail-persontt-btn')));
   await pc.page.click('#rail-persontt-btn'); await wait(600);
   check('설정 보다가 시간표 누르면 설정 닫힘', await vis('persontt-page') && !(await vis('settings-page')) && !(await act('rail-settings-btn')));
-  // 캘린더 ↔ 1/2 캘린더를 번갈아 눌러도 탭·글자 크기·달 이동 버튼이 같은 자리, 같은 크기
+  // 캘린더 ↔ 1/2 캘린더를 번갈아 눌러도 탭·달 이동·⋯ 버튼이 같은 자리, 같은 크기(글씨 크기 − + 는 ⋯ 안으로 들어감, 12/28)
   await pc.page.click('#rail-home-btn'); await wait(500);
   const calBtns = (root) => pc.page.evaluate((root) => [...document.querySelectorAll(root + ' .widget-title button, ' + root + ' .widget-title span')].filter(e => e.offsetParent).map(e => { const b = e.getBoundingClientRect(); return [e.innerText.trim().slice(0, 4), Math.round(b.left), Math.round(b.top), Math.round(b.width), Math.round(b.height)].join(','); }), root);
   await pc.page.evaluate(() => switchMainTab('cal')); await wait(300);
@@ -207,20 +207,27 @@ function check(label, cond, detail) {
   const halfPos = await calBtns('#search-tt-widget');
   // 색인 탭 디자인은 고른 탭만 5px 높게 보이므로(선택 표시), 탭 3개는 가로 위치·너비만 비교하고 나머지 단추는 위치·크기 전부 비교
   const samePos = (a, b) => a.length === b.length && a.every((v, i) => { const x = v.split(','), y = b[i].split(','); return i < 3 ? (x[0] === y[0] && x[1] === y[1] && x[3] === y[3]) : v === b[i]; });
-  check('캘린더/1/2 캘린더 버튼 위치·크기 같음', calPos.length >= 8 && samePos(calPos, halfPos), { calPos, halfPos });
-  // 글씨 크기 A-/A+: 캘린더와 1/2 캘린더가 같은 값을 써서 어느 쪽에서 눌러도 둘 다 바뀜
+  check('캘린더/1/2 캘린더 버튼 위치·크기 같음', calPos.length >= 7 && samePos(calPos, halfPos), { calPos, halfPos });
+  // 글씨 크기(⋯ 안의 − +): 캘린더와 1/2 캘린더가 같은 값·같은 크기를 써서 어느 쪽에서 눌러도 둘 다 바뀜
   const fz = () => pc.page.evaluate(() => {
     const px = (sel) => { const e = document.createElement('div'); e.className = sel; document.body.appendChild(e); const v = parseFloat(getComputedStyle(e).fontSize); e.remove(); return v; };
     return [px('big-cal-memo'), px('half-cal-memo')];
   });
   const fz0 = await fz();
-  await pc.page.click('#half-cal-nav button[onclick*="changeFontSize"]:nth-of-type(2)'); await wait(100);
+  check('캘린더·1/2 캘린더의 − + 는 컴퓨터 화면에서 ⋯ 안에만 있음', await pc.page.evaluate(() => [...document.querySelectorAll('#half-cal-nav .fz-b, #left-bottom-cal .fz-b')].every(b => !b.offsetParent)));
+  check('캘린더와 1/2 캘린더 글씨 크기가 같음', fz0[0] === fz0[1], fz0);
+  await pc.page.click('#half-cal-nav .dz-more'); await wait(150);
+  check('⋯ 에 설명(글씨 크기 조절)이 붙어 있음', await pc.page.evaluate(() => [...document.querySelectorAll('#main-dashboard .dz-more')].every(b => (b.dataset.tip || '').includes('글씨 크기 조절'))));
+  await pc.page.click('#dz-pop button[aria-label="글씨 크게"]'); await wait(100);
+  await pc.page.keyboard.press('Escape');
   const fz1 = await fz();
   await pc.page.evaluate(() => switchMainTab('cal')); await wait(300);
-  await pc.page.click('#left-bottom-cal .m-cal-fz-desktop[onclick*=", 1)"]'); await wait(100);
+  await pc.page.click('#left-bottom-cal .dz-more'); await wait(150);
+  await pc.page.click('#dz-pop button[aria-label="글씨 크게"]'); await wait(100);
+  await pc.page.keyboard.press('Escape');
   const fz2 = await fz();
-  check('1/2 캘린더 A+ → 캘린더 글씨도 같이 커짐', fz1[0] === fz0[0] + 1 && fz1[1] === fz0[1] + 1, { fz0, fz1 });
-  check('캘린더 A+ → 1/2 캘린더 글씨도 같이 커짐', fz2[0] === fz1[0] + 1 && fz2[1] === fz1[1] + 1, { fz1, fz2 });
+  check('1/2 캘린더 ⋯ 글씨 크게 → 캘린더 글씨도 같이 커짐', fz1[0] === fz0[0] + 1 && fz1[1] === fz0[1] + 1, { fz0, fz1 });
+  check('캘린더 ⋯ 글씨 크게 → 1/2 캘린더 글씨도 같이 커짐', fz2[0] === fz1[0] + 1 && fz2[1] === fz1[1] + 1, { fz1, fz2 });
   await pc.page.evaluate(() => { changeFontSize('cal', -1); changeFontSize('cal', -1); });
   await pc.page.evaluate(() => switchMainTab('tt')); await wait(200);
 
