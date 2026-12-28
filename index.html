@@ -135,7 +135,12 @@
     .top-btn { padding: 5px 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-main); font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s; white-space: nowrap; text-decoration: none;}
     .top-btn-cluster { display: flex; gap: 4px; padding: 3px; background: var(--tt-bg); border: 1px solid var(--border-color); border-radius: 10px; }
     .top-btn-cluster .top-btn { border: none; background: transparent; }
-    .top-btn.accent { background: var(--accent-color); color: white; border: none; }
+    .top-btn.accent { background: var(--accent-color); color: white; border-color: var(--accent-color); } /* 테두리를 남겨 옆 흰 버튼과 높이가 같게 */
+    /* 누르는 순간 살짝 들어감(scale은 transform과 따로라 자리 잡는 데 쓴 transform을 건드리지 않음) */
+    button:active:not(:disabled), .fav-cell:active { scale: 0.97; }
+    /* Tab 키로 옮길 때만 지금 자리를 남색 테두리로(마우스로 누를 땐 안 보임) */
+    button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visible, input[type="checkbox"]:focus-visible, input[type="radio"]:focus-visible, input[type="range"]:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+    input[type="range"] { accent-color: var(--accent-color); }
     .top-btn.theme-active { background: var(--card-bg); color: var(--accent-color); font-weight: 800; box-shadow: 0 2px 5px rgba(0,0,0,0.08); }
     .top-btn:hover { filter: brightness(0.95); transform: translateY(-1px); }
     
@@ -982,6 +987,10 @@
     .ms-section-title { font-size: 12.5px; font-weight: 800; color: var(--text-main); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 6px; cursor: pointer; }
     .ms-section-body { display: flex; flex-direction: column; gap: 8px; }
     .ms-section-body.ms-collapsed { display: none; }
+    /* 접기 표시: 가는 화살표(펼침 = 아래, 접힘 = 왼쪽) */
+    .ms-chev { width: 7px; height: 7px; border-right: 1.75px solid var(--text-sub); border-bottom: 1.75px solid var(--text-sub); transform: rotate(45deg); margin: 0 5px 3px 4px; flex-shrink: 0; transition: transform 0.15s; }
+    .ms-chev.closed { transform: rotate(135deg); margin-bottom: 0; }
+    @media (prefers-reduced-motion: reduce) { .ms-chev { transition: none; } }
     .ms-row { display: flex; align-items: center; gap: 6px; }
     .ms-row label { font-size: 11px; font-weight: 700; color: var(--text-sub); flex-shrink: 0; }
     .ms-input { flex: 1; min-width: 0; padding: 6px 8px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 12px; outline: none; background: var(--card-bg); color: var(--text-main); box-sizing: border-box; font-family: inherit; }
@@ -1005,7 +1014,7 @@
     .ms-example-row { background: var(--bg-color); }
     .ms-example-row .ms-cell-input { color: var(--text-sub); font-style: italic; pointer-events: none; }
     select.ms-cell-input { border: none; background: transparent; cursor: pointer; -webkit-appearance: none; appearance: none; }
-    .ms-del-row-btn { border: none; background: transparent; cursor: pointer; font-size: 13px; width: 100%; height: 100%; padding: 6px 0; border-radius: 6px; }
+    .ms-del-row-btn { border: none; background: transparent; color: var(--text-sub); cursor: pointer; font-size: 12px; width: 100%; height: 100%; padding: 6px 0; border-radius: 6px; }
     .ms-del-row-btn:hover { background: var(--alert-bg); }
     /* 세부 일정 월별 접기(아코디언) — 머리줄을 누르면 그 달 일정만 펼치거나 접는다. */
     .ms-month-head td { background: var(--bg-color); border-right: none; cursor: pointer; user-select: none; }
@@ -2002,11 +2011,12 @@
     }
     .pt-box-title { font-weight: 800; font-size: 13px; color: var(--text-sub); }
     .pt-font-row { display: flex; gap: 6px; align-items: center; }
-    .pt-font-row .pt-font-select { flex: 1; min-width: 0; padding: 8px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--card-bg); color: var(--text-main); font-size: 13px; font-weight: 700; }
-    .pt-font-nav { border: none; background: var(--tt-bg); color: var(--text-main); border-radius: 8px; padding: 9px 12px; font-size: 13px; cursor: pointer; }
+    .pt-font-row .pt-font-select { flex: 1; min-width: 0; height: 26px; padding: 0 8px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--card-bg); color: var(--text-main); font-size: 13px; font-weight: 700; }
+    .pt-font-nav { background: var(--tt-bg); border: 1px solid var(--border-color); border-radius: 6px; width: 26px; height: 26px; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-main); font-size: 11px; flex-shrink: 0; }
+    .pt-font-nav:hover { filter: brightness(0.95); }
     .pt-slider-row { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--text-main); }
     .pt-slider-row label { flex: 0 0 96px; }
-    .pt-slider-row input[type=range] { flex: 1; min-width: 0; accent-color: #2563eb; }
+    .pt-slider-row input[type=range] { flex: 1; min-width: 0; }
     #pt-panel input, #pt-panel select.mini-select { box-sizing: border-box; width: 100%; }
     #pt-preview { flex: 1; min-width: 0; position: relative; overflow: auto; background: var(--bg-color); padding: 20px 0 40px; display: flex; flex-direction: column; align-items: center; }
     .pt-theme-grid, .pt-style-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px 0; }
@@ -2519,7 +2529,7 @@
       <div style="text-align:center; color:var(--text-sub); font-size: 12px; padding: 20px;">학년과 반을 선택하세요.</div>
     </div>
     <div style="display: flex; margin-top: 12px;">
-      <button class="top-btn accent" style="flex: 1; padding:8px;" onclick="closeStudentRoster()">닫기</button>
+      <button class="top-btn" style="flex: 1; padding:8px;" onclick="closeStudentRoster()">닫기</button>
     </div>
   </div>
 </div>
@@ -2541,7 +2551,7 @@
       <b>+</b> 함께 누르기 · <b>,</b> 떼고 이어서 누르기 · <b>(연타)</b> 여러 번 누를수록 더 바뀜
     </div>
     <div style="display: flex; margin-top: 10px;">
-      <button class="top-btn accent" style="flex: 1; padding:8px;" onclick="closeHwpKeys()">닫기</button>
+      <button class="top-btn" style="flex: 1; padding:8px;" onclick="closeHwpKeys()">닫기</button>
     </div>
   </div>
 </div>
@@ -3437,7 +3447,7 @@
     </div>
     <div style="display:flex; align-items:center; gap:6px; background:var(--tt-bg); padding:5px 10px; border-radius:20px; border:1px solid var(--border-color);" title="미리보기 확대/축소">
       <span style="font-size:12px;">🔍</span>
-      <button class="top-btn" style="padding:2px 8px;" onclick="msZoomPaper(-0.1)">-</button>
+      <button class="top-btn" style="padding:2px 8px;" onclick="msZoomPaper(-0.1)">−</button>
       <span id="ms-zoom-text" style="font-size:12px; font-weight:800; min-width:38px; text-align:center;">100%</span>
       <button class="top-btn" style="padding:2px 8px;" onclick="msZoomPaper(0.1)">+</button>
     </div>
@@ -3459,7 +3469,7 @@
      <div class="ms-col" id="ms-col-1">
 
       <div class="ms-section" id="ms-section-info">
-        <div class="ms-section-title" onclick="msToggleSection('ms-sec-info')"><span><span class="ms-no">①</span> ⚙️ 기본 설정</span><span class="ms-st" id="ms-st-1"></span><span id="ms-icon-sec-info">▼</span></div>
+        <div class="ms-section-title" onclick="msToggleSection('ms-sec-info')"><span><span class="ms-no">①</span> ⚙️ 기본 설정</span><span class="ms-st" id="ms-st-1"></span><span id="ms-icon-sec-info" class="ms-chev"></span></div>
         <div class="ms-section-body" id="ms-sec-info">
           <div class="ms-row">
             <label style="width:52px;">학교명</label>
@@ -3523,7 +3533,7 @@
       </div>
 
       <div class="ms-section" id="ms-section-dday">
-        <div class="ms-section-title" onclick="msToggleSection('ms-sec-dday')"><span><span class="ms-no">②</span> ⏳ 목표 D-Day</span><span class="ms-st" id="ms-st-2"></span><span id="ms-icon-sec-dday">▼</span></div>
+        <div class="ms-section-title" onclick="msToggleSection('ms-sec-dday')"><span><span class="ms-no">②</span> ⏳ 목표 D-Day</span><span class="ms-st" id="ms-st-2"></span><span id="ms-icon-sec-dday" class="ms-chev"></span></div>
         <div class="ms-section-body" id="ms-sec-dday">
           <label style="font-size:10.5px; font-weight:800; color:var(--text-sub);">정기고사 (지나면 다음 고사가 자동 표시됨)</label>
           <div id="ms-exam-dday-container"></div>
@@ -3534,7 +3544,7 @@
       </div>
 
       <div class="ms-section" id="ms-section-cat">
-        <div class="ms-section-title" onclick="msToggleSection('ms-sec-cat')"><span><span class="ms-no">③</span> 🎨 일정 분류 및 컬러</span><span class="ms-st" id="ms-st-3"></span><span id="ms-icon-sec-cat">▼</span></div>
+        <div class="ms-section-title" onclick="msToggleSection('ms-sec-cat')"><span><span class="ms-no">③</span> 🎨 일정 분류 및 컬러</span><span class="ms-st" id="ms-st-3"></span><span id="ms-icon-sec-cat" class="ms-chev"></span></div>
         <div class="ms-section-body" id="ms-sec-cat">
           <div id="ms-category-container" style="margin-bottom: 2px;"></div>
           <div style="display: flex; gap: 6px; background: var(--card-bg); padding: 8px; border-radius: 8px; border: 1px solid var(--border-color);">
@@ -3551,7 +3561,7 @@
         <div class="ms-section-title" onclick="msToggleSection('ms-sec-table')">
           <span><span class="ms-no">④</span> 📋 세부 일정 <span style="font-size:10px; color:var(--alert); font-weight:700;">(※ 최대 4줄 권장)</span></span>
           <span class="ms-st" id="ms-st-4"></span>
-          <span id="ms-icon-sec-table">▼</span>
+          <span id="ms-icon-sec-table" class="ms-chev"></span>
         </div>
         <div class="ms-section-body" id="ms-sec-table">
           <div style="display: flex; justify-content: flex-end; align-items: center; gap:5px; margin-bottom: 8px;">
@@ -3635,7 +3645,7 @@
     </div>
     <div id="lp-zoom-group" style="display:flex; align-items:center; gap:6px; background:var(--tt-bg); padding:5px 10px; border-radius:20px; border:1px solid var(--border-color);" title="미리보기 확대/축소">
       <span style="font-size:12px;">🔍</span>
-      <button class="top-btn" style="padding:2px 8px;" onclick="lpZoomBy(-0.1)">-</button>
+      <button class="top-btn" style="padding:2px 8px;" onclick="lpZoomBy(-0.1)">−</button>
       <span id="lp-zoom-text" style="font-size:12px; font-weight:800; min-width:38px; text-align:center;">100%</span>
       <button class="top-btn" style="padding:2px 8px;" onclick="lpZoomBy(0.1)">+</button>
     </div>
@@ -3782,7 +3792,7 @@
       </div>
 
       <div id="ab-pane-input" class="ab-pane">
-        <div class="ab-muted" style="margin-bottom:8px;">맨 윗줄에 적고 <b>Enter</b>(또는 ➕)로 추가 · 기록 줄은 <b>두 번 누르거나 ✎</b>로 그 자리에서 고치기(Enter 저장, Esc 취소) · 줄을 한 번 누르면 오른쪽에 출력 미리보기</div>
+        <div class="ab-muted" style="margin-bottom:8px;">맨 윗줄에 적고 <b>Enter</b>(또는 ＋)로 추가 · 기록 줄은 <b>두 번 누르거나 ✎</b>로 그 자리에서 고치기(Enter 저장, Esc 취소) · 줄을 한 번 누르면 오른쪽에 출력 미리보기</div>
         <div id="ab-f-msg" class="ab-muted" style="min-height:16px; margin-bottom:4px;"></div>
         <div id="ab-filter" style="display:none;"></div>
         <div id="ab-list" class="ab-scroll"></div>
@@ -4403,7 +4413,7 @@
           <div style="font-weight:800; font-size:13px;">🖨️ 미리보기</div>
           <div id="fm-zoom-group" style="display:flex; align-items:center; gap:6px; background:var(--tt-bg); padding:3px 10px; border-radius:20px; border:1px solid var(--border-color);" title="미리보기 확대/축소 — 화면에서 보기만 바뀌고 한글 파일·인쇄 크기는 그대로예요">
             <span style="font-size:12px;">🔍</span>
-            <button class="top-btn" style="padding:2px 8px;" onclick="fmZoomBy(-1)" title="작게">-</button>
+            <button class="top-btn" style="padding:2px 8px;" onclick="fmZoomBy(-1)" title="작게">−</button>
             <span id="fm-zoom-text" style="font-size:12px; font-weight:800; min-width:38px; text-align:center; cursor:pointer;" onclick="fmZoomBy(0)" title="눌러서 폭에 맞춤(100%)">100%</span>
             <button class="top-btn" style="padding:2px 8px;" onclick="fmZoomBy(1)" title="크게">+</button>
           </div>
@@ -4579,7 +4589,7 @@
     </div>
     <div id="pt-zoom-group" style="display:flex; align-items:center; gap:6px; background:var(--tt-bg); padding:5px 10px; border-radius:20px; border:1px solid var(--border-color);" title="미리보기 확대/축소">
       <span style="font-size:12px;">🔍</span>
-      <button class="top-btn" style="padding:2px 8px;" onclick="ptZoomBy(-0.1)">-</button>
+      <button class="top-btn" style="padding:2px 8px;" onclick="ptZoomBy(-0.1)">−</button>
       <span id="pt-zoom-text" style="font-size:12px; font-weight:800; min-width:38px; text-align:center;">100%</span>
       <button class="top-btn" style="padding:2px 8px;" onclick="ptZoomBy(0.1)">+</button>
     </div>
@@ -4598,7 +4608,7 @@
         <option value="6">📄 A4 (2x3)</option>
         <option value="mobile">📱 모바일 배경화면</option>
       </select>
-      <button class="top-btn" id="pt-print-btn" style="font-size:11px; padding:4px 10px;" onclick="ptPrint()">🖨️ 인쇄</button>
+      <button class="top-btn accent" id="pt-print-btn" style="font-size:11px; padding:4px 10px;" onclick="ptPrint()">🖨️ 인쇄</button>
       <button class="top-btn" style="font-size:11px; padding:4px 10px;" onclick="ptExportImage()">🖼️ 이미지</button>
       <button class="top-btn" style="font-size:11px; padding:4px 10px;" id="pt-pdf-btn" onclick="ptExportPDF()">📄 PDF</button>
     </div>
@@ -5849,7 +5859,7 @@
   // 잠시 캐시에 쥐고 있을 수 있어서, 화면에 박아 둔 BUILD_ID와 저장소의 version.txt를
   // 주기적으로 견줘서 다르면 맨 위에 새로고침 띠를 띄운다.
   // 새 판을 올릴 때는 이 값과 version.txt를 함께 tools/판올리기.py로 맞춘다.
-  var BUILD_ID = '2026-12-28.2';
+  var BUILD_ID = '2026-12-28.3';
   var UPDATE_SHOWN = false;
   var SERVER_VERSION = null;
 
@@ -9297,7 +9307,7 @@
   function renderSgbFind() {
     const list = document.getElementById('sgb-find-list');
     if (!sgbGuide && !sgbGuideWanted && !document.getElementById('sgb-find-q').value.trim()) {
-      list.innerHTML = '<div class="sgbf-idle">궁금한 말을 위 칸에 적으면 <b>Q&amp;A</b>와 <b>길라잡이 본문</b>에서 찾아요.' +
+      list.innerHTML = '<div class="sgbf-idle"><span>궁금한 말을 위 칸에 적으면 <b>Q&amp;A</b>와 <b>길라잡이 본문</b>에서 찾아요.</span>' +
         '<button class="top-btn" id="sgb-qa-btn" onclick="sgbFindWant()">📋 자주 묻는 Q&amp;A 모두 보기</button>' +
         '<span class="se-muted">길라잡이 자료는 처음 찾을 때 한 번만 받아요.</span></div>';
       return;
@@ -13288,8 +13298,8 @@
   function msToggleSection(bodyId) {
     const el = document.getElementById(bodyId);
     const icon = document.getElementById('ms-icon-' + bodyId.substring(3));
-    if (el.classList.contains('ms-collapsed')) { el.classList.remove('ms-collapsed'); icon.innerText = '▼'; }
-    else { el.classList.add('ms-collapsed'); icon.innerText = '◀'; }
+    if (el.classList.contains('ms-collapsed')) { el.classList.remove('ms-collapsed'); icon.classList.remove('closed'); }
+    else { el.classList.add('ms-collapsed'); icon.classList.add('closed'); }
   }
 
   function msInitDdayInputs() {
@@ -13300,10 +13310,10 @@
     examCont.innerHTML =
       '<div class="ms-row" style="margin-bottom:4px; align-items:flex-end;">' +
         '<div style="width:15px; flex-shrink:0;"></div><div style="width:26px; flex-shrink:0;"></div>' +
-        '<div style="flex:1.2; min-width:0; text-align:center; font-size:10px; font-weight:800; color:var(--text-sub);">고사명</div>' +
+        '<div style="flex:1; min-width:0; text-align:center; font-size:10px; font-weight:800; color:var(--text-sub);">고사명</div>' +
         '<div style="width:32px; flex-shrink:0; text-align:center; font-size:9px; font-weight:800; color:var(--text-sub);">기간</div>' +
         '<span style="font-size:11px; flex-shrink:0; color:transparent;">일</span>' +
-        '<div style="flex:1.4; min-width:0; text-align:center; font-size:10px; font-weight:800; color:var(--text-sub);">시작일</div>' +
+        '<div style="flex:0 0 106px; min-width:0; text-align:center; font-size:10px; font-weight:800; color:var(--text-sub);">시작일</div>' +
       '</div>';
 
     for (let i = 0; i < 4; i++) {
@@ -13311,10 +13321,10 @@
         '<div class="ms-row" style="margin-bottom:6px;">' +
           '<input type="checkbox" id="ms-dd-show-' + i + '" checked onchange="msRenderCalendar()" style="cursor:pointer; width:15px; height:15px; flex-shrink:0; accent-color:var(--accent-color);" title="달력에 표시하기">' +
           '<input type="color" id="ms-dd-color-' + i + '" value="' + examColors[i] + '" style="border:none; width:26px; height:26px; flex-shrink:0; cursor:pointer; background:transparent; padding:0;" oninput="msRenderCalendar()">' +
-          '<input type="text" id="ms-dd-name-' + i + '" class="ms-input" placeholder="시험이름" style="flex:1.2; min-width:0; padding:6px 5px;" oninput="msRenderCalendar()">' +
-          '<input type="number" id="ms-dd-days-' + i + '" class="ms-input" placeholder="0" min="1" max="10" style="width:32px; flex-shrink:0; padding:6px 3px; text-align:center;" oninput="msRenderCalendar()">' +
+          '<input type="text" id="ms-dd-name-' + i + '" class="ms-input" placeholder="시험이름" style="flex:1; min-width:0; padding:6px 5px;" oninput="msRenderCalendar()">' +
+          '<input type="number" id="ms-dd-days-' + i + '" class="ms-input" placeholder="0" min="1" max="10" style="flex:0 0 32px; padding:6px 3px; text-align:center;" oninput="msRenderCalendar()">' +
           '<span style="font-size:11px; font-weight:700; color:var(--text-sub); flex-shrink:0;">일</span>' +
-          '<input type="date" id="ms-dd-date-' + i + '" class="ms-input" style="flex:1.4; min-width:0; padding:6px 3px;" onchange="msRenderCalendar()">' +
+          '<input type="date" id="ms-dd-date-' + i + '" class="ms-input" style="flex:0 0 106px; min-width:0; padding:6px 2px;" onchange="msRenderCalendar()">' +
         '</div>';
     }
 
@@ -13364,7 +13374,7 @@
       '<td><div class="ms-cell-input" contenteditable="true" onblur="msRenderCalendar()">' + (dateHtml || '') + '</div></td>' +
       '<td><div class="ms-cell-input" contenteditable="true" onblur="msRenderCalendar()">' + (contentHtml || '') + '</div></td>' +
       '<td><select class="ms-cell-input ms-cat-selector" onchange="msRenderCalendar()"></select></td>' +
-      '<td style="text-align:center; vertical-align:middle;"><button class="ms-del-row-btn" onclick="msDeleteRow(this)">🗑️</button></td>';
+      '<td style="text-align:center; vertical-align:middle;"><button class="ms-del-row-btn" onclick="msDeleteRow(this)" title="이 줄 지우기">🗑</button></td>';
     return tr;
   }
 
@@ -14942,7 +14952,7 @@
       '<thead><tr><th>연번</th><th>번호·이름</th><th>사유</th><th>구체적인 사유</th><th>시작 일자</th><th>종료 일자</th><th>일수</th><th>작성 일자</th><th>증빙서류</th><th></th></tr>';
     h += '<tr class="ab-new"><td style="font-weight:800; color:var(--accent-color);">새</td>' +
       abRowCells('ab-n-', { num: abFilterNum != null ? abFilterNum : '' }) +
-      '<td><button class="top-btn accent" style="padding:5px 8px; font-size:12px; font-weight:800;" onclick="abSaveRow(\'ab-n-\')" title="추가 (Enter)">➕</button></td></tr></thead><tbody>';
+      '<td><button class="top-btn accent" style="padding:5px 8px; font-size:12px; font-weight:800;" onclick="abSaveRow(\'ab-n-\')" title="추가 (Enter)">＋</button></td></tr></thead><tbody>';
     rows.forEach(function(r) {
       if (r.id === abEditId) {
         h += '<tr class="ab-editrow" data-id="' + r.id + '"><td>' + (idx[r.id] || '-') + '</td>' + abRowCells('ab-e-', r) +
