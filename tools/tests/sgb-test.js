@@ -346,14 +346,14 @@ function check(label, cond, detail) {
   check('바이트 세는 법은 아래 줄로', /\n바이트: 한글 3/.test(await P.evaluate(() => document.getElementById('sgb-note').textContent)));
   check('복사했다는 표시', /복사했어요/.test(await P.innerText('#sgb-copy-btn')));
   await wait(2000);
-  check('잠시 뒤 버튼 글자 원래대로(괄호 설명 없이 "📋 복사")', (await P.innerText('#sgb-copy-btn')).trim() === '📋 복사');
+  check('잠시 뒤 버튼 글자 원래대로(괄호 설명 없이 "복사")', (await P.innerText('#sgb-copy-btn')).trim() === '복사');
   await P.click('#sgb-pane-check button:has-text("지우기")'); await wait(100);
   await P.click('#sgb-copy-btn'); await wait(100);
   check('빈 칸에서 복사 → 안내', /복사할 문장이 없어요/.test(await P.innerText('#sgb-copy-btn')));
 
   check('지우기 → 비움', await P.inputValue('#sgb-text') === '' && /0바이트/.test(await count()));
 
-  await P.click('#se-page .sgbc-only button:has-text("A+")'); await wait(150);
+  await P.click('#se-page .sgbc-only button[aria-label="글씨 크게"]'); await wait(150);
   check('A+ → 14px, 계정 자료로 저장', await ls(pc, 'fz-sgb') === '14' && await P.evaluate(() => getComputedStyle(document.getElementById('sgb-text')).fontSize) === '14px');
 
   const overflow = await P.evaluate(() => { const b = document.getElementById('sgb-view'); return b.scrollWidth > b.clientWidth + 1; });

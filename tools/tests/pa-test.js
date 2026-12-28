@@ -461,7 +461,7 @@ async function setVal(P, sel, v) { await P.fill(sel, String(v)); await P.press(s
   const bkHead = await P.evaluate(() => { const g = document.getElementById('pa-backup'), f = q => getComputedStyle(document.querySelector(q)).fontFamily;
     return { label: g.firstElementChild.tagName + ':' + g.firstElementChild.textContent.trim(), btns: [...g.querySelectorAll('button')].map(b => b.id).join(), font: f('#pa-xl-import') === f('#pa-xl-export'), json: typeof window.paOpenBackup }; });
   check('위쪽 메뉴에 "💾 백업" 묶음 — 이름표 💾 백업 · 엑셀 가져오기 · 엑셀 내려받기(두 단추 글씨체 같음), JSON 백업 없음', await P.isVisible('#pa-xl-import') && await P.isVisible('#pa-xl-export') &&
-    bkHead.label === 'SPAN:💾 백업' && bkHead.btns === 'pa-xl-import,pa-xl-export' && bkHead.font && bkHead.json === 'undefined', bkHead);
+    bkHead.label === 'SPAN:백업' && bkHead.btns === 'pa-xl-import,pa-xl-export' && bkHead.font && bkHead.json === 'undefined', bkHead);
   // 머리: 첫 줄 = 제목·설명서 + 백업·화면 크기, 둘째 줄 = 학기·과목·반 — 노트북 폭(1366)에서 화면 크기를 키워도 머리 높이 그대로(본문만 커짐)
   {
     const vp = P.viewportSize(); await P.setViewportSize({ width: 1366, height: 768 });

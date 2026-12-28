@@ -315,7 +315,7 @@ function check(label, cond, detail) {
 
   // 5칸 추가 후 패널 맨 아래에서 🗑️를 연달아 눌러도 스크롤이 위로 끌려가지 않음
   await P.setViewportSize({ width: 1400, height: 700 }); await wait(300);
-  await P.evaluate(() => { const p = document.getElementById('ms-panel'); p.scrollTop = document.getElementById('ms-section-table').offsetTop - 10; });
+  await P.locator('text=+ 5칸 추가').evaluate((b) => b.scrollIntoView({ block: 'center' }));   // 단추가 위쪽 줄 밑에 가려지지 않게 화면 가운데로
   await wait(200);
   { const b = await P.locator('text=+ 5칸 추가').boundingBox(); await P.mouse.click(b.x + b.width / 2, b.y + b.height / 2); await wait(300); }
   s = await state();

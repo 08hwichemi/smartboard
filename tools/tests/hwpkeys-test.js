@@ -190,7 +190,7 @@ function check(label, cond, detail) {
   const info = await P.evaluate(() => ({ secs: [...document.querySelectorAll('#hwpkeys-list .hwp-sec')].map(e => e.innerText), rows: document.querySelectorAll('#hwpkeys-list .hwp-row').length }));
   check('분류 7개, 단축키 전부 표시', info.secs.join(',') === '파일 / 쪽,글자,수식,표 / 셀,문단,서식,조판' && info.rows === 50, info);
   const panelBox = await P.locator('#hwpkeys-overlay .modal-box').boundingBox();
-  check('왼쪽 레일 바로 옆에 붙어 열림', Math.round(panelBox.x) === 68, panelBox);
+  check('왼쪽 레일 옆에 12px 띄워 열림(띄운 카드)', Math.round(panelBox.x) === 80, panelBox);
   await P.locator('#hwpkeys-overlay .modal-box').screenshot({ path: 'hwpkeys.png' });
 
   // 줄이 넘치지 않음(이름·키가 한 줄 안에서 겹치지 않음)
@@ -233,7 +233,7 @@ function check(label, cond, detail) {
   await P.fill('#hwpkeys-search', ''); await wait(150);
 
   // 글자 크기
-  await P.click('#hwpkeys-overlay button:has-text("A+")'); await wait(150);
+  await P.click('#hwpkeys-overlay button[aria-label="글씨 크게"]'); await wait(150);
   check('A+ → 글자 13px, 계정 자료로 저장', await ls(pc, 'fz-hwp') === '13' && await P.evaluate(() => getComputedStyle(document.querySelector('.hwp-name')).fontSize) === '13px');
 
   // 닫기 방법들

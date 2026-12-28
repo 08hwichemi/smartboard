@@ -198,7 +198,7 @@ async function openPage(browser) {
   check('명렬표 열림 + 담임 반(1-2)으로', await vis('#roster-modal-box') && (await page.inputValue('#roster-grade-select')) === '1' && (await page.inputValue('#roster-class-select')) === '2');
   check('개인판 명단 도구 보임', await vis('#lite-roster-tools'));
   check('반 수 8 반영', (await page.$$('#roster-class-select option[value="8"]')).length === 1 && (await page.$$('#roster-class-select option[value="9"]')).length === 0);
-  await page.click('text=📋 붙여넣기');
+  await page.click('#lite-roster-tools button:has-text("붙여넣기")');
   await page.fill('#lite-roster-paste-text', '1 김하늘 010-1111-2222\n2\t이바다\n박산들');
   await page.click('text=이 반에 넣기'); await wait(400);
   const rows = await page.evaluate(() => liteRosterGet(1, 2));
@@ -235,7 +235,7 @@ async function openPage(browser) {
   check('시정표 기본 제목 = 설정한 학교', await page.evaluate(() => bsNormalDefault().title === '테스트고등학교 시정표'));
   await page.evaluate(() => { const s = liteSettings(); s.school = Object.assign({}, s.school, { name: '부광고등학교' }); liteSaveSettings(s); abForms = null; abFormsLoading = null; });
   await page.click('#rail-sgb-btn'); await wait(500);
-  check('생기부: 길라잡이 찾기 칸 없음(문장 점검만), 탭 이름도', !(await vis('#sgb-pane-find')) && await vis('#sgb-pane-check') && (await page.textContent('#se-page .tab-btn[data-tab="check"]')).trim() === '✍️ 문장 점검');
+  check('생기부: 길라잡이 찾기 칸 없음(문장 점검만), 탭 이름도', !(await vis('#sgb-pane-find')) && await vis('#sgb-pane-check') && (await page.textContent('#se-page .tab-btn[data-tab="check"]')).trim() === '문장 점검');
   await page.evaluate(() => setSgbTab('edit')); await wait(900);
   check('생기부 편집기: 담임 반 명단 3명', await page.evaluate(() => Array.isArray(seRoster) && seRoster.length === 3), await page.evaluate(() => seRoster));
   await page.click('#rail-forms-btn'); await wait(800);

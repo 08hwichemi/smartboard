@@ -652,8 +652,8 @@ handleDb = async function(pageInfo, req) {
   check('열려 있을 때 레일 생기부 한 번 더 → 홈으로', await P.evaluate(() => document.getElementById('se-page').style.display === 'none' && document.getElementById('main-dashboard').style.display !== 'none'));
   await P.click('#rail-sgb-btn'); await wait(500);
   check('다시 누르면 마지막 탭(편집기)으로', await shown() && !(await panelShown()));
-  await P.click('#se-page-header button:has-text("← 홈으로")'); await wait(300);
-  check('← 홈으로 → 닫힘', await P.evaluate(() => document.getElementById('se-page').style.display === 'none'));
+  await P.click('#se-page-header button:has-text("홈으로")'); await wait(300);
+  check('홈으로 → 닫힘', await P.evaluate(() => document.getElementById('se-page').style.display === 'none'));
   await P.click('#rail-sgb-btn'); await wait(400);
   await P.click('#rail-absence-btn'); await wait(400);
   check('결석계 누르면 편집기 닫힘', !(await shown()) && await P.evaluate(() => document.getElementById('absence-page').style.display === 'flex' && !document.getElementById('rail-sgb-btn').classList.contains('active')));
