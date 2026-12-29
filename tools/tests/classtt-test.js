@@ -1,6 +1,6 @@
 // 🏫 학급 시간표 고르기(학교판): 선생님 시간표 칸의 반 번호를 거꾸로 모아 반 시간표를 만들고,
-// 선생님을 고르는 목록(홈 시간표 탭·실무사 홈 7칸·시간표 없는 분의 내 시간표 칸·휴대폰)에 "학급" 묶음으로 더한다.
-// 칸 = 과목 + 선생님 이름. 설정의 학급 구성에 있는 반만(선택과목 교실 108 등은 뺌). 나이스 바뀐 칸도 반 시간표에 덮는다.
+// 선생님을 고르는 곳(홈 시간표 탭·실무사 홈 7칸·시간표 없는 분의 내 시간표 칸·휴대폰)마다 「선생님 | 학급」 전환 단추를 둔다.
+// 목록·◀▶는 켜진 쪽 안에서만 움직인다. 칸 = 과목 + 선생님 이름. 학급 구성에 있는 반만(선택과목 교실 108 등은 뺌). 나이스 바뀐 칸도 덮는다.
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
@@ -238,23 +238,47 @@ const STAFF = '33333333-3333-3333-3333-333333333333', NOTT = '66666666-6666-6666
 (async () => {
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' }).catch(() => chromium.launch());
   const cell = (P, prefix, p, d) => P.evaluate(([prefix, p, d]) => { const s = document.getElementById(prefix + '-' + p + '-' + d + '-s'), r = document.getElementById(prefix + '-' + p + '-' + d + '-r'); return s.innerText.trim() + '|' + r.innerText.trim() + (s.parentElement.classList.contains('tt-changed') ? '|바뀜' : ''); }, [prefix, p, d]);
+  // 전환 단추·목록의 지금 모습: 켜진 쪽 / 보이는지 / 목록(묶음:값들) / 고른 값
+  const pick = (P, id, selId) => P.evaluate(([id, selId]) => { const seg = document.getElementById('ttk-' + id), sel = document.getElementById(selId);
+    const groups = [].map.call(sel.querySelectorAll('optgroup'), (g) => g.label + ':' + [].map.call(g.children, (o) => o.value).join(','));
+    return { on: [].filter.call(seg.querySelectorAll('.ttk-b'), (b) => b.classList.contains('on') && b.getAttribute('aria-pressed') === 'true').map((b) => b.getAttribute('data-k')).join(), vis: getComputedStyle(seg).display !== 'none' && seg.getBoundingClientRect().width > 0,
+      list: groups.length ? groups.join(' ') : [].map.call(sel.options, (o) => o.value).filter(Boolean).join(','), lead: sel.options[0].text, value: sel.value }; }, [id, selId]);
+  const kind = (P, id, k) => P.click('#ttk-' + id + ' .ttk-b[data-k="' + k + '"]');
+  const CLASSES = '1학년:1-1,1-2 2학년:2-1 3학년:3-1', TEACHERS = '김교사,박교사,이교사,정교사';
 
-  console.log('\n[1] 홈 시간표 탭: 목록에 "학급" 묶음');
+  console.log('\n[1] 홈 시간표 탭: 「선생님 | 학급」 전환 단추');
   const pc = await openDevice(browser, 'PC', T1); const P = pc.page; await wait(2500);
-  const opts = await P.evaluate(() => { const sel = document.getElementById('search-select'); return { groups: [].map.call(sel.querySelectorAll('optgroup'), (g) => g.label + ':' + [].map.call(g.children, (o) => o.value).join(',')), first: sel.options[0].value + '/' + sel.options[0].text }; });
-  check('선생님 묶음 뒤에 학급 묶음 — 학급 구성에 있는 반만(108 교실·수업 없는 2-2 빠짐)', opts.groups.length === 2 && opts.groups[0] === '선생님:김교사,박교사,이교사,정교사' && opts.groups[1] === '학급:1-1,1-2,2-1,3-1' && opts.first === '/선택', opts);
-  await P.selectOption('#search-select', '1-1'); await wait(300);
+  let st = await pick(P, 'search', 'search-select');
+  check('처음: 선생님이 켜져 있고 목록에는 선생님만', st.vis && st.on === 't' && st.list === TEACHERS && st.lead === '선택' && st.value === '', st);
+  await kind(P, 'search', 'c'); await wait(300);
+  st = await pick(P, 'search', 'search-select');
+  check('학급을 켜면 목록은 반만(학년별 묶음, 108 교실·수업 없는 2-2 빠짐) + 첫 반이 바로 보임', st.on === 'c' && st.list === CLASSES && st.value === '1-1', st);
   check('1-1: 월1 국어·김교사 / 월2 수학·박교사', await cell(P, 'search-tt', 1, 1) === '국어|김교사' && await cell(P, 'search-tt', 2, 1) === '수학|박교사', [await cell(P, 'search-tt', 1, 1), await cell(P, 'search-tt', 2, 1)]);
   check('같은 교시에 두 분이면 " / "로 같이', await cell(P, 'search-tt', 3, 1) === '영어 / 체육|이교사 / 정교사', await cell(P, 'search-tt', 3, 1));
   check('교실(108) 수업·반 번호 없는 수업은 반 시간표에 안 나옴', await cell(P, 'search-tt', 4, 1) === '|' && await cell(P, 'search-tt', 1, 4) === '|', [await cell(P, 'search-tt', 4, 1), await cell(P, 'search-tt', 1, 4)]);
-  check('고른 학급을 기억(last-search) + 빈 칸 안내 사라짐', await ls(pc, 'last-search') === '1-1' && await P.evaluate(() => !document.getElementById('search-tt-widget').classList.contains('dz-empty')));
-  await P.selectOption('#search-select', '정교사'); await P.evaluate(() => moveTeacher(1)); await wait(200);
-  check('▶: 마지막 선생님 다음은 첫 학급', await P.evaluate(() => document.getElementById('search-select').value) === '1-1');
+  check('고른 학급을 기억(last-search)', await ls(pc, 'last-search') === '1-1');
   await P.evaluate(() => moveTeacher(-1)); await wait(200);
-  check('◀: 다시 마지막 선생님(칸은 과목 + 반 번호)', await P.evaluate(() => document.getElementById('search-select').value) === '정교사' && await cell(P, 'search-tt', 3, 1) === '체육|101', await cell(P, 'search-tt', 3, 1));
-  await P.selectOption('#search-select', '2-1'); await wait(200);
+  check('◀: 학급 안에서만 돈다(1-1 앞은 3-1)', await P.evaluate(() => document.getElementById('search-select').value) === '3-1');
+  await P.evaluate(() => moveTeacher(1)); await P.evaluate(() => moveTeacher(1)); await wait(200);
+  check('▶▶: 1-1 → 1-2', await P.evaluate(() => document.getElementById('search-select').value) === '1-2');
+  await kind(P, 'search', 't'); await wait(300);
+  st = await pick(P, 'search', 'search-select');
+  check('선생님으로 돌아오면(고른 선생님 없음) 빈 칸 + 안내, 학급 칸 글은 지워짐', st.on === 't' && st.list === TEACHERS && st.value === '' && await cell(P, 'search-tt', 1, 1) === '|' && await P.evaluate(() => document.getElementById('search-tt-widget').classList.contains('dz-empty')), [st, await cell(P, 'search-tt', 1, 1)]);
+  await P.selectOption('#search-select', '정교사'); await wait(200);
+  check('선생님 시간표는 예전대로(과목 + 반 번호)', await cell(P, 'search-tt', 3, 1) === '체육|101', await cell(P, 'search-tt', 3, 1));
+  await P.evaluate(() => moveTeacher(1)); await wait(200);
+  check('▶: 선생님 안에서만 돈다(마지막 다음은 첫 선생님)', await P.evaluate(() => document.getElementById('search-select').value) === '김교사');
+  await kind(P, 'search', 'c'); await wait(300);
+  check('다시 학급: 아까 보던 반(1-2)', (await pick(P, 'search', 'search-select')).value === '1-2' && await cell(P, 'search-tt', 1, 1) === '수학|박교사');
+  await kind(P, 'search', 't'); await wait(300);
+  check('다시 선생님: 아까 보던 선생님(김교사)', (await pick(P, 'search', 'search-select')).value === '김교사' && await cell(P, 'search-tt', 1, 1) === '국어|101');
+  check('글자로 찾는 목록도 켜진 쪽만', await P.evaluate(async () => { document.querySelector('#search-teacher-picker .tc-input').focus(); await new Promise((r) => setTimeout(r, 200)); const t = document.getElementById('tc-pop').innerText; document.activeElement.blur(); return /정교사/.test(t) && !/1-1/.test(t); }));
+  check('1600 화면(좁은 칸)에서는 아이콘만, 넓으면 켜진 쪽 글자', await P.evaluate(() => document.getElementById('ttk-search').classList.contains('compact')) && await (async () => { await P.setViewportSize({ width: 1920, height: 1080 }); await wait(400); const r = await P.evaluate(() => { const seg = document.getElementById('ttk-search'), t = document.querySelector('#search-tt-widget .widget-title'); return !seg.classList.contains('compact') && getComputedStyle(seg.querySelector('.on span')).display !== 'none' && getComputedStyle(seg.querySelector('.ttk-b:not(.on) span')).display === 'none' && t.scrollWidth <= t.clientWidth; }); await P.setViewportSize({ width: 1600, height: 1000 }); await wait(300); return r; })());
+  check('내 시간표가 있는 분의 PC "내 시간표" 칸에는 전환 단추 없음', await P.evaluate(() => getComputedStyle(document.getElementById('ttk-my')).display === 'none'));
+  await kind(P, 'search', 'c'); await P.selectOption('#search-select', '2-1'); await wait(200);
   await P.reload(); await wait(3000);
-  check('다시 열어도 그 학급이 그대로', await P.evaluate(() => document.getElementById('search-select').value) === '2-1' && await cell(P, 'search-tt', 1, 2) === '국어|김교사', await cell(P, 'search-tt', 1, 2));
+  st = await pick(P, 'search', 'search-select');
+  check('다시 열어도 그 학급 + 학급이 켜져 있음', st.on === 'c' && st.value === '2-1' && st.list === CLASSES && await cell(P, 'search-tt', 1, 2) === '국어|김교사', st);
 
   console.log('\n[2] 이번 주 바뀐 칸(나이스)도 반 시간표에 덮임');
   cellChanges.push({ id: 1, change_date: D[0], period: 1, room: '101', teacher_from: '김교사', teacher_to: '박교사', subject: '수학', source: 'neis' });
@@ -264,34 +288,83 @@ const STAFF = '33333333-3333-3333-3333-333333333333', NOTT = '66666666-6666-6666
   if (process.env.CT_SHOT) await P.screenshot({ path: process.env.CT_SHOT });
   await P.selectOption('#search-select', '1-2'); await wait(300);
   check('1-2로 바꾸면 테두리 없음(월1 수학·박교사, 월2 국어·김교사)', await cell(P, 'search-tt', 1, 1) === '수학|박교사' && await cell(P, 'search-tt', 2, 1) === '국어|김교사', [await cell(P, 'search-tt', 1, 1), await cell(P, 'search-tt', 2, 1)]);
-  await P.selectOption('#search-select', '김교사'); await wait(300);
+  await kind(P, 'search', 't'); await P.selectOption('#search-select', '김교사'); await wait(300);
   check('선생님 시간표는 예전대로(월1 빠진 칸 표시)', (await cell(P, 'search-tt', 1, 1)).endsWith('|바뀜') && await cell(P, 'search-tt', 2, 1) === '국어|102', [await cell(P, 'search-tt', 1, 1), await cell(P, 'search-tt', 2, 1)]);
   cellChanges.length = 0; await fireCells(); await wait(2000);
 
-  console.log('\n[3] 실무사 홈 7칸');
-  const st = await openDevice(browser, '실무사', STAFF); const S = st.page; await wait(2500);
-  check('칸마다 목록에 학급 묶음', await S.evaluate(() => [1, 7].every((i) => document.querySelectorAll('#staff-tt-select-' + i + ' optgroup[label="학급"] option').length === 4)));
-  await S.selectOption('#staff-tt-select-1', '1-2'); await wait(300);
-  check('1-2를 고르면 제목 "1학년 2반" + 시간표', await S.evaluate(() => document.getElementById('staff-tt-name-1').innerText) === '1학년 2반' && await cell(S, 'staff1-tt', 1, 1) === '수학|박교사' && await ls(st, 'staff-tt-sel-1') === '1-2', await cell(S, 'staff1-tt', 1, 1));
-  await S.evaluate(() => moveStaffTeacher(1, -1)); await wait(200);
-  check('◀: 1-1', await ls(st, 'staff-tt-sel-1') === '1-1' && await cell(S, 'staff1-tt', 1, 1) === '국어|김교사');
-  await S.evaluate(() => moveStaffTeacher(1, -1)); await wait(200);
-  check('◀ 한 번 더: 마지막 선생님', await ls(st, 'staff-tt-sel-1') === '정교사' && await S.evaluate(() => document.getElementById('staff-tt-name-1').innerText) === '정교사');
+  console.log('\n[3] 담임: 처음 학급을 켜면 자기 반부터');
+  teachers[T2].homeroom_grade = 1; teachers[T2].homeroom_class = 2;
+  const hm = await openDevice(browser, '담임PC', T2); await wait(2500);
+  await kind(hm.page, 'search', 'c'); await wait(300);
+  check('1학년 2반 담임 → 1-2', (await pick(hm.page, 'search', 'search-select')).value === '1-2');
 
-  console.log('\n[4] 시간표가 없는 분의 "내 시간표" 칸');
+  console.log('\n[4] 실무사 홈 7칸: 칸마다 따로');
+  const sf = await openDevice(browser, '실무사', STAFF); const S = sf.page; await wait(2500);
+  st = await pick(S, 'staff1', 'staff-tt-select-1');
+  check('칸마다 전환 단추(아이콘) + 선생님 목록', st.vis && st.on === 't' && st.list === TEACHERS && await S.evaluate(() => document.querySelectorAll('#staff-grid .ttk.compact').length === 7), st);
+  await kind(S, 'staff1', 'c'); await wait(300);
+  st = await pick(S, 'staff1', 'staff-tt-select-1');
+  check('1번 칸만 학급: 제목 "1학년 1반" + 시간표, 2번 칸은 선생님 그대로', st.on === 'c' && st.value === '1-1' && st.list === CLASSES && await S.evaluate(() => document.getElementById('staff-tt-name-1').innerText) === '1학년 1반' && await cell(S, 'staff1-tt', 1, 1) === '국어|김교사' && await ls(sf, 'staff-tt-sel-1') === '1-1' && (await pick(S, 'staff2', 'staff-tt-select-2')).on === 't', st);
+  await S.evaluate(() => moveStaffTeacher(1, -1)); await wait(200);
+  check('◀: 학급 안에서만(1-1 앞은 3-1)', await ls(sf, 'staff-tt-sel-1') === '3-1' && await cell(S, 'staff1-tt', 3, 3) === '수학|박교사');
+  await kind(S, 'staff1', 't'); await wait(300);
+  check('선생님으로: 고른 선생님이 없었으니 미설정', (await pick(S, 'staff1', 'staff-tt-select-1')).value === '' && await S.evaluate(() => document.getElementById('staff-tt-name-1').innerText) === '미설정' && !(await ls(sf, 'staff-tt-sel-1')));
+  await S.selectOption('#staff-tt-select-1', '정교사'); await wait(200);
+  await kind(S, 'staff1', 'c'); await wait(200); await kind(S, 'staff1', 't'); await wait(300);
+  check('학급 갔다 와도 아까 선생님(정교사)', await ls(sf, 'staff-tt-sel-1') === '정교사' && await S.evaluate(() => document.getElementById('staff-tt-name-1').innerText) === '정교사');
+  await kind(S, 'staff1', 'c'); await wait(300); await S.reload(); await wait(3000);
+  st = await pick(S, 'staff1', 'staff-tt-select-1');
+  check('다시 열어도 1번 칸은 학급(3-1)', st.on === 'c' && st.value === '3-1' && await S.evaluate(() => document.getElementById('staff-tt-name-1').innerText) === '3학년 1반', st);
+
+  console.log('\n[5] 시간표가 없는 분의 "내 시간표" 칸');
   const nt = await openDevice(browser, '시간표없음', NOTT); const N = nt.page; await wait(2500);
-  check('골라 보는 칸 + 목록에 학급', await N.evaluate(() => document.getElementById('my-tt-widget').classList.contains('my-tt-browse') && document.querySelectorAll('#m-tt-teacher-select optgroup[label="학급"] option').length === 4));
-  await N.selectOption('#m-tt-teacher-select', '2-1'); await wait(400);
+  st = await pick(N, 'my', 'm-tt-teacher-select');
+  check('골라 보는 칸에 전환 단추 + 선생님 목록', st.vis && st.on === 't' && st.list === TEACHERS && st.lead === '-- 선택 --' && await N.evaluate(() => document.getElementById('my-tt-widget').classList.contains('my-tt-browse')), st);
+  await kind(N, 'my', 'c'); await wait(300); await N.selectOption('#m-tt-teacher-select', '2-1'); await wait(400);
   check('2-1: 계정에 기억 + 제목 "2학년 1반" + 화1 국어·김교사, 칸은 보기 전용', await ls(nt, 'my-tt-view') === '2-1' && await N.evaluate(() => document.getElementById('my-tt-name').innerText) === '2학년 1반' && await cell(N, 'my-tt', 1, 2) === '국어|김교사' && await N.evaluate(() => document.getElementById('my-tt-1-2-s').getAttribute('contenteditable') === 'false'), await cell(N, 'my-tt', 1, 2));
+  await N.evaluate(() => mMoveTimetableTeacher(1)); await wait(300);
+  check('▶: 학급 안에서만(2-1 → 3-1)', await ls(nt, 'my-tt-view') === '3-1');
   await N.reload(); await wait(3000);
-  check('다시 열어도 그대로', await N.evaluate(() => document.getElementById('m-tt-teacher-select').value) === '2-1' && await cell(N, 'my-tt', 1, 2) === '국어|김교사');
+  st = await pick(N, 'my', 'm-tt-teacher-select');
+  check('다시 열어도 그대로 + 학급이 켜져 있음', st.on === 'c' && st.value === '3-1' && st.list === CLASSES && await cell(N, 'my-tt', 3, 3) === '수학|박교사', st);
 
-  console.log('\n[5] 휴대폰(내 시간표가 있는 분)');
+  console.log('\n[6] 휴대폰(내 시간표가 있는 분)');
   const ph = await openDevice(browser, 'PHONE', T1, { mobile: true }); const M = ph.page; await wait(2500);
-  await M.evaluate(() => mSelectTimetableTeacher('1-1')); await wait(300);
-  check('학급을 고르면 그 반 시간표', await M.evaluate(() => document.getElementById('my-tt-name').innerText) === '1학년 1반' && await cell(M, 'my-tt', 2, 1) === '수학|박교사', await cell(M, 'my-tt', 2, 1));
-  await M.evaluate(() => mSelectTimetableTeacher('')); await wait(300);
-  check('"내 시간표"로 돌아오면 내 칸 그대로(저장된 내 시간표가 학급 것으로 안 바뀜)', await cell(M, 'my-tt', 2, 1) === '국어|102' && await ls(ph, 'my-tt-2-1-s') !== '수학', [await cell(M, 'my-tt', 2, 1), await ls(ph, 'my-tt-2-1-s')]);
+  st = await pick(M, 'my', 'm-tt-teacher-select');
+  check('전환 단추가 보이고 한 줄에 들어감', st.vis && st.on === 't' && st.lead === '내 시간표' && await M.evaluate(() => { const t = document.querySelector('#my-tt-widget .widget-title'); return t.scrollWidth <= t.clientWidth + 1 && document.documentElement.scrollWidth <= innerWidth; }), [st, await M.evaluate(() => { const t = document.querySelector('#my-tt-widget .widget-title'); return [t.scrollWidth, t.clientWidth, document.documentElement.scrollWidth, innerWidth]; })]);
+  await kind(M, 'my', 'c'); await wait(300);
+  check('학급을 켜면 첫 반 시간표', await M.evaluate(() => document.getElementById('my-tt-name').innerText) === '1학년 1반' && await cell(M, 'my-tt', 2, 1) === '수학|박교사', await cell(M, 'my-tt', 2, 1));
+  await kind(M, 'my', 't'); await wait(300);
+  st = await pick(M, 'my', 'm-tt-teacher-select');
+  check('선생님으로 돌아오면 내 시간표 그대로(저장된 내 칸이 학급 것으로 안 바뀜)', st.value === '' && st.lead === '내 시간표' && await cell(M, 'my-tt', 2, 1) === '국어|102' && await ls(ph, 'my-tt-2-1-s') !== '수학', [st, await cell(M, 'my-tt', 2, 1), await ls(ph, 'my-tt-2-1-s')]);
+  if (process.env.CT_SHOT) await M.screenshot({ path: process.env.CT_SHOT.replace('.png', '-phone.png') });
+
+  console.log('\n[7] 좁은 화면: 전환 단추가 단계적으로 줄어 제목 줄이 넘치지 않음');
+  const nw = await openDevice(browser, 'PC좁음', T2, { context: await browser.newContext({ viewport: { width: 1280, height: 720 } }) }); const W = nw.page; await wait(2500);
+  const segState = () => W.evaluate(() => { const seg = document.getElementById('ttk-search'), t = document.querySelector('#search-tt-widget .widget-title'); return { cls: seg.className, over: t.scrollWidth - t.clientWidth, shown: [].filter.call(seg.querySelectorAll('.ttk-b'), (b) => b.getBoundingClientRect().width > 0).map((b) => b.getAttribute('data-k') + ':' + b.title).join(' / '), wrap: document.querySelector('#search-teacher-picker .tc-wrap').offsetWidth }; });
+  await W.evaluate(() => { changeTheme('default'); changeDesign('tab'); }); await wait(500);
+  st = await segState();
+  check('1280·색인 탭: 켜진 쪽 하나만(설명에 "누르면 학급 시간표로"), 넘침 없음', st.cls === 'ttk compact one' && st.over <= 0 && st.shown === 't:지금 선생님 시간표 · 누르면 학급 시간표로', st);
+  await W.click('#ttk-search .ttk-b.on'); await wait(400);
+  st = await segState();
+  check('그 단추를 누르면 학급으로 넘어감(담임 반 1-2) → 단추는 학급 하나', (await pick(W, 'search', 'search-select')).value === '1-2' && st.shown === 'c:지금 학급 시간표 · 누르면 선생님 시간표로' && st.over <= 0, st);
+  await W.click('#ttk-search .ttk-b.on'); await wait(400);
+  check('한 번 더 누르면 선생님으로', (await pick(W, 'search', 'search-select')).on === 't');
+  await W.evaluate(() => changeDesign('tint')); await wait(500);
+  st = await segState();
+  check('1280·색면: 줄에 자리가 없어 전환 단추를 숨김(예전 줄 그대로, 이름 칸 폭 유지)', st.cls === 'ttk compact one hide' && st.shown === '' && st.over <= 0 && st.wrap >= 57, st);
+  await W.click('#search-teacher-picker .dz-more'); await wait(300);
+  check('⋯ 메뉴에 "학급 시간표 보기"', await W.evaluate(() => [].map.call(document.querySelectorAll('#dz-pop .dz-pop-wide'), (b) => b.innerText.trim()).join()) === '학급 시간표 보기');
+  await W.click('#dz-pop .dz-pop-wide'); await wait(400);
+  check('누르면 학급 시간표 + 메뉴 닫힘', (await pick(W, 'search', 'search-select')).value === '1-2' && await W.evaluate(() => !document.getElementById('dz-pop')) && await cell(W, 'search-tt', 1, 1) === '수학|박교사');
+  await W.click('#search-teacher-picker .dz-more'); await wait(300);
+  check('다시 열면 "선생님 시간표 보기"', await W.evaluate(() => document.querySelector('#dz-pop .dz-pop-wide').innerText.trim()) === '선생님 시간표 보기');
+  await W.keyboard.press('Escape');
+  const overs = [];
+  for (const [w, h] of [[1280, 720], [1366, 768], [1600, 900], [1920, 1080]]) { await W.setViewportSize({ width: w, height: h }); for (const dz of ['tab', 'band', 'tint', 'frame', 'legend', 'float']) { await W.evaluate((dz) => changeDesign(dz), dz); await wait(350); const x = await segState(); if (x.over > 0 || x.wrap < 57) overs.push(w + ' ' + dz + ' ' + JSON.stringify(x)); } }
+  check('화면 4가지 × 디자인 6가지: 제목 줄이 넘치지 않고 이름 칸이 57px 이상', overs.length === 0, overs.slice(0, 4));
+  await W.setViewportSize({ width: 1600, height: 900 }); await W.evaluate(() => changeDesign('tab')); await wait(400);
+  check('⋯ 메뉴: 전환 단추가 보일 때는 바꾸는 줄을 넣지 않음(겹치지 않게)', await W.evaluate(async () => { document.querySelector('#search-teacher-picker .dz-more').click(); await new Promise((r) => setTimeout(r, 200)); const n = document.querySelectorAll('#dz-pop .dz-pop-wide').length; dzMoreClose(); return n; }) === 0);
 
   const errs = pages.flatMap(p => p.errors);
   check('페이지 오류 없음', errs.length === 0, errs.slice(0, 3));

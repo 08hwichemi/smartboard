@@ -2752,6 +2752,29 @@
     }
     /* ==dz-pop 끝== */
 
+    /* ==ttk 시작== 선생님 | 학급 전환 단추(12/29): 켜진 쪽만 글자 + 테두리. 학급 시간표가 없거나 개인판이면 안 보임 */
+    .ttk { display: none; flex: none; align-items: center; gap: 2px; padding: 2px; margin-right: 4px; border: 1px solid var(--border-color); border-radius: 9px; background: var(--bg-color); }
+    html.tt-has-class:not(.lite) #search-teacher-picker .ttk, html.tt-has-class:not(.lite) #staff-grid .ttk,
+    html.tt-has-class:not(.lite) .m-pane #my-tt-widget .ttk, html.tt-has-class:not(.lite) #my-tt-widget.my-tt-browse .ttk { display: inline-flex; }
+    .ttk-b { display: inline-flex; align-items: center; gap: 3px; height: 20px; padding: 0 5px; border: 0; border-radius: 6px; background: transparent; color: var(--text-sub); font: inherit; font-size: 11px; font-weight: 700; line-height: 1; cursor: pointer; white-space: nowrap; }
+    .ttk-b .dz-i { width: 12px; height: 12px; }
+    .ttk-b span { display: none; }
+    .ttk-b:hover { color: var(--text-main); }
+    .ttk-b:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 1px; }
+    .ttk-b.on { background: var(--card-bg); color: var(--text-main); font-weight: 800; box-shadow: 0 1px 2px rgba(20, 24, 32, .16), inset 0 0 0 1px var(--accent-color); }
+    .ttk-b.on .dz-i { color: var(--accent-color); }
+    .ttk:not(.compact) .ttk-b.on { padding: 0 7px; }
+    .ttk:not(.compact) .ttk-b.on span { display: inline; }
+    /* 자리가 모자라면 ttKindFit이 단계를 올린다: compact(아이콘 둘) → one(켜진 쪽 하나, 누르면 바뀜) → hide(홈 시간표 탭만: ⋯ 메뉴로) */
+    .ttk.compact { gap: 1px; padding: 1px; margin-right: 2px; }
+    .ttk.compact .ttk-b { width: 20px; padding: 0; justify-content: center; }
+    .ttk.one .ttk-b:not(.on) { display: none; }
+    html .ttk.ttk.hide { display: none !important; }
+    .m-pane .ttk.compact .ttk-b { width: 28px; }
+    .m-pane .ttk-b { height: 26px; }
+    .m-pane .ttk-b .dz-i { width: 14px; height: 14px; }
+    /* ==ttk 끝== */
+
     /* ---------- 휴대폰: 제목 줄이 두 줄로 접히는 카드 ---------- */
     html[data-design="tab"] :is(#main-dashboard, #m-content) .m-pane .widget-title { height: auto !important; align-items: flex-start; row-gap: 10px; }
     html[data-design="tab"] :is(#main-dashboard, #m-content) .m-pane .widget-title > :first-child:not(.tab-switch) { height: var(--tabh); }
@@ -3550,8 +3573,9 @@
             <span id="active-semester-label" style="font-size:10px; font-weight:700; color:var(--text-sub); background:var(--tt-bg); padding:2px 6px; border-radius:6px;"></span>
           </div>
           <div class="m-tt-toolbar" style="display:flex; gap:4px; align-items:center;">
+            <div class="ttk compact" id="ttk-my" role="group" aria-label="시간표 종류"><button type="button" class="ttk-b on" data-k="t" aria-pressed="true" title="선생님 시간표" aria-label="선생님 시간표" onclick="ttKindClick('my', 't')"><svg class="dz-i" aria-hidden="true"><use href="#dzi-user"/></svg><span>선생님</span></button><button type="button" class="ttk-b" data-k="c" aria-pressed="false" title="학급 시간표" aria-label="학급 시간표" onclick="ttKindClick('my', 'c')"><svg class="dz-i" aria-hidden="true"><use href="#dzi-school"/></svg><span>학급</span></button></div>
             <button class="top-btn dz-nav m-tt-nav" style="display:none; padding:2px 6px; font-size:11px;" aria-label="이전" onclick="mMoveTimetableTeacher(-1)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
-            <select id="m-tt-teacher-select" class="mini-select" style="display:none; font-size:11px;" onchange="mSelectTimetableTeacher(this.value)" title="다른 선생님 시간표 보기">
+            <select id="m-tt-teacher-select" class="mini-select" style="display:none; font-size:11px;" onchange="mSelectTimetableTeacher(this.value)" title="다른 선생님·학급 시간표 보기">
               <option value="">내 시간표</option>
             </select>
             <button class="top-btn dz-nav m-tt-nav" style="display:none; padding:2px 6px; font-size:11px;" aria-label="다음" onclick="mMoveTimetableTeacher(1)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
@@ -3572,6 +3596,7 @@
             <button class="tab-btn" id="tab-halfcal" style="padding:4px 8px;" onclick="switchMainTab('halfcal')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-right:3px;" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M12 10v10M8 3v4M16 3v4"/></svg>1/2 캘린더</button>
           </div>
           <div id="search-teacher-picker" style="display:flex; align-items:center; gap:2px;">
+            <div class="ttk" id="ttk-search" role="group" aria-label="시간표 종류"><button type="button" class="ttk-b on" data-k="t" aria-pressed="true" title="선생님 시간표" aria-label="선생님 시간표" onclick="ttKindClick('search', 't')"><svg class="dz-i" aria-hidden="true"><use href="#dzi-user"/></svg><span>선생님</span></button><button type="button" class="ttk-b" data-k="c" aria-pressed="false" title="학급 시간표" aria-label="학급 시간표" onclick="ttKindClick('search', 'c')"><svg class="dz-i" aria-hidden="true"><use href="#dzi-school"/></svg><span>학급</span></button></div>
             <button class="top-btn dz-nav" style="padding:2px 6px;" aria-label="이전" onclick="moveTeacher(-1)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
             <select id="search-select" onchange="renderSearchTimetable()" class="mini-select" style="width:96px; text-overflow:ellipsis; overflow:hidden; white-space:nowrap;"><option value="">로딩중...</option></select>
             <button class="top-btn dz-nav" style="padding:2px 6px;" aria-label="다음" onclick="moveTeacher(1)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
@@ -6489,7 +6514,7 @@
   // 잠시 캐시에 쥐고 있을 수 있어서, 화면에 박아 둔 BUILD_ID와 저장소의 version.txt를
   // 주기적으로 견줘서 다르면 맨 위에 새로고침 띠를 띄운다.
   // 새 판을 올릴 때는 이 값과 version.txt를 함께 tools/판올리기.py로 맞춘다.
-  var BUILD_ID = '2026-12-29.1';
+  var BUILD_ID = '2026-12-29.2';
   var UPDATE_SHOWN = false;
   var SERVER_VERSION = null;
 
@@ -8308,7 +8333,7 @@
     { selector: '#my-tt-widget', title: '⭐ 내 시간표', desc: '로그인한 내 이름을 기준으로 내 시간표가 자동으로 여기 표시돼요. 수업이 없어 내 시간표가 없는 분은 여기서 ◀ ▶나 목록으로 보고 싶은 선생님을 고르면 되고, 고른 선생님은 기억돼요. A-/A+로 글씨 크기를 바꿀 수 있어요. (일과 시간은 관리자 설정에서 학교 전체에 공통으로 적용돼요.)' },
     { selector: '.time-group', title: '🕐 시계', desc: '현재 시각과 날짜, 요일, 음력 날짜를 보여줘요.' },
     { selector: '.weather-group', title: '🌤️ 날씨', desc: '현재 날씨·미세먼지와 최고/최저 기온, 앞으로 몇 시간의 시간별 예보를 보여줘요.' },
-    { selector: '#search-tt-widget', title: '🔍 시간표', desc: '◀▶ 버튼이나 옆의 목록에서 다른 선생님을 골라 시간표를 검색해서 볼 수 있어요. 목록 아래쪽 "학급"에서 반(1-1 등)을 고르면 그 반의 시간표(과목과 선생님)도 볼 수 있어요.', tab: 'tt' },
+    { selector: '#search-tt-widget', title: '🔍 시간표', desc: '◀▶ 버튼이나 옆의 목록에서 다른 선생님을 골라 시간표를 검색해서 볼 수 있어요. 왼쪽의 작은 단추로 선생님과 학급을 바꿔요 — 학급을 켜면 반(1-1 등)의 시간표를 과목과 선생님 이름으로 볼 수 있어요.', tab: 'tt' },
     { selector: '#left-bottom-cal', title: '📅 캘린더', desc: '날짜 칸을 클릭하면 바로 메모를 입력할 수 있어요. NEIS 학사일정도 자동으로 같이 표시돼요.', tab: 'cal' },
     { selector: '#search-tt-widget', title: '🗓️ 1/2캘린더', desc: '이번 주 5일치(월~금)를 한 화면에 작게 모아서 볼 수 있어요. 한 주 전체 일정을 빠르게 훑어볼 때 편해요.', tab: 'halfcal' },
     { selector: '#notice-widget', title: '📢 공지 & 소담소담', desc: '받은 공지 목록이 여기 전부 남고, 보낸 사람 이름도 같이 표시돼요. 👍❤️ 버튼으로 각 공지에 반응을 남길 수도 있어요.' },
@@ -8666,6 +8691,7 @@
     const my = localStorage.getItem('my-n');
     const sel = document.getElementById('search-select');
     if (my && sel && window.allSchedules[my]) {
+      ttFillPicker('search', my);
       sel.value = my;
       localStorage.setItem('last-search', my);
     }
@@ -11308,11 +11334,11 @@
       await ensureClassStructureLoaded();
       window.allSchedules = data;
       buildClassSchedules();
-      sel.innerHTML = '<option value="">선택</option>' + ttViewOptionsHtml();
+      const lastSearch = localStorage.getItem('last-search');
+      ttFillPicker('search', ttViewSchedule(lastSearch) ? lastSearch : '');
       await fetchNeisCells();
       mPopulateTtTeacherSelect();
 
-      const lastSearch = localStorage.getItem('last-search');
       if(lastSearch && ttViewSchedule(lastSearch)) {
         sel.value = lastSearch;
         renderSearchTimetable(true);
@@ -11356,6 +11382,7 @@
         '<div class="staff-tt-title">' +
           '<div style="display:flex; align-items:center; gap:5px; min-width:0;">🔍 <span class="staff-tt-name" id="staff-tt-name-' + n + '">미설정</span></div>' +
           '<div style="display:flex; align-items:center; gap:2px; flex-shrink:0;">' +
+            ttKindSegHtml('staff' + n, true) +
             '<button class="top-btn" style="padding:2px 6px;" onclick="moveStaffTeacher(' + n + ', -1)">◀</button>' +
             '<select id="staff-tt-select-' + n + '" class="mini-select" style="width:92px;" onchange="setStaffTeacher(' + n + ', this.value)"><option value="">-- 선택 --</option></select>' +
             '<button class="top-btn" style="padding:2px 6px;" onclick="moveStaffTeacher(' + n + ', 1)">▶</button>' +
@@ -11438,6 +11465,7 @@
       }
       out[key] = cells;
     }
+    document.documentElement.classList.toggle('tt-has-class', Object.keys(out).length > 0);
     return out;
   }
   function ttClassKeys() { return Object.keys(window.classSchedules || {}); }
@@ -11447,25 +11475,136 @@
     if (!key) return null;
     return (window.allSchedules && window.allSchedules[key]) || (window.classSchedules && window.classSchedules[key]) || null;
   }
-  function ttViewKeys() { return staffTeacherNames().concat(ttClassKeys()); }
   function ttViewLabel(key) { return ttIsClassKey(key) ? key.replace('-', '학년 ') + '반' : key; }
-  // 고르는 목록 안쪽: 학급이 있으면 "선생님" / "학급" 두 묶음으로.
-  function ttViewOptionsHtml() {
-    const opt = function(v) { return '<option value="' + escapeHtmlAttr(v) + '">' + escapeHtmlText(v) + '</option>'; };
-    const teachers = staffTeacherNames().map(opt).join(''), keys = ttClassKeys();
-    if (!keys.length) return teachers;
-    return '<optgroup label="선생님">' + teachers + '</optgroup><optgroup label="학급">' + keys.map(opt).join('') + '</optgroup>';
+
+  // ----- 선생님 | 학급 전환 단추 (12/29 사용자: "선생님 고르는 라인이랑 교실 고르는 라인이 분리되어야", 미리보기 1안) -----
+  // 고르는 곳(id): 'search' = 홈 시간표 탭, 'my' = 내 시간표 칸(휴대폰·시간표 없는 분), 'staff1'~'staff7' = 실무사 홈.
+  // 목록(select)에는 켜진 쪽만 넣는다 → ◀▶와 글자로 찾기도 그 안에서만 움직인다. 켜진 쪽은 ttKinds에 두고(화면을 다시 열면
+  // 그때 보여 주는 값에서 다시 정함), 쪽마다 마지막으로 본 것은 이 기기에만 기억한다(device-tt-last-<id>-<t|c>).
+  const ttKinds = {};
+  function ttPickerSel(id) {
+    return document.getElementById(id === 'search' ? 'search-select' : id === 'my' ? 'm-tt-teacher-select' : 'staff-tt-select-' + id.slice(5));
   }
+  function ttKindKeys(kind) { return kind === 'c' ? ttClassKeys() : staffTeacherNames(); }
+  function ttKindOptionsHtml(kind) {
+    const opt = function(v) { return '<option value="' + escapeHtmlAttr(v) + '">' + escapeHtmlText(v) + '</option>'; };
+    if (kind !== 'c') return staffTeacherNames().map(opt).join('');
+    const byGrade = {};
+    ttClassKeys().forEach(function(k) { const g = k.split('-')[0]; (byGrade[g] = byGrade[g] || []).push(k); });
+    return Object.keys(byGrade).map(function(g) { return '<optgroup label="' + g + '학년">' + byGrade[g].map(opt).join('') + '</optgroup>'; }).join('');
+  }
+  function ttKindSegHtml(id, compact) {
+    const b = function(k, icon, label) {
+      return '<button type="button" class="ttk-b' + (k === 't' ? ' on' : '') + '" data-k="' + k + '" aria-pressed="' + (k === 't') + '" title="' + label + ' 시간표" aria-label="' + label + ' 시간표" onclick="ttKindClick(\'' + id + '\', \'' + k + '\')">' + dzIc(icon) + '<span>' + label + '</span></button>';
+    };
+    return '<div class="ttk' + (compact ? ' compact' : '') + '" id="ttk-' + id + '" role="group" aria-label="시간표 종류">' + b('t', 'user', '선생님') + b('c', 'school', '학급') + '</div>';
+  }
+  // 목록을 한쪽 것으로 채우고 전환 단추를 맞춘다. value(보여 줄 선생님·학급)가 있으면 그쪽을 켠다. 고른 값은 부른 쪽이 넣는다.
+  function ttFillPicker(id, value) {
+    const sel = ttPickerSel(id);
+    if (!sel) return 't';
+    let kind = ttKinds[id] || 't';
+    if (value && ttViewSchedule(value)) kind = ttIsClassKey(value) ? 'c' : 't';
+    if (!ttClassKeys().length) kind = 't';
+    ttKinds[id] = kind;
+    const lead = id === 'search' ? '선택' : (id === 'my' && hasOwnTimetable() ? '내 시간표' : '-- 선택 --');
+    const html = '<option value="">' + lead + '</option>' + ttKindOptionsHtml(kind);
+    if (sel.dataset.ttHtml !== html) { sel.innerHTML = html; sel.dataset.ttHtml = html; }
+    const seg = document.getElementById('ttk-' + id);
+    if (seg) seg.querySelectorAll('.ttk-b').forEach(function(b) {
+      const on = b.getAttribute('data-k') === kind;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    ttKindFit(id);
+    return kind;
+  }
+  // 담임이면 처음 학급을 켰을 때 자기 반부터.
+  function ttHomeroomKey() {
+    const t = window.currentTeacher;
+    const key = t && t.homeroom_grade && t.homeroom_class ? t.homeroom_grade + '-' + t.homeroom_class : '';
+    return key && window.classSchedules && window.classSchedules[key] ? key : '';
+  }
+  function ttPickerCurrent(id) {
+    if (id === 'search') return document.getElementById('search-select').value;
+    if (id === 'my') return hasOwnTimetable() ? document.getElementById('m-tt-teacher-select').value : (localStorage.getItem('my-tt-view') || '');
+    return localStorage.getItem('staff-tt-sel-' + id.slice(5)) || '';
+  }
+  // 전환 단추를 눌렀을 때: 켜진 쪽 하나만 보이는(좁은) 상태에서 그 단추를 누르면 반대쪽으로 넘긴다.
+  function ttKindClick(id, kind) {
+    const seg = document.getElementById('ttk-' + id);
+    if (seg && seg.classList.contains('one') && (ttKinds[id] || 't') === kind) kind = kind === 'c' ? 't' : 'c';
+    ttSetKind(id, kind);
+  }
+  function ttSetKind(id, kind) {
+    const sel = ttPickerSel(id);
+    if (!sel || !ttClassKeys().length) return;
+    const cur = ttPickerCurrent(id), curOk = !!ttViewSchedule(cur);
+    if (curOk) localStorage.setItem('device-tt-last-' + id + '-' + (ttIsClassKey(cur) ? 'c' : 't'), cur);
+    if ((ttKinds[id] || 't') === kind) return;
+    ttKinds[id] = kind;
+    let next = localStorage.getItem('device-tt-last-' + id + '-' + kind) || '';
+    if (!ttViewSchedule(next) || (ttIsClassKey(next) ? 'c' : 't') !== kind) next = '';
+    if (id === 'my' && kind === 't' && hasOwnTimetable()) next = ''; // 내 시간표가 있는 분은 선생님 쪽으로 돌아오면 내 시간표
+    else if (!next && kind === 'c') next = ttHomeroomKey() || ttClassKeys()[0] || '';
+    ttFillPicker(id, next);
+    if (id === 'search') {
+      sel.value = next;
+      if (next) renderSearchTimetable();
+      else {
+        localStorage.removeItem('last-search');
+        document.querySelectorAll('#search-timetable-grid .tt-subj, #search-timetable-grid .tt-room').forEach(function(el) { el.innerHTML = ''; });
+        applyNeisToGrid('search-tt', '');
+        updateCellColors('search-tt');
+        renderSearchTimetable(true); // 빈 칸 안내
+      }
+    } else if (id === 'my') {
+      sel.value = next;
+      mSelectTimetableTeacher(next);
+    } else {
+      setStaffTeacher(+id.slice(5), next);
+    }
+  }
+  // 전환 단추를 제목 줄에 맞춘다: 넘치면 글자 → 아이콘 둘 → 켜진 쪽 하나(누르면 바뀜) → (홈 시간표 탭만) 숨기고 ⋯ 메뉴로.
+  // 전환 단추가 없던 때의 줄(탭·◀ 이름 ▶·⋯)은 어느 화면·디자인에서도 그대로 들어가야 한다.
+  function ttKindFit(id) {
+    const seg = document.getElementById('ttk-' + id);
+    const row = seg && seg.closest('.widget-title, .staff-tt-title');
+    if (!row || !row.clientWidth) return;
+    const steps = id === 'search' ? ['', ' compact', ' compact one', ' compact one hide'] : [' compact', ' compact one'];
+    const labels = { t: '선생님', c: '학급' }, kind = ttKinds[id] || 't';
+    const wrap = row.querySelector('.tc-wrap');
+    for (let k = 0; k < steps.length; k++) {
+      const cls = 'ttk' + steps[k];
+      if (seg.className !== cls) seg.className = cls;
+      // 줄에 들어가고, 이름 칸이 세 글자 이름을 다 보여 줄 만큼(60px) 남아야 그 단계로 둔다
+      if (row.scrollWidth <= row.clientWidth && (!wrap || wrap.offsetWidth >= 60 || k === steps.length - 1)) break;
+    }
+    const one = seg.classList.contains('one');
+    seg.querySelectorAll('.ttk-b').forEach(function(b) {
+      const k = b.getAttribute('data-k');
+      const t = one && k === kind ? '지금 ' + labels[k] + ' 시간표 · 누르면 ' + labels[k === 'c' ? 't' : 'c'] + ' 시간표로' : labels[k] + ' 시간표';
+      if (b.title !== t) { b.title = t; b.setAttribute('aria-label', t); }
+    });
+  }
+  function ttKindFitAll() { document.querySelectorAll('.ttk[id]').forEach(function(seg) { ttKindFit(seg.id.slice(4)); }); }
+  (function() {
+    let t = null;
+    const later = function() { clearTimeout(t); t = setTimeout(ttKindFitAll, 60); };
+    window.addEventListener('resize', later);
+    const w = document.getElementById('search-tt-widget');
+    if (w && window.ResizeObserver) new ResizeObserver(later).observe(w);
+    // 디자인·색을 바꾸면 줄의 여백이 달라진다
+    new MutationObserver(later).observe(document.documentElement, { attributes: true, attributeFilter: ['data-design', 'data-theme', 'class'] });
+  })();
 
   function renderStaffTimetables() {
     if (!document.getElementById('staff-tt-grid-1')) return;
-    const optionsHtml = '<option value="">-- 선택 --</option>' + ttViewOptionsHtml();
     for (let i = 1; i <= STAFF_TT_COUNT; i++) {
       const prefix = 'staff' + i + '-tt';
       const sel = document.getElementById('staff-tt-select-' + i);
       const chosen = localStorage.getItem('staff-tt-sel-' + i) || '';
-      if (sel.innerHTML !== optionsHtml) sel.innerHTML = optionsHtml;
       const sched = ttViewSchedule(chosen);
+      ttFillPicker('staff' + i, sched ? chosen : '');
       sel.value = sched ? chosen : '';
       document.getElementById('staff-tt-name-' + i).innerText = sched ? ttViewLabel(chosen) : '미설정';
       if (sched) {
@@ -11486,7 +11625,7 @@
   }
 
   function moveStaffTeacher(n, dir) {
-    const names = ttViewKeys();
+    const names = ttKindKeys(ttKinds['staff' + n] || 't');
     if (names.length === 0) return;
     const cur = names.indexOf(localStorage.getItem('staff-tt-sel-' + n) || '');
     let next = cur + dir;
@@ -12107,6 +12246,7 @@
     const view = localStorage.getItem('my-tt-view') || '';
     const has = !!ttViewSchedule(view);
     const sel = document.getElementById('m-tt-teacher-select');
+    if (has) ttFillPicker('my', view); // 다른 기기에서 학급을 골랐으면 목록도 학급 쪽으로
     if (sel) {
       if (sel.options.length && sel.options[0].value === '') sel.options[0].text = '-- 선택 --';
       sel.value = has ? view : '';
@@ -12214,6 +12354,9 @@
       const o = sel.options[sel.selectedIndex];
       input.style.fontSize = getComputedStyle(sel).fontSize;
       if (document.activeElement === input) return;
+      const cls = !!sel.querySelector('optgroup'); // 학급 쪽이 켜진 목록
+      input.setAttribute('aria-label', cls ? '반으로 찾기' : '선생님 이름으로 찾기');
+      input.title = cls ? '반을 치면 찾아요(예: 2-3) · 오른쪽 ▾는 목록' : '이름을 치면 찾아요(초성도 돼요) · 오른쪽 ▾는 목록';
       input.value = o && o.value ? o.text : '';
       input.placeholder = o && !o.value ? o.text : (sel.options[0] && !sel.options[0].value ? sel.options[0].text : '선생님');
     };
@@ -12727,6 +12870,12 @@
       '<button class="top-btn fz-b" title="글씨 작게" aria-label="글씨 작게" onclick="changeFontSize(\'' + key + '\', -1)">−</button><span class="fz-mid" aria-hidden="true">가</span>' +
       '<button class="top-btn fz-b" title="글씨 크게" aria-label="글씨 크게" onclick="changeFontSize(\'' + key + '\', 1)">+</button></span></div>';
     if (key === 'todo') html += '<button class="dz-pop-wide" onclick="dzMoreClose(); renameTitle(currentTodoTab === \'work\' ? \'title-todo-work\' : \'title-todo-stu\')">탭 이름 바꾸기</button>';
+    // 홈 시간표 탭: 줄이 좁아 「선생님 | 학급」 전환 단추가 숨겨졌을 때만 여기서 바꾼다(같은 단추를 두 곳에 두지 않음)
+    const ttSeg = key === 'tt' && btn.closest && btn.closest('#search-teacher-picker') ? document.getElementById('ttk-search') : null;
+    if (ttSeg && ttSeg.classList.contains('hide') && document.documentElement.classList.contains('tt-has-class')) {
+      const toKind = (ttKinds.search || 't') === 'c' ? 't' : 'c';
+      html += '<button class="dz-pop-wide" onclick="dzMoreClose(); ttSetKind(\'search\', \'' + toKind + '\')">' + (toKind === 'c' ? '학급 시간표 보기' : '선생님 시간표 보기') + '</button>';
+    }
     pop.innerHTML = html;
     document.body.appendChild(pop);
     const r = btn.getBoundingClientRect();
@@ -27854,10 +28003,9 @@
   // (#my-timetable-grid)에 그 선생님 시간표를 바로 그려서 보여준다.
   function mPopulateTtTeacherSelect() {
     const sel = document.getElementById('m-tt-teacher-select');
-    const source = document.getElementById('search-select');
-    if (!sel || !source) return;
+    if (!sel) return;
     const prevValue = sel.value;
-    sel.innerHTML = '<option value="">' + (hasOwnTimetable() ? '내 시간표' : '-- 선택 --') + '</option>' + source.innerHTML.replace(/<option value="">.*?<\/option>/, '');
+    ttFillPicker('my', ttViewSchedule(prevValue) ? prevValue : (hasOwnTimetable() ? '' : (localStorage.getItem('my-tt-view') || '')));
     if (ttViewSchedule(prevValue)) sel.value = prevValue;
   }
 
