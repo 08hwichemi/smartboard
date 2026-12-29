@@ -196,7 +196,7 @@ function check(label, cond, detail) {
       navVis: [...w.querySelectorAll('.m-tt-nav')].every(vis),
       title: w.querySelector('.m-tt-title-mobile').offsetParent !== null && !vis(w.querySelector('.m-tt-title-desktop')),
       first: document.getElementById('m-tt-teacher-select').options[0].text,
-      opts: document.getElementById('m-tt-teacher-select').options.length,
+      opts: document.getElementById('m-tt-teacher-select').options.length - document.querySelectorAll('#m-tt-teacher-select optgroup[label="학급"] option').length, // 선생님 수(학급 묶음은 classtt-test.js에서 봄)
       cell: document.getElementById('my-tt-1-1-s').innerText,
       editable: document.getElementById('my-tt-1-1-s').getAttribute('contenteditable'),
     };

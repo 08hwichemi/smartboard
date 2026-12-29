@@ -195,7 +195,7 @@ function check(label, cond, detail) {
     noticeIn: !!document.querySelector('#staff-info-top #notice-widget'),
     mealIn: !!document.querySelector('#staff-info-top #meal-widget'),
     colsHidden: [...document.querySelectorAll('#main-dashboard > .dash-col')].every(c => getComputedStyle(c).display === 'none'),
-    opts: document.getElementById('staff-tt-select-1').options.length,
+    opts: document.getElementById('staff-tt-select-1').options.length - document.querySelectorAll('#staff-tt-select-1 optgroup[label="학급"] option').length, // 선생님 수(학급 묶음은 classtt-test.js에서 봄)
   }));
   check('실무사 홈: 시간표 7칸 + 공지·급식 이동 + 기존 칸 숨김', st.mode && st.grids === 7 && st.noticeIn && st.mealIn && st.colsHidden && st.opts === 9, st);
   await P.selectOption('#staff-tt-select-1', '김교사'); await wait(300);
