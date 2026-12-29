@@ -2793,7 +2793,7 @@
     #dz-snack button { height: 32px; padding: 0 10px; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
     /* 시간표 찾기: 아직 아무도 고르지 않았을 때 빈 칸 위에 안내 글 */
     html:not(.lite) #search-tt-widget.dz-empty #search-timetable-grid { position: relative; }
-    html:not(.lite) #search-tt-widget.dz-empty #search-timetable-grid::after { content: "선생님을 고르면 시간표가 보여요"; position: absolute; inset: 24px 0 0 69px; display: flex; align-items: center; justify-content: center; padding: 0 12px; border-radius: 8px; background: color-mix(in srgb, var(--card-bg) 84%, transparent); color: var(--text-sub); font-size: 13px; font-weight: 600; text-align: center; word-break: keep-all; pointer-events: none; }
+    html:not(.lite) #search-tt-widget.dz-empty #search-timetable-grid::after { content: "선생님이나 학급을 고르면 시간표가 보여요"; position: absolute; inset: 24px 0 0 69px; display: flex; align-items: center; justify-content: center; padding: 0 12px; border-radius: 8px; background: color-mix(in srgb, var(--card-bg) 84%, transparent); color: var(--text-sub); font-size: 13px; font-weight: 600; text-align: center; word-break: keep-all; pointer-events: none; }
     /* 위쪽 바 진행 막대: 지금 시간(수업·쉬는 시간 등)이 끝나 갈 때 막대와 동그라미 색을 테마의 둘째 색으로 바꿔 알린다(12/28 사용자).
        어두운 틀 디자인은 막대가 원래 둘째 색이라 흰색으로 바꾼다. */
     .top-center-bar.tc-near .top-center-progress { background: linear-gradient(90deg, var(--accent-secondary-soft), var(--accent-secondary)); }
@@ -6489,7 +6489,7 @@
   // 잠시 캐시에 쥐고 있을 수 있어서, 화면에 박아 둔 BUILD_ID와 저장소의 version.txt를
   // 주기적으로 견줘서 다르면 맨 위에 새로고침 띠를 띄운다.
   // 새 판을 올릴 때는 이 값과 version.txt를 함께 tools/판올리기.py로 맞춘다.
-  var BUILD_ID = '2026-12-28.13';
+  var BUILD_ID = '2026-12-29.1';
   var UPDATE_SHOWN = false;
   var SERVER_VERSION = null;
 
@@ -8308,7 +8308,7 @@
     { selector: '#my-tt-widget', title: '⭐ 내 시간표', desc: '로그인한 내 이름을 기준으로 내 시간표가 자동으로 여기 표시돼요. 수업이 없어 내 시간표가 없는 분은 여기서 ◀ ▶나 목록으로 보고 싶은 선생님을 고르면 되고, 고른 선생님은 기억돼요. A-/A+로 글씨 크기를 바꿀 수 있어요. (일과 시간은 관리자 설정에서 학교 전체에 공통으로 적용돼요.)' },
     { selector: '.time-group', title: '🕐 시계', desc: '현재 시각과 날짜, 요일, 음력 날짜를 보여줘요.' },
     { selector: '.weather-group', title: '🌤️ 날씨', desc: '현재 날씨·미세먼지와 최고/최저 기온, 앞으로 몇 시간의 시간별 예보를 보여줘요.' },
-    { selector: '#search-tt-widget', title: '🔍 시간표', desc: '◀▶ 버튼이나 옆의 목록에서 다른 선생님을 골라 시간표를 검색해서 볼 수 있어요.', tab: 'tt' },
+    { selector: '#search-tt-widget', title: '🔍 시간표', desc: '◀▶ 버튼이나 옆의 목록에서 다른 선생님을 골라 시간표를 검색해서 볼 수 있어요. 목록 아래쪽 "학급"에서 반(1-1 등)을 고르면 그 반의 시간표(과목과 선생님)도 볼 수 있어요.', tab: 'tt' },
     { selector: '#left-bottom-cal', title: '📅 캘린더', desc: '날짜 칸을 클릭하면 바로 메모를 입력할 수 있어요. NEIS 학사일정도 자동으로 같이 표시돼요.', tab: 'cal' },
     { selector: '#search-tt-widget', title: '🗓️ 1/2캘린더', desc: '이번 주 5일치(월~금)를 한 화면에 작게 모아서 볼 수 있어요. 한 주 전체 일정을 빠르게 훑어볼 때 편해요.', tab: 'halfcal' },
     { selector: '#notice-widget', title: '📢 공지 & 소담소담', desc: '받은 공지 목록이 여기 전부 남고, 보낸 사람 이름도 같이 표시돼요. 👍❤️ 버튼으로 각 공지에 반응을 남길 수도 있어요.' },
@@ -11305,19 +11305,15 @@
       if (semLabelEl) semLabelEl.innerText = window.currentActiveSemester;
       const data = await gasGetSchedule(window.currentActiveSemester);
       const sel = document.getElementById('search-select');
-      sel.innerHTML = '<option value="">선택</option>';
-      
-      Object.keys(data).sort().forEach(function(name) { 
-        if (name !== '선생님' && name.trim() !== '') {
-          sel.innerHTML += '<option value="' + name + '">' + name + '</option>'; 
-        }
-      }); 
+      await ensureClassStructureLoaded();
       window.allSchedules = data;
+      buildClassSchedules();
+      sel.innerHTML = '<option value="">선택</option>' + ttViewOptionsHtml();
       await fetchNeisCells();
       mPopulateTtTeacherSelect();
 
       const lastSearch = localStorage.getItem('last-search');
-      if(lastSearch && window.allSchedules[lastSearch]) {
+      if(lastSearch && ttViewSchedule(lastSearch)) {
         sel.value = lastSearch;
         renderSearchTimetable(true);
       }
@@ -11408,18 +11404,70 @@
     return Object.keys(window.allSchedules || {}).sort().filter(function(name) { return name !== '선생님' && name.trim() !== ''; });
   }
 
+  // ===== 🏫 학급 시간표 (학교판, 12/29 사용자: "시간표 고를 때 학급 시간표도 고를 수 있게") =====
+  // 따로 입력받지 않는다 — 선생님 시간표 칸의 둘째 줄(반 번호: 101 = 1학년 1반)을 거꾸로 모아 반마다 한 주 시간표를 만든다.
+  // 칸 = "과목\n선생님 이름". 목록에는 설정의 학급 구성에 있는 반만 넣는다(108·308 같은 선택과목 교실은 뺌).
+  // 고르는 값은 '1-1' 꼴이라 선생님 이름과 겹치지 않고, last-search·my-tt-view·staff-tt-sel-N에 선생님 이름처럼 그대로 저장된다.
+  function ttClassKeyToRoom(key) {
+    const m = /^(\d+)-(\d+)$/.exec(key || '');
+    return m ? m[1] + (m[2].length < 2 ? '0' + m[2] : m[2]) : '';
+  }
+  function buildClassSchedules() {
+    const out = {}, cs = window.classStructure;
+    window.classSchedules = out;
+    if (LITE || !cs || !window.allSchedules) return out;
+    const byRoom = {};
+    staffTeacherNames().forEach(function(name) {
+      const sched = window.allSchedules[name] || [];
+      for (let j = 0; j < 35; j++) {
+        const parts = String(sched[j] || '').split(String.fromCharCode(10));
+        const subj = (parts[0] || '').trim(), room = (parts[1] || '').trim();
+        if (!subj || !room) continue;
+        const slots = byRoom[room] = byRoom[room] || [];
+        (slots[j] = slots[j] || []).push({ s: subj, t: name });
+      }
+    });
+    for (let g = 1; g <= (cs.gradeCount || 0); g++) for (let c = 1; c <= ((cs.classCounts || [])[g - 1] || 0); c++) {
+      const key = g + '-' + c, slots = byRoom[ttClassKeyToRoom(key)];
+      if (!slots) continue; // 수업이 하나도 없는 반은 목록에 안 넣음
+      const cells = [];
+      for (let j = 0; j < 35; j++) {
+        const list = slots[j] || [];
+        const subjs = list.map(function(x) { return x.s; }).filter(function(x, i, l) { return l.indexOf(x) === i; });
+        cells.push(list.length ? subjs.join(' / ') + String.fromCharCode(10) + list.map(function(x) { return x.t; }).join(' / ') : '');
+      }
+      out[key] = cells;
+    }
+    return out;
+  }
+  function ttClassKeys() { return Object.keys(window.classSchedules || {}); }
+  function ttIsClassKey(key) { return !!(key && window.classSchedules && window.classSchedules[key] && !(window.allSchedules && window.allSchedules[key])); }
+  // 선생님 이름이든 학급('1-1')이든 그 시간표(35칸)를 준다. 없으면 null.
+  function ttViewSchedule(key) {
+    if (!key) return null;
+    return (window.allSchedules && window.allSchedules[key]) || (window.classSchedules && window.classSchedules[key]) || null;
+  }
+  function ttViewKeys() { return staffTeacherNames().concat(ttClassKeys()); }
+  function ttViewLabel(key) { return ttIsClassKey(key) ? key.replace('-', '학년 ') + '반' : key; }
+  // 고르는 목록 안쪽: 학급이 있으면 "선생님" / "학급" 두 묶음으로.
+  function ttViewOptionsHtml() {
+    const opt = function(v) { return '<option value="' + escapeHtmlAttr(v) + '">' + escapeHtmlText(v) + '</option>'; };
+    const teachers = staffTeacherNames().map(opt).join(''), keys = ttClassKeys();
+    if (!keys.length) return teachers;
+    return '<optgroup label="선생님">' + teachers + '</optgroup><optgroup label="학급">' + keys.map(opt).join('') + '</optgroup>';
+  }
+
   function renderStaffTimetables() {
     if (!document.getElementById('staff-tt-grid-1')) return;
-    const names = staffTeacherNames();
-    const optionsHtml = '<option value="">-- 선택 --</option>' + names.map(function(nm) { return '<option value="' + escapeHtmlAttr(nm) + '">' + escapeHtmlText(nm) + '</option>'; }).join('');
+    const optionsHtml = '<option value="">-- 선택 --</option>' + ttViewOptionsHtml();
     for (let i = 1; i <= STAFF_TT_COUNT; i++) {
       const prefix = 'staff' + i + '-tt';
       const sel = document.getElementById('staff-tt-select-' + i);
       const chosen = localStorage.getItem('staff-tt-sel-' + i) || '';
       if (sel.innerHTML !== optionsHtml) sel.innerHTML = optionsHtml;
-      const sched = chosen && window.allSchedules ? window.allSchedules[chosen] : null;
+      const sched = ttViewSchedule(chosen);
       sel.value = sched ? chosen : '';
-      document.getElementById('staff-tt-name-' + i).innerText = sched ? chosen : '미설정';
+      document.getElementById('staff-tt-name-' + i).innerText = sched ? ttViewLabel(chosen) : '미설정';
       if (sched) {
         applyScheduleToGrid(prefix, sched);
         applyNeisToGrid(prefix, chosen);
@@ -11438,7 +11486,7 @@
   }
 
   function moveStaffTeacher(n, dir) {
-    const names = staffTeacherNames();
+    const names = ttViewKeys();
     if (names.length === 0) return;
     const cur = names.indexOf(localStorage.getItem('staff-tt-sel-' + n) || '');
     let next = cur + dir;
@@ -11535,7 +11583,7 @@
 
   function syncSearchGridToSelection() {
     const n = document.getElementById('search-select').value;
-    if (n && window.allSchedules[n]) applyScheduleToGrid('search-tt', window.allSchedules[n]);
+    if (ttViewSchedule(n)) applyScheduleToGrid('search-tt', ttViewSchedule(n));
   }
 
   // ===== 🗓️ 시간표 관리 모달 =====
@@ -12018,9 +12066,9 @@
   function renderSearchTimetable(init = false) {
     const n = document.getElementById('search-select').value;
     document.getElementById('search-tt-widget').classList.toggle('dz-empty', !n); // 아무도 안 골랐으면 안내 글(CSS .dz-empty)
-    if(!n || !window.allSchedules[n]) return;
+    if(!n || !ttViewSchedule(n)) return;
     if(!init) localStorage.setItem('last-search', n);
-    const s = window.allSchedules[n];
+    const s = ttViewSchedule(n);
 
     applyScheduleToGrid('search-tt', s);
     applyNeisToGrid('search-tt', n);
@@ -12030,6 +12078,7 @@
   function setMyTimetable() {
     const n = document.getElementById('search-select').value;
     if(!n) return customAlert('오른쪽 목록에서 먼저 선생님 이름을 선택하세요.');
+    if (ttIsClassKey(n)) return customAlert('학급 시간표는 내 시간표로 고정할 수 없어요.');
     localStorage.setItem('my-n', n);
     customAlert(n + ' 선생님의 시간표가 내 시간표(1열)로 복사 및 고정되었습니다.');
     loadMyTimetable();
@@ -12056,17 +12105,17 @@
     if (widget) widget.classList.add('my-tt-browse');
     setMyTtEditable(false);
     const view = localStorage.getItem('my-tt-view') || '';
-    const has = !!(view && window.allSchedules && window.allSchedules[view]);
+    const has = !!ttViewSchedule(view);
     const sel = document.getElementById('m-tt-teacher-select');
     if (sel) {
       if (sel.options.length && sel.options[0].value === '') sel.options[0].text = '-- 선택 --';
       sel.value = has ? view : '';
     }
-    document.getElementById('my-tt-name').innerText = has ? view : '';
+    document.getElementById('my-tt-name').innerText = has ? ttViewLabel(view) : '';
     const calMyTtName = document.getElementById('cal-my-tt-name2');
-    if (calMyTtName) calMyTtName.innerText = has ? view : '';
+    if (calMyTtName) calMyTtName.innerText = has ? ttViewLabel(view) : '';
     if (has) {
-      applyScheduleToGrid('my-tt', window.allSchedules[view]);
+      applyScheduleToGrid('my-tt', ttViewSchedule(view));
       applyNeisToGrid('my-tt', view);
     } else {
       document.querySelectorAll('#my-timetable-grid .tt-subj, #my-timetable-grid .tt-room').forEach(function(el) { el.innerHTML = ''; });
@@ -12322,14 +12371,16 @@
   function neisCellIndex() {
     const rows = window.neisCells || [];
     if (neisCellIdx && neisCellIdx.rows === rows) return neisCellIdx;
-    const slot = {}, byTeacher = {};
+    const slot = {}, byTeacher = {}, byRoom = {};
     rows.forEach(function(c) {
       const k = c.change_date + '|' + c.period;
       (slot[k] = slot[k] || {})[c.room] = true;
       const tk = c.teacher_to + '|' + k;
       (byTeacher[tk] = byTeacher[tk] || []).push({ s: c.subject || '', r: c.room });
+      const rk = c.room + '|' + k; // 학급 시간표용: 그 반의 그 날짜·교시에 들어가는 수업(칸 아랫줄 = 선생님)
+      (byRoom[rk] = byRoom[rk] || []).push({ s: c.subject || '', r: c.teacher_to || '' });
     });
-    neisCellIdx = { rows: rows, slot: slot, byTeacher: byTeacher };
+    neisCellIdx = { rows: rows, slot: slot, byTeacher: byTeacher, byRoom: byRoom };
     return neisCellIdx;
   }
   function timetableCellAt(teacher, date, period) {
@@ -12343,16 +12394,23 @@
 
   // 이번 주에 실제로 하는 수업을 평범한 시간표 칸처럼 보여 주고, 나이스에서 바뀐 칸(수업이 들어오거나 빠진 칸)은
   // 빨간 테두리(.tt-changed)로 표시한다(10/25 사용자: 시안 A). 바뀐 칸이 없는 칸·다른 선생님으로 바꿔 그릴 때는 테두리를 지운다.
+  // 그 날짜·교시에 그 반(room: '101')에 나이스로 바뀌어 들어가는 수업 → { list: [{ s, r: 선생님 }], changed } (바뀐 칸이 없으면 null = 기본 시간표 그대로)
+  function classCellAt(room, date, period) {
+    const list = neisCellIndex().byRoom[room + '|' + date + '|' + period];
+    return list ? { list: list, changed: true } : null;
+  }
+  // teacherName에는 선생님 이름이나 학급('1-1')이 온다.
   function applyNeisToGrid(prefix, teacherName) {
     const has = !!teacherName && (window.neisCells || []).length > 0;
     const weekDates = has ? getCurrentWeekDates() : null;
+    const classRoom = has && ttIsClassKey(teacherName) ? ttClassKeyToRoom(teacherName) : '';
     for (let p = 1; p <= 7; p++) for (let d = 1; d <= 5; d++) {
       const subjEl = document.getElementById(prefix + '-' + p + '-' + d + '-s');
       const roomEl = document.getElementById(prefix + '-' + p + '-' + d + '-r');
-      const cell = has ? timetableCellAt(teacherName, weekDates[d - 1], p) : null;
+      const cell = !has ? null : classRoom ? classCellAt(classRoom, weekDates[d - 1], p) : timetableCellAt(teacherName, weekDates[d - 1], p);
       if (subjEl && subjEl.parentElement) subjEl.parentElement.classList.toggle('tt-changed', !!(cell && cell.changed));
       if (!cell || !cell.changed) continue;
-      // 한 칸에 수업이 둘(나이스에서 겹치게 넣은 경우)이면 과목·반을 " / "로 같이 보여 준다
+      // 한 칸에 수업이 둘(나이스에서 겹치게 넣은 경우)이면 과목·반(학급 시간표는 선생님)을 " / "로 같이 보여 준다
       const subjs = cell.list.map(function(x) { return x.s; }).filter(function(x, i, l) { return l.indexOf(x) === i; });
       if (subjEl) subjEl.innerHTML = subjs.map(subjDisplayHtml).join(' / ');
       if (roomEl) roomEl.innerText = cell.list.map(function(x) { return x.r; }).join(' / ');
@@ -27800,21 +27858,21 @@
     if (!sel || !source) return;
     const prevValue = sel.value;
     sel.innerHTML = '<option value="">' + (hasOwnTimetable() ? '내 시간표' : '-- 선택 --') + '</option>' + source.innerHTML.replace(/<option value="">.*?<\/option>/, '');
-    if (prevValue && window.allSchedules && window.allSchedules[prevValue]) sel.value = prevValue;
+    if (ttViewSchedule(prevValue)) sel.value = prevValue;
   }
 
   function mSelectTimetableTeacher(name) {
     if (!hasOwnTimetable()) {
       // 시간표가 없는 분: 고른 선생님을 기억해 두고(계정에 저장) 그 시간표를 보여준다.
-      if (name && window.allSchedules && window.allSchedules[name]) localStorage.setItem('my-tt-view', name);
+      if (ttViewSchedule(name)) localStorage.setItem('my-tt-view', name);
       else localStorage.removeItem('my-tt-view');
       loadMyTimetable();
       return;
     }
     if (!name) { loadMyTimetable(); return; }
-    if (!window.allSchedules || !window.allSchedules[name]) return;
-    document.getElementById('my-tt-name').innerText = name;
-    applyScheduleToGrid('my-tt', window.allSchedules[name]);
+    if (!ttViewSchedule(name)) return;
+    document.getElementById('my-tt-name').innerText = ttViewLabel(name);
+    applyScheduleToGrid('my-tt', ttViewSchedule(name));
     applyNeisToGrid('my-tt', name);
     updateCellColors('my-tt');
   }
